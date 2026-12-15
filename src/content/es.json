@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "description": "Implementación de Salesforce Revenue Cloud, Nue, CPQ, Sales Cloud y Service Cloud. Consultoría nearshore, automatización e integración de Salesforce.",
+    "title": "FirstChair Services — Consultoría Salesforce y Quote-to-Cash"
+  },
+  "skip": "Saltar al contenido",
+  "navigation": {
+    "solutions": "Soluciones",
+    "services": "Servicios",
+    "stories": "Caso",
+    "resources": "Recursos",
+    "about": "Nosotros"
+  },
+  "language": "Switch to English",
+  "menu": "Menú",
+  "close": "Cerrar",
+  "cta": "Habla con un experto",
+  "previous": "Anterior",
+  "next": "Siguiente",
+  "hero": {
+    "eyebrow": "Consultoría Salesforce",
+    "headline": ["De la cotización al cobro,", "con Salesforce."],
+    "description": "Implementamos Salesforce Revenue Cloud y Nue para conectar precios, cotizaciones y facturación. Nuestro equipo nearshore puede liderar tu proyecto o sumarse al tuyo.",
+    "explore": "Conoce Revenue Cloud"
+  },
+  "partners": "Partners y tecnologías",
+  "solutions": {
+    "eyebrow": "Soluciones",
+    "title": "¿Qué plataforma se adapta a tu forma de vender?",
+    "more": "Más soluciones Salesforce",
+    "rules": "Reglas del ejemplo",
+    "discuss": "Cuéntanos tu proyecto",
+    "example": "Ejemplo",
+    "reset": "Restablecer",
+    "hint": "Condiciones ilustrativas · Antes de impuestos",
+    "items": [
+      {
+        "tab": "Revenue Cloud",
+        "title": "Salesforce Revenue Cloud",
+        "description": "Conecta catálogo, precios, aprobaciones y facturación en Salesforce. Configuramos el traspaso de ventas a finanzas y validamos cada etapa contra tus contratos.",
+        "question": "¿Qué incluye la primera factura?",
+        "rules": "Cada usuario cuesta $40 al mes. El descuento se aplica a las licencias de todo el año. La primera factura incluye un cargo único de $900 por configuración.",
+        "inputs": ["Usuarios", "Descuento aprobado", "Facturación"],
+        "options": ["Anual", "Trimestral", "Mensual"],
+        "outputs": [
+          "Licencias anuales netas",
+          "Configuración inicial",
+          "Total del pedido anual",
+          "Primera factura"
+        ],
+        "notes": ["Pago único.", "Facturas restantes"]
+      },
+      {
+        "tab": "Nue.io",
+        "title": "Nue.io",
+        "description": "Combina suscripciones, créditos y consumo en una cotización. Conectamos los datos de uso con facturación y verificamos cómo un cambio de plan afecta la próxima factura.",
+        "question": "¿Qué consumo se factura?",
+        "rules": "El plan mensual cuesta $0.12 por crédito prepago. Solo se factura el excedente a la tarifa adicional. Los créditos sin usar vencen.",
+        "inputs": [
+          "Créditos usados",
+          "Créditos prepagos",
+          "Precio por excedente"
+        ],
+        "options": ["$0.20", "$0.35", "$0.50"],
+        "outputs": [
+          "Compromiso mensual",
+          "Créditos extra",
+          "Cargo adicional",
+          "Factura mensual"
+        ],
+        "notes": ["Se aplica el cargo por excedente.", "Créditos sin usar"]
+      },
+      {
+        "tab": "Salesforce CPQ",
+        "title": "Salesforce CPQ",
+        "description": "Adaptamos tu configuración a los cambios del catálogo. Revisamos reglas de precios, resolvemos conflictos y simplificamos aprobaciones y renovaciones.",
+        "question": "¿Quién aprueba este paquete?",
+        "rules": "Cada licencia cuesta $600 al año. Desde 50 licencias hay un 10% de descuento y desde 100 un 15%. Luego se aplica el descuento extra. El soporte premium se calcula sobre el neto.",
+        "inputs": ["Licencias", "Descuento extra", "Soporte"],
+        "options": ["Estándar", "Premium (+15%)"],
+        "outputs": [
+          "Descuento por volumen",
+          "Licencias netas",
+          "Cargo por soporte",
+          "Cotización anual"
+        ],
+        "notes": [
+          "Descuento efectivo",
+          "Requiere aprobación gerencial",
+          "Aprobación automática",
+          " (límite 20%)."
+        ]
+      },
+      {
+        "tab": "Migración de CPQ",
+        "title": "Migración de CPQ",
+        "description": "Decide qué mantener, rediseñar o retirar. Relevamos contratos y precios y comparamos cotizaciones y renovaciones en paralelo antes del cambio.",
+        "question": "¿Se puede migrar la renovación?",
+        "rules": "Los contratos anteriores se renuevan a $480 por usuario al año antes de descuentos. Compara el importe anterior con la nueva regla e investiga diferencias antes de salir a producción.",
+        "inputs": [
+          "Usuarios a renovar",
+          "Descuento anterior",
+          "Regla de migración"
+        ],
+        "options": [
+          "Solo precio de lista",
+          "Mantener descuento",
+          "Mantener descuento y subir 5%"
+        ],
+        "outputs": [
+          "Renovación original",
+          "Sistema nuevo",
+          "Diferencia por usuario",
+          "Diferencia anual"
+        ],
+        "notes": [
+          "Importes iguales. Revisa fechas y condiciones.",
+          "Revisa el descuento o el aumento antes de migrar."
+        ]
+      }
+    ],
+    "clouds": [
+      {
+        "name": "Agentforce",
+        "description": "Diseña un asistente de cotización con permisos definidos, límites de aprobación y derivación a una persona ante excepciones."
+      },
+      {
+        "name": "Experience Cloud",
+        "description": "Crea un portal para clientes o partners con acceso por rol, cuenta y registros permitidos."
+      },
+      {
+        "name": "Sales Cloud",
+        "description": "Conecta oportunidades y previsiones con el proceso de cotización."
+      }
+    ]
+  },
+  "process": {
+    "title": "Sigue la venta de Revenue Cloud del catálogo a la renovación",
+    "example": "Ejemplo de venta",
+    "steps": [
+      {
+        "name": "Catálogo",
+        "status": "Catálogo listo",
+        "question": "¿Qué productos pueden venderse juntos?",
+        "answer": "Define productos, paquetes y combinaciones válidas para el equipo comercial.",
+        "receipt": "{seats} licencias anuales"
+      },
+      {
+        "name": "Precios",
+        "status": "Precio calculado",
+        "question": "¿Quién puede aprobar un descuento?",
+        "answer": "Aplica precios de lista, escalas por volumen y descuentos negociados.",
+        "receipt": "{discount}% sobre {base}"
+      },
+      {
+        "name": "Cotización",
+        "status": "Cotización aprobada",
+        "question": "¿Qué precio aceptó el cliente?",
+        "answer": "Deriva las excepciones al responsable de aprobarlas y genera una cotización con los términos acordados.",
+        "receipt": "{total} con configuración"
+      },
+      {
+        "name": "Contrato",
+        "status": "Contrato firmado",
+        "question": "¿Cuándo comienza la vigencia?",
+        "answer": "Lleva fechas, compromisos y condiciones de renovación al contrato.",
+        "receipt": "12 meses"
+      },
+      {
+        "name": "Pedido",
+        "status": "Pedido creado",
+        "question": "¿Qué debe entregar el equipo?",
+        "answer": "Convierte los términos firmados en pedidos para operaciones y finanzas.",
+        "receipt": "Pedido de {total}"
+      },
+      {
+        "name": "Factura",
+        "status": "Factura enviada",
+        "question": "¿La factura coincide con la cotización?",
+        "answer": "Verifica los cargos por suscripción y consumo contra el contrato antes de facturar.",
+        "receipt": "Primera factura de {first}"
+      },
+      {
+        "name": "Pago",
+        "status": "Pago recibido",
+        "question": "¿Dónde se registra el cobro?",
+        "answer": "Asocia los pagos con las facturas abiertas y avisa a Finanzas si hay diferencias.",
+        "receipt": "Primera factura pagada"
+      },
+      {
+        "name": "Renovación",
+        "status": "Renovación prevista",
+        "question": "¿Qué condiciones se mantienen?",
+        "answer": "Revisa consumo, vencimientos y precios antes de preparar la siguiente oferta.",
+        "receipt": "Revisión en el mes 11"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Servicios",
+    "title": "¿Cómo podemos sumarnos a tu equipo?",
+    "description": "Podemos liderar la implementación, asumir una fase de tu proyecto o sumar un especialista al próximo sprint.",
+    "details": "Cómo funciona",
+    "items": [
+      {
+        "name": "Implementación",
+        "summary": "Un equipo lidera la implementación desde el diagnóstico hasta la salida a producción.",
+        "detail": "Relevamos cómo funciona una venta, acordamos los cambios y configuramos la plataforma. Tu equipo valida cotizaciones y facturas representativas antes del lanzamiento."
+      },
+      {
+        "name": "Project Augmentation",
+        "summary": "Mantén la dirección del proyecto y delega una entrega concreta.",
+        "detail": "Tú diriges el proyecto. Si delegas las pruebas de facturación, acordamos los casos, los ejecutamos y entregamos la evidencia y los pendientes."
+      },
+      {
+        "name": "Staff Augmentation",
+        "summary": "Incorpora especialistas en consultoría, desarrollo o arquitectura bajo tu dirección.",
+        "detail": "Eliges el perfil y defines las prioridades diarias. El especialista participa en tus reuniones y sigue tu proceso de entrega."
+      },
+      {
+        "name": "Soporte gestionado",
+        "summary": "Recibe soporte y mejoras continuas después del lanzamiento.",
+        "detail": "Acordamos cobertura, escalamiento y prioridades. Organizamos consultas de soporte, ajustes a las reglas de precios y mejoras en una lista compartida."
+      }
+    ]
+  },
+  "story": {
+    "unit": "meses",
+    "eyebrow": "Caso de cliente",
+    "title": "Un equipo dedicado a Revenue Cloud",
+    "description": "Durante dos años y medio, FirstChair aportó un equipo dedicado para dar continuidad al trabajo del cliente en Salesforce Revenue Cloud.",
+    "action": "Consulta por un proyecto similar"
+  },
+  "about": {
+    "eyebrow": "Sobre FirstChair",
+    "title": "Colaboración nearshore en América",
+    "description": "Desde Latinoamérica trabajamos con tus equipos de ventas, finanzas y tecnología en horarios compartidos. Coordinamos talleres, pruebas y entregas en conjunto.",
+    "hint": "Para Bolivia, Honduras, Brasil y Chile usamos como referencia La Paz, Tegucigalpa, São Paulo y Santiago, respectivamente.",
+    "brazil": "Brasil",
+    "map": "Husos horarios en América"
+  },
+  "resources": {
+    "eyebrow": "Recursos",
+    "title": "Compara tus opciones",
+    "label": "Guía de selección",
+    "action": "Leer la guía",
+    "items": [
+      {
+        "title": "¿Salesforce CPQ, Revenue Cloud o Nue.io?",
+        "body": "Considera conservar CPQ si cubre los requisitos actuales. Evalúa Revenue Cloud para conectar catálogo y pedidos en Salesforce. Prueba Nue.io si facturas por consumo, créditos o suscripciones.\n\nCotiza la misma operación, cambia el plan a mitad del contrato y concilia la primera factura en cada alternativa. Compara pasos manuales, integraciones y riesgos de migración."
+      },
+      {
+        "title": "¿Staff o project augmentation?",
+        "body": "Elige staff augmentation si diriges las tareas y necesitas un especialista. Elige project augmentation si puedes delegar un resultado concreto.\n\nPara probar facturación, el primer modelo incorpora un especialista a tus sprints. El segundo asigna las pruebas, sus evidencias y la entrega a un equipo externo."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Preguntas frecuentes",
+    "title": "Antes de empezar",
+    "items": [
+      {
+        "question": "¿Implementan Salesforce además de Quote-to-Cash?",
+        "answer": "Sí. Evaluamos proyectos de ventas, atención al cliente, marketing, comercio y datos. También desarrollamos automatizaciones en Salesforce Flow, componentes a medida e integraciones con otros sistemas."
+      },
+      {
+        "question": "¿Cuánto tarda implementar Revenue Cloud?",
+        "answer": "Depende de las reglas de precios, contratos activos, integraciones y pruebas. Una cotización, un contrato y una factura de ejemplo ayudan a estimar el trabajo."
+      },
+      {
+        "question": "¿Nos conviene Revenue Cloud o Nue.io?",
+        "answer": "Elige una venta difícil de cotizar o facturar. Compara cómo gestiona cada plataforma los descuentos, el consumo, los cambios y las renovaciones con tus sistemas actuales."
+      },
+      {
+        "question": "¿Pueden trabajar con nuestro partner de Salesforce?",
+        "answer": "Sí. Podemos asumir una parte acordada del proyecto o incorporar especialistas bajo tu dirección."
+      },
+      {
+        "question": "¿Tenemos que migrar de Salesforce CPQ?",
+        "answer": "Es posible optimizar la implementación actual. Revisa el contrato, los planes comerciales y los requisitos de facturación antes de decidir."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "Habla con un experto.",
+    "description": "Cuéntanos qué quieres implementar, dónde necesitas ayuda o qué perfil buscas.",
+    "name": "Nombre",
+    "email": "Email de trabajo",
+    "company": "Empresa",
+    "platform": "Plataforma",
+    "evaluating": "Por definir",
+    "other": "Otra necesidad de Salesforce",
+    "service": "¿Cómo podemos ayudarte?",
+    "choose": "Necesito orientación",
+    "migration": "Migración de CPQ",
+    "details": "Detalles del proyecto",
+    "review": "Revisar consulta",
+    "disclaimer": "Vista previa. No se envían datos.",
+    "preview": "Vista previa de la consulta",
+    "platforms": [
+      "Service Cloud",
+      "Marketing Cloud",
+      "Commerce Cloud",
+      "Data 360 / Data Cloud",
+      "Manufacturing Cloud",
+      "Field Service",
+      "Salesforce Flow",
+      "Apex & LWC",
+      "Integraciones ERP y API"
+    ]
+  },
+  "footer": {
+    "contact": "Contacto",
+    "top": "Volver arriba"
+  }
+}

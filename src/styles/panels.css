@@ -1,0 +1,252 @@
+:root,
+body,
+#root,
+main {
+  background-color: white;
+  color-scheme: only light;
+}
+.skyPanel {
+  background: #8cd9ff;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.skyPanel:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #0876aa 0%,
+    #0876aa 28%,
+    #6ccaff 60%,
+    #c2edff 100%
+  );
+  pointer-events: none;
+}
+.skyPanel:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 66% at 0% 94%, #ebfaff95, transparent),
+    radial-gradient(ellipse 30% 66% at 100% 94%, #ebfaff95, transparent);
+}
+.skyPanel .pad {
+  padding-block: 72px;
+}
+.skyPanel h2,
+.skyPanel .tag,
+.skyPanel .split p,
+.skyPanel .tabs button,
+.skyPanel .tabs button.on,
+.skyPanel .tabs button:hover {
+  color: white;
+}
+.skyPanel .tag:before,
+.platforms .tag:after {
+  background: #b8ebff;
+}
+.skyPanel .tabs button {
+  border-bottom: 4px solid transparent;
+}
+.skyPanel .tabs button.on,
+.skyPanel .tabs button:hover {
+  border-color: #ffc607;
+}
+.skyPanel .tabs {
+  margin-top: 24px;
+}
+.feature,
+.svc,
+.minor,
+.faq > div + div,
+.map {
+  background-color: white;
+}
+.minor {
+  margin-top: 20px;
+  padding: 16px 28px;
+  border-radius: 12px;
+}
+.minor button {
+  border: 0;
+}
+.minor small {
+  color: #203d55;
+}
+#services {
+  border: 0;
+  padding: 0;
+}
+#services:before {
+  background: linear-gradient(#0876aa 0%, #0876aa 35%, #63c9fc 80%, #a3dfff);
+}
+#services .svc {
+  border-color: white;
+}
+#about:before,
+#questions:before {
+  background: linear-gradient(
+    105deg,
+    #b3e8ff 0%,
+    #65c6f9 27%,
+    #0876aa 51%,
+    #0876aa 100%
+  );
+}
+#questions:before {
+  transform: scaleX(-1);
+  background: linear-gradient(
+    105deg,
+    #b3e8ff 0%,
+    #65c6f9 35%,
+    #0876aa 58%,
+    #0876aa 100%
+  );
+}
+#questions:after,
+#about:after {
+  display: none;
+}
+.geography .map {
+  border-radius: 12px;
+  width: 100%;
+  padding: 22px 12px;
+}
+.geography p,
+.geography .link,
+.geography #clocks,
+.geography #clocks strong {
+  color: white;
+}
+.geography .link {
+  text-decoration-color: #fff;
+}
+.geography .link:hover {
+  text-decoration-color: #ffc607;
+}
+.geography #clocks {
+  grid-template-columns: repeat(3, 1fr);
+  border-color: #c9edff99;
+  row-gap: 20px;
+}
+.geography #clocks div {
+  padding-left: 16px;
+  border-color: #c9edff99;
+  font-weight: 600;
+}
+.geography #clocks div:nth-child(3n + 1) {
+  border: 0;
+  padding-left: 0;
+}
+.geography #clocks strong {
+  font-size: 29px;
+  line-height: 34px;
+}
+.faq > div + div {
+  border-radius: 12px;
+  padding: 8px 32px;
+}
+.faq details:first-child {
+  border-top: 0;
+}
+.faq details:last-child {
+  border-bottom: 0;
+}
+.faq > div:first-child {
+  position: static;
+}
+.faq details[open] p {
+  color: #203d55;
+}
+@media (max-width: 1023px) {
+  #about:before {
+    background: linear-gradient(#0876aa 0%, #0876aa 55%, #77d0ff 87%, #b3e8ff);
+  }
+  #questions:before {
+    background: linear-gradient(#0876aa 0%, #0876aa 34%, #6bcdfa 80%, #b3e8ff);
+  }
+  .geography .map {
+    max-width: 100%;
+  }
+  .skyPanel .pad {
+    padding-block: 56px;
+  }
+  #services:before {
+    background: linear-gradient(#0876aa 0%, #0876aa 25%, #63c9fc 65%, #a3dfff);
+  }
+}
+@media (max-width: 767px) {
+  .skyPanel .pad {
+    padding-block: 48px;
+  }
+  .minor {
+    padding: 20px;
+  }
+  .minor button {
+    border-bottom: 1px solid #d7e2ec;
+  }
+  .minor button:last-child {
+    border: 0;
+  }
+  .skyPanel .tabs button:not(.on) {
+    border-color: #9bd5ee55;
+  }
+  .skyPanel .tabs button.on {
+    background: #fff1;
+  }
+  .geography #clocks div {
+    font-size: 14px;
+    padding-left: 8px;
+  }
+  .geography #clocks strong {
+    font-size: 25px;
+  }
+  .geography .map {
+    padding: 16px 6px;
+  }
+  .faq > div + div {
+    padding: 4px 20px;
+  }
+  #about:before {
+    background: linear-gradient(#0876aa 0%, #0876aa 66%, #77d0ff 90%, #b3e8ff);
+  }
+  #services:before {
+    background: linear-gradient(#0876aa 0%, #0876aa 32%, #63c9fc 63%, #a3dfff);
+  }
+}
+@media (max-width: 380px) {
+  .geography #clocks div {
+    font-size: 13px;
+  }
+  .geography #clocks strong {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1150px) {
+  #solutions:before {
+    background: radial-gradient(
+      ellipse 68% 57% at 50% 0%,
+      #0876aa 0%,
+      #0876aa 60%,
+      #64c8fa 91%,
+      #b7e8ff 100%
+    );
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+dialog article p {
+  white-space: pre-line;
+}
+a.langs,
+a.mobileLang {
+  justify-content: center;
+}
