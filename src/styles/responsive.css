@@ -1,0 +1,294 @@
+@media (max-width: 1100px) {
+  .wrap {
+    width: 92%;
+  }
+  nav {
+    gap: 15px;
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand img {
+    width: 38px;
+  }
+  .copy p {
+    max-width: 25em;
+  }
+  .actions {
+    gap: 16px;
+  }
+  .pair {
+    gap: 5%;
+  }
+  .proof .row > * {
+    font-size: 14px;
+  }
+  .form {
+    padding: 22px;
+  }
+  .copy h1 {
+    font-size: 4.95vw;
+  }
+}
+@media (max-width: 950px) {
+  .menu {
+    display: block;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    padding: 25px;
+    background: #102b42;
+    border: 1px solid #45637a;
+    border-radius: 15px;
+    flex-direction: column;
+    align-items: start;
+    font-size: 16px;
+  }
+  nav.open {
+    display: flex;
+  }
+  header {
+    height: 78px;
+  }
+  .copy p {
+    font-size: 16px;
+    max-width: 90%;
+  }
+  .intro {
+    min-height: 510px;
+  }
+  .pill,
+  .link {
+    font-size: 14px;
+  }
+  .actions {
+    gap: 16px;
+  }
+  .proof .row > * {
+    gap: 9px;
+  }
+  .tabs {
+    gap: 20px;
+  }
+  .pair {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .models > div:first-child {
+    position: static;
+  }
+  .visual {
+    max-width: 610px;
+  }
+  .rail button {
+    font-size: 13px;
+  }
+  .form {
+    padding: 28px;
+  }
+  .story .pair {
+    gap: 22px;
+  }
+  .story .stat {
+    font-size: 88px;
+  }
+  .process .row,
+  .info {
+    align-items: start;
+    flex-direction: column;
+  }
+  .process .row p {
+    width: auto;
+  }
+}
+@media (max-width: 750px) {
+  .wrap {
+    width: 89%;
+  }
+  .intro {
+    display: block;
+    padding: 48px 0 58px;
+  }
+  .copy {
+    width: 100%;
+  }
+  .copy h1 {
+    font-size: clamp(34px, 8.65vw, 58px);
+    margin: 18px 0 20px;
+  }
+  .copy p {
+    max-width: 32em;
+    margin-bottom: 24px;
+  }
+  .copy .tag,
+  .tag {
+    font-size: 10px;
+  }
+  .copy .actions {
+    gap: 16px;
+  }
+  .copy .pill {
+    padding: 13px 16px;
+  }
+  .copy .link,
+  .copy .pill {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .stage {
+    position: relative;
+    left: -24%;
+    width: 140%;
+    transform: none;
+    margin: -5% 0 -9%;
+    top: auto;
+  }
+  .control {
+    bottom: 24px;
+    right: 50%;
+    transform: translateX(50%);
+  }
+  .story .control {
+    transform: none;
+  }
+  .note {
+    padding: 9px 13px;
+    border-radius: 9px;
+  }
+  .proof .row {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 15px;
+    padding: 22px 0;
+  }
+  .proof .row > * + * {
+    border: 0;
+  }
+  .proof svg {
+    width: 25px;
+    height: 25px;
+  }
+  .proof .row > * {
+    gap: 14px;
+  }
+  .pad {
+    padding-block: 58px;
+  }
+  .tabs {
+    margin: 20px 0 32px;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: 14px;
+  }
+  .minor {
+    gap: 14px;
+    margin-top: 32px;
+    font-size: 14px;
+  }
+  .minor small {
+    width: 100%;
+  }
+  .rail {
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 24px;
+    margin-top: 28px;
+  }
+  .rail button:nth-child(4):before {
+    display: none;
+  }
+  .rail button {
+    font-size: 12px;
+  }
+  .guides,
+  .form {
+    grid-template-columns: 1fr;
+  }
+  .form {
+    padding: 20px;
+  }
+  .guides {
+    gap: 36px;
+  }
+  .story .stat {
+    font-size: 72px;
+  }
+  .contact h2 {
+    font-size: 40px;
+  }
+  .faq summary {
+    font-size: 17px;
+  }
+  footer .brand {
+    width: 100%;
+  }
+  .ticks button {
+    width: 18px;
+  }
+  dialog {
+    padding: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+.control {
+  white-space: nowrap;
+  width: max-content;
+}
+.circle {
+  flex-shrink: 0;
+}
+.proof .row > *:nth-child(2) {
+  border-right: 1px solid #abc8e337;
+}
+.proof .row > *:last-child {
+  border: 0;
+}
+.guide h3:after {
+  content: " +";
+  color: #2373aa;
+}
+.minor button:after {
+  content: " +";
+  color: #2373aa;
+}
+@media (max-width: 750px) {
+  .proof .row > *:nth-child(2) {
+    border: 0;
+  }
+  .note {
+    font-size: clamp(13px, 3.8vw, 19px);
+  }
+  .stage {
+    margin-top: -2%;
+  }
+  .copy .actions {
+    gap: 13px;
+  }
+  .control {
+    gap: 10px;
+  }
+  .copy .actions a {
+    min-height: 44px;
+  }
+}
+@media (min-width: 751px) and (max-width: 970px) {
+  .copy .actions a {
+    font-size: 13px;
+  }
+  .copy .actions .pill {
+    padding: 13px 14px;
+  }
+}

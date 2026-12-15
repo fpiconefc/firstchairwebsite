@@ -1,0 +1,309 @@
+{
+  "meta": {
+    "description": "FirstChair implements Salesforce Revenue Cloud, Nue, CPQ, Sales Cloud, Service Cloud and more. Explore nearshore consulting, automation and integration services.",
+    "title": "FirstChair Services — Salesforce & Quote-to-Cash consulting"
+  },
+  "skip": "Skip to content",
+  "navigation": {
+    "solutions": "Solutions",
+    "services": "Services",
+    "stories": "Customer Story",
+    "resources": "Resources",
+    "about": "About"
+  },
+  "language": "Cambiar a español",
+  "menu": "Menu",
+  "close": "Close",
+  "cta": "Talk to an Expert",
+  "previous": "Previous",
+  "next": "Next",
+  "hero": {
+    "eyebrow": "Salesforce consulting partner",
+    "headline": ["From quote to cash,", "built on Salesforce."],
+    "description": "We implement Salesforce Revenue Cloud and Nue to connect pricing, quoting and billing. Our nearshore team can lead your project or work alongside yours.",
+    "explore": "Explore Revenue Cloud"
+  },
+  "partners": "Partners & technologies",
+  "solutions": {
+    "eyebrow": "Our solutions",
+    "title": "Which platform fits the way you sell?",
+    "more": "More Salesforce solutions",
+    "rules": "Scenario rules",
+    "discuss": "Discuss your project",
+    "example": "Example",
+    "reset": "Reset",
+    "hint": "Illustrative terms · Before taxes",
+    "items": [
+      {
+        "tab": "Revenue Cloud",
+        "title": "Salesforce Revenue Cloud",
+        "description": "Connect your product catalog, pricing rules, approvals and billing in Salesforce. We configure the handoff from sales to finance and test each step against your contracts.",
+        "question": "What goes on the first invoice?",
+        "rules": "At $40 per seat per month, the discount applies to a full year of licenses. A one-time $900 setup fee is due with the first payment.",
+        "inputs": ["Seats", "Approved discount", "Billing cycle"],
+        "options": ["Annual", "Quarterly", "Monthly"],
+        "outputs": [
+          "Annual licenses, net",
+          "One-time setup",
+          "Annual order total",
+          "First invoice"
+        ],
+        "notes": ["Paid in one installment.", "Remaining invoices"]
+      },
+      {
+        "tab": "Nue.io",
+        "title": "Nue.io",
+        "description": "Combine subscriptions, credits and usage charges in a single quote. We connect usage data to billing and check how midterm changes affect your next invoice.",
+        "question": "How much usage is billable?",
+        "rules": "The plan costs $0.12 per prepaid credit each month. Only usage above that balance is billed at the extra rate. Unused credits expire.",
+        "inputs": ["Credits used", "Prepaid credits", "Extra credit rate"],
+        "options": ["$0.20", "$0.35", "$0.50"],
+        "outputs": [
+          "Monthly commitment",
+          "Extra credits",
+          "Overage fee",
+          "Monthly invoice"
+        ],
+        "notes": ["Overage charges apply.", "Unused credits"]
+      },
+      {
+        "tab": "Salesforce CPQ",
+        "title": "Salesforce CPQ",
+        "description": "Keep your current setup working as your catalog evolves. We review pricing rules, resolve configuration conflicts and simplify approvals and renewals.",
+        "question": "Who approves this bundle?",
+        "rules": "Each license costs $600 a year. At 50 licenses the volume discount is 10%, and at 100 it is 15%. The extra discount applies next. Premium support is based on the net price.",
+        "inputs": ["Licenses", "Extra discount", "Support"],
+        "options": ["Standard", "Premium (+15%)"],
+        "outputs": [
+          "Volume discount",
+          "Net licenses",
+          "Support fee",
+          "Annual quote"
+        ],
+        "notes": [
+          "Effective discount",
+          "Manager approval required",
+          "Auto-approved",
+          " (limit 20%)."
+        ]
+      },
+      {
+        "tab": "CPQ migration",
+        "title": "Migrating from CPQ",
+        "description": "Decide what to keep, rebuild or retire. We map active contracts and pricing rules, then compare quotes and renewals in parallel before the cutover.",
+        "question": "Is the renewal ready to migrate?",
+        "rules": "Existing contracts renew at $480 per seat per year before discounts. Compare the legacy amount with the new pricing rule and investigate any difference before go-live.",
+        "inputs": ["Seats to renew", "Legacy discount", "Migration rule"],
+        "options": [
+          "List price only",
+          "Carry discount",
+          "Carry discount + 5% uplift"
+        ],
+        "outputs": [
+          "Legacy renewal",
+          "New system",
+          "Difference per seat",
+          "Annual variance"
+        ],
+        "notes": [
+          "Amounts match. Check dates and contract terms next.",
+          "Review the discount or uplift before cutover."
+        ]
+      }
+    ],
+    "clouds": [
+      {
+        "name": "Agentforce",
+        "description": "Design a quoting assistant with defined permissions, approval limits and a handoff to a person when a request falls outside policy."
+      },
+      {
+        "name": "Experience Cloud",
+        "description": "Build a customer or partner portal with access based on roles, accounts and the records each user should see."
+      },
+      {
+        "name": "Sales Cloud",
+        "description": "Connect pipeline stages and forecasting to quoting, so reps can start a proposal from a qualified opportunity."
+      }
+    ]
+  },
+  "process": {
+    "title": "Follow the Revenue Cloud deal from catalog to renewal",
+    "example": "Sample deal",
+    "steps": [
+      {
+        "name": "Catalog",
+        "status": "Catalog synced",
+        "question": "Which products can we bundle?",
+        "answer": "Define products, bundles and eligibility so reps can only select combinations you can deliver.",
+        "receipt": "{seats} annual licenses"
+      },
+      {
+        "name": "Pricing",
+        "status": "Price calculated",
+        "question": "Who can approve a discount?",
+        "answer": "Apply list prices, volume tiers and negotiated discounts to each eligible product.",
+        "receipt": "{discount}% off {base}"
+      },
+      {
+        "name": "Quote",
+        "status": "Quote approved",
+        "question": "What price did the customer accept?",
+        "answer": "Route exceptions to the right approver and generate a quote with the agreed price and terms.",
+        "receipt": "{total} incl. setup"
+      },
+      {
+        "name": "Contract",
+        "status": "Contract signed",
+        "question": "When does coverage begin?",
+        "answer": "Carry accepted terms into the contract, including start dates, commitments and renewal conditions.",
+        "receipt": "12 months"
+      },
+      {
+        "name": "Order",
+        "status": "Order created",
+        "question": "What should the team deliver?",
+        "answer": "Translate signed terms into orders that fulfillment and finance can act on.",
+        "receipt": "{total} order"
+      },
+      {
+        "name": "Invoice",
+        "status": "Invoice sent",
+        "question": "Does the invoice match the quote?",
+        "answer": "Reconcile subscription fees and usage charges with contract terms before issuing the invoice.",
+        "receipt": "{first} first invoice"
+      },
+      {
+        "name": "Payment",
+        "status": "Payment received",
+        "question": "Where is the payment recorded?",
+        "answer": "Match payments to open invoices and flag discrepancies for finance.",
+        "receipt": "First invoice paid"
+      },
+      {
+        "name": "Renewal",
+        "status": "Renewal scheduled",
+        "question": "Which terms carry over?",
+        "answer": "Review usage, contract dates and new pricing before preparing the next offer.",
+        "receipt": "Review in month 11"
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Our services",
+    "title": "How can we join your team?",
+    "description": "We can lead your implementation, take on part of an active project or bring a specialist into your next sprint.",
+    "details": "See how it works",
+    "items": [
+      {
+        "name": "Implementation",
+        "summary": "From discovery through go-live, one team owns the implementation.",
+        "detail": "We document how a sale works today, agree on what needs to change and configure the platform. Your team validates representative quotes and invoices before launch."
+      },
+      {
+        "name": "Project Augmentation",
+        "summary": "Keep your project lead and hand us a specific deliverable.",
+        "detail": "You keep control of the project and its milestones. For a billing workstream, we agree on test cases, run them and hand over the evidence and unresolved issues."
+      },
+      {
+        "name": "Staff Augmentation",
+        "summary": "Add a consultant, developer or architect under your direction.",
+        "detail": "You select the role and set day-to-day priorities. A specialist joins your meetings and follows your release process."
+      },
+      {
+        "name": "Managed Services",
+        "summary": "Get ongoing support and improvements after launch.",
+        "detail": "We agree on coverage, escalation and priorities. Your team can route support requests, changes to pricing rules and enhancements through one backlog."
+      }
+    ]
+  },
+  "story": {
+    "unit": "months",
+    "eyebrow": "Customer story",
+    "title": "A dedicated Revenue Cloud team",
+    "description": "FirstChair provided a dedicated team for two and a half years to support a client’s ongoing work in Salesforce Revenue Cloud.",
+    "action": "Discuss a similar project"
+  },
+  "about": {
+    "eyebrow": "About FirstChair",
+    "title": "Nearshore collaboration across the Americas",
+    "description": "Our consultants in Latin America work with your sales, finance and IT teams during shared business hours. We plan workshops, testing and releases together.",
+    "hint": "Reference times for Bolivia, Honduras, Brazil and Chile use La Paz, Tegucigalpa, São Paulo and Santiago, respectively.",
+    "brazil": "Brazil",
+    "map": "Time zones in the Americas"
+  },
+  "resources": {
+    "eyebrow": "Resources",
+    "title": "A closer look at your options",
+    "label": "Decision guide",
+    "action": "Read the guide",
+    "items": [
+      {
+        "title": "Salesforce CPQ, Revenue Cloud or Nue.io?",
+        "body": "Keep Salesforce CPQ on your shortlist if existing rules meet your needs. Evaluate Revenue Cloud for a connected Salesforce product and order lifecycle. Test Nue.io when subscriptions, prepaid credits or usage drive billing.\n\nAsk each team to quote the same deal, change the plan midterm and reconcile the first invoice. Compare the manual steps, integration work and migration risks."
+      },
+      {
+        "title": "Staff or project augmentation?",
+        "body": "Choose staff augmentation when your lead owns the backlog and needs a specialist. Choose project augmentation when a team can own a defined outcome.\n\nFor billing tests, the first model adds a QA specialist to your sprints. The second assigns a test scope, evidence and handoff to an external team."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQs",
+    "title": "Questions before you start",
+    "items": [
+      {
+        "question": "Do you implement Salesforce beyond Quote-to-Cash?",
+        "answer": "Yes. We scope implementations across sales, service, marketing, commerce and data. We also build Salesforce Flow automations, custom components and integrations with existing systems."
+      },
+      {
+        "question": "How long does a Revenue Cloud implementation take?",
+        "answer": "The estimate depends on pricing complexity, active contracts, integrations and testing. A sample quote, contract and invoice help us scope the work."
+      },
+      {
+        "question": "Should we choose Revenue Cloud or Nue.io?",
+        "answer": "Start with a deal that is hard to quote or bill today. Compare how each platform handles discounts, usage, amendments and renewals with your existing systems."
+      },
+      {
+        "question": "Can you work with our current Salesforce partner?",
+        "answer": "Yes. We can take on an agreed part of a project or add specialists under your project lead."
+      },
+      {
+        "question": "Do we need to migrate from Salesforce CPQ?",
+        "answer": "An existing implementation can often be optimized. Review your contract, roadmap and billing requirements before deciding whether to migrate."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Get in touch",
+    "title": "Talk to an expert.",
+    "description": "Tell us what you’re building, where you’re stuck or which role you need to fill.",
+    "name": "Name",
+    "email": "Work email",
+    "company": "Company",
+    "platform": "Platform",
+    "evaluating": "Still evaluating",
+    "other": "Other Salesforce needs",
+    "service": "How can we help?",
+    "choose": "Help me choose",
+    "migration": "CPQ migration",
+    "details": "Project details",
+    "review": "Review request",
+    "disclaimer": "Design preview. No information is sent.",
+    "preview": "Request preview",
+    "platforms": [
+      "Service Cloud",
+      "Marketing Cloud",
+      "Commerce Cloud",
+      "Data 360 / Data Cloud",
+      "Manufacturing Cloud",
+      "Field Service",
+      "Salesforce Flow",
+      "Apex & LWC",
+      "ERP & API integrations"
+    ]
+  },
+  "footer": {
+    "contact": "Contact",
+    "top": "Back to top"
+  }
+}
