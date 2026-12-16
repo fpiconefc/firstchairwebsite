@@ -1,16 +1,20 @@
 import { art } from "./illustrations.js";
 import { arrow } from "./icons.js";
+
+// Presentation for one resource. `item` is plain content (see docs/sanity-resources.md),
+// so the same card can render entries loaded from a CMS later.
+export function resourceCard(item, index, { label, action }) {
+  return `
+  <button class="guide" id="${item.slug}" data-product="0">
+   <div class="art">${art(index)}</div>
+   <small>${item.category ?? label}</small><h3>${item.title}</h3>
+   <span class="link">${action}${arrow}</span>
+   <template>${item.body}</template>
+  </button>`;
+}
 export function resources(copy) {
   const guides = copy.items
-    .map(
-      (item, index) => `
-  <button class="guide" data-product="0">
-   <div class="art">${art(index)}</div>
-   <small>${copy.label}</small><h3>${item.title}</h3>
-   <span class="link">${copy.action}${arrow}</span>
-   <template>${item.body}</template>
-  </button>`,
-    )
+    .map((item, index) => resourceCard(item, index, copy))
     .join("");
   return `<section class="tint" id="resources"><div class="wrap pad">
   <div class="tag">${copy.eyebrow}</div><h2>${copy.title}</h2>

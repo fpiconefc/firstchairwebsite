@@ -8,7 +8,15 @@ import {
 import { home } from "../src/pages/home.js";
 
 const read = (file) => readFileSync(file, "utf8");
-const styles = ["fonts", "base", "responsive", "brand", "components", "panels"];
+const styles = [
+  "fonts",
+  "base",
+  "responsive",
+  "brand",
+  "components",
+  "panels",
+  "site",
+];
 rmSync("dist", { force: true, recursive: true });
 cpSync("public", "dist", { recursive: true });
 cpSync("src/client", "dist/assets", { recursive: true });

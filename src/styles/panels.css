@@ -88,7 +88,7 @@ main {
 #services .svc {
   border-color: white;
 }
-#about:before,
+#careers:before,
 #questions:before {
   background: linear-gradient(
     105deg,
@@ -109,7 +109,7 @@ main {
   );
 }
 #questions:after,
-#about:after {
+#careers:after {
   display: none;
 }
 .geography .map {
@@ -118,9 +118,7 @@ main {
   padding: 22px 12px;
 }
 .geography p,
-.geography .link,
-.geography #clocks,
-.geography #clocks strong {
+.geography .link {
   color: white;
 }
 .geography .link {
@@ -128,24 +126,6 @@ main {
 }
 .geography .link:hover {
   text-decoration-color: #ffc607;
-}
-.geography #clocks {
-  grid-template-columns: repeat(3, 1fr);
-  border-color: #c9edff99;
-  row-gap: 20px;
-}
-.geography #clocks div {
-  padding-left: 16px;
-  border-color: #c9edff99;
-  font-weight: 600;
-}
-.geography #clocks div:nth-child(3n + 1) {
-  border: 0;
-  padding-left: 0;
-}
-.geography #clocks strong {
-  font-size: 29px;
-  line-height: 34px;
 }
 .faq > div + div {
   border-radius: 12px;
@@ -164,7 +144,7 @@ main {
   color: #203d55;
 }
 @media (max-width: 1023px) {
-  #about:before {
+  #careers:before {
     background: linear-gradient(#0876aa 0%, #0876aa 55%, #77d0ff 87%, #b3e8ff);
   }
   #questions:before {
@@ -199,32 +179,17 @@ main {
   .skyPanel .tabs button.on {
     background: #fff1;
   }
-  .geography #clocks div {
-    font-size: 14px;
-    padding-left: 8px;
-  }
-  .geography #clocks strong {
-    font-size: 25px;
-  }
   .geography .map {
     padding: 16px 6px;
   }
   .faq > div + div {
     padding: 4px 20px;
   }
-  #about:before {
+  #careers:before {
     background: linear-gradient(#0876aa 0%, #0876aa 66%, #77d0ff 90%, #b3e8ff);
   }
   #services:before {
     background: linear-gradient(#0876aa 0%, #0876aa 32%, #63c9fc 63%, #a3dfff);
-  }
-}
-@media (max-width: 380px) {
-  .geography #clocks div {
-    font-size: 13px;
-  }
-  .geography #clocks strong {
-    font-size: 22px;
   }
 }
 
@@ -246,7 +211,6 @@ main {
 dialog article p {
   white-space: pre-line;
 }
-a.langs,
-a.mobileLang {
+a.langs {
   justify-content: center;
 }

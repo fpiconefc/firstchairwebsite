@@ -1,0 +1,104 @@
+// Single source of truth for every destination that will become a page.
+// While `published` is false, links use `fallback`. A null fallback hides the link.
+// To launch a page, build it at the `en`/`es` path and set `published: true`.
+export const SITE_URL = "https://firstchairwebsite.vercel.app";
+
+export const external = {
+  careers: "https://www.firstchairservices.com/about-4",
+  about: "https://www.firstchairservices.com/about-1",
+  appExchange:
+    "https://appexchange.salesforce.com/appxListingDetail?listingId=a0NHu00000slvEIMAY",
+  linkedin: "https://www.linkedin.com/company/firstchair-services",
+};
+
+export const routes = {
+  revenueCloud: {
+    published: false,
+    en: "/en/solutions/revenue-cloud/",
+    es: "/es/soluciones/revenue-cloud/",
+    fallback: "#revenue-cloud",
+  },
+  nue: {
+    published: false,
+    en: "/en/solutions/nue/",
+    es: "/es/soluciones/nue/",
+    fallback: "#nue",
+  },
+  salesforceCpq: {
+    published: false,
+    en: "/en/solutions/salesforce-cpq/",
+    es: "/es/soluciones/salesforce-cpq/",
+    fallback: "#salesforce-cpq",
+  },
+  cpqMigration: {
+    published: false,
+    en: "/en/solutions/salesforce-cpq-migration/",
+    es: "/es/soluciones/migracion-salesforce-cpq/",
+    fallback: "#cpq-migration",
+  },
+  careers: {
+    published: false,
+    en: "/en/careers/",
+    es: "/es/empleos/",
+    fallback: external.careers,
+  },
+  about: {
+    published: false,
+    en: "/en/about/",
+    es: "/es/nosotros/",
+    fallback: external.about,
+  },
+  blog: {
+    published: false,
+    en: "/en/blog/",
+    es: "/es/blog/",
+    fallback: "#resources",
+  },
+  customerStories: {
+    published: false,
+    en: "/en/customer-stories/",
+    es: "/es/casos-de-exito/",
+    fallback: null,
+  },
+  privacy: {
+    published: false,
+    en: "/en/privacy-policy/",
+    es: "/es/politica-de-privacidad/",
+    fallback: null,
+  },
+  terms: {
+    published: false,
+    en: "/en/terms-of-use/",
+    es: "/es/terminos-de-uso/",
+    fallback: null,
+  },
+  accessibility: {
+    published: false,
+    en: "/en/accessibility/",
+    es: "/es/accesibilidad/",
+    fallback: null,
+  },
+};
+
+// Order matches the solution tabs and calculators.
+export const solutionRoutes = [
+  "revenueCloud",
+  "nue",
+  "salesforceCpq",
+  "cpqMigration",
+];
+
+export function href(key, lang) {
+  const route = routes[key];
+  if (!route) throw new Error(`Unknown route: ${key}`);
+  return route.published ? route[lang] : route.fallback;
+}
+
+export const isExternal = (url) => /^https?:\/\//.test(url);
+
+// Attributes for any configured link: external destinations open in a new tab.
+export function linkAttrs(url) {
+  return isExternal(url)
+    ? `href="${url}" target="_blank" rel="noopener"`
+    : `href="${url}"`;
+}

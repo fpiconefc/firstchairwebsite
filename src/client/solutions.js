@@ -1,4 +1,5 @@
 import { scenarios, calculate, money, order } from "./pricing.js";
+import { showDialog } from "./contact.js";
 
 function buttonGroup(selector, initial, change) {
   const buttons = [...document.querySelectorAll(selector + " button")];
@@ -42,11 +43,29 @@ export function createState() {
 }
 export function mountSolutions(state) {
   const panels = [...document.querySelectorAll(".feature")];
+  const linked = panels.findIndex((panel) => "#" + panel.id === location.hash);
+  if (linked >= 0) state.platform = linked;
   const select = buttonGroup(".tabs", state.platform, (index) => {
     state.platform = index;
     panels.forEach((panel, i) => (panel.hidden = i !== index));
   });
-  document.querySelector(".actions .link").onclick = () => select(0);
+  // Explore links keep their final URL in routes.js. Until a solution page is
+  // published they point to the solution's panel: open it with an overview.
+  document.querySelectorAll("a[data-explore]").forEach((link) => {
+    link.onclick = (event) => {
+      if (!link.getAttribute("href").startsWith("#")) return;
+      event.preventDefault();
+      const index = Number(link.dataset.explore);
+      const panel = panels[index];
+      select(index);
+      panel.scrollIntoView({ block: "start" });
+      showDialog(
+        panel.querySelector("h3").textContent,
+        panel.querySelector(".overview").content.textContent,
+        panel.querySelector(".ctaPair [data-product]"),
+      );
+    };
+  });
   const info = document.querySelector(".info");
   const showStep = buttonGroup(".rail", state.step, (index, button) => {
     state.step = index;

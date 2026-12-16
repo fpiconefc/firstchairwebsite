@@ -1,29 +1,79 @@
 import { icon } from "./icons.js";
+import { headerLinks, footerColumns, legalLinks } from "../config/navigation.js";
+import { external, href, linkAttrs } from "../config/routes.js";
+
 const brand =
-  '<a href="#home" class="brand"><img alt="" src="/images/firstchair.png">FirstChair</a>';
-function links({ navigation }) {
-  return Object.entries(navigation)
-    .map(([id, label]) => `<a href="#${id}">${label}</a>`)
-    .join("");
-}
+  '<a href="#home" class="brand"><img alt="" src="/images/firstchair.png" width="240" height="160">FirstChair</a>';
+const mail = "M3 5h18v14H3zM3 6l9 7 9-7";
+const linkedin =
+  "M4 4h16v16H4zM8 10.5V16M8 7.5v.01M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0V16";
+const svg = (d, size = 20) =>
+  `<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+
 export function header(copy, lang) {
   const spanish = lang === "es";
   const next = spanish ? "en" : "es";
-  const languageLink = (cls) =>
-    `<a href="/${next}/" hreflang="${next}" class="${cls}" aria-label="${copy.language}">${spanish ? "EN / <b>ES</b>" : "<b>EN</b> / ES"}</a>`;
-  return `<header class="wrap">
+  const visible = spanish ? "EN / <b>ES</b>" : "<b>EN</b> / ES";
+  const links = headerLinks
+    .map(({ key, href: target }) => `<a href="${target}">${copy.navigation[key]}</a>`)
+    .join("");
+  return `<header class="site">
+  <div class="wrap bar">
    ${brand}
-   <nav id="navigation">${links(copy)}${languageLink("langs")}<a class="pill outline" href="#contact">${copy.cta}</a></nav>
-   ${languageLink("mobileLang")}
-   <button class="menu" aria-label="${copy.menu}" aria-expanded="false" aria-controls="navigation">${icon(14)}</button>
+   <nav id="navigation" aria-label="${copy.mainNav}">${links}<a class="pill outline navCta" href="#contact">${copy.cta}</a></nav>
+   <div class="tools">
+    <a href="/${next}/" hreflang="${next}" lang="${next}" class="langs" aria-label="EN / ES — ${copy.language}">${visible}</a>
+    <a class="pill outline headCta" href="#contact">${copy.cta}</a>
+    <button class="menu" aria-label="${copy.menu}" aria-expanded="false" aria-controls="navigation">${icon(14)}</button>
+   </div>
+  </div>
  </header>`;
 }
-export function footer(copy) {
-  return `<footer><div class="wrap">
-   <div class="row">${brand}${links(copy)}<a href="#partners">Partners</a><a href="#contact">${copy.footer.contact}</a></div>
-   <div class="row"><span>© 2026 FirstChair Services</span>
-    <a href="https://appexchange.salesforce.com/appxListingDetail?listingId=a0NHu00000slvEIMAY" target="_blank" rel="noopener">Salesforce Consulting Partner</a>
-    <a href="#home">${copy.footer.top}</a>
+
+function footerLink(link, labels, lang) {
+  const target = link.route ? href(link.route, lang) : link.href;
+  if (!target) return ""; // Unpublished page without a temporary destination.
+  const data =
+    link.explore !== undefined
+      ? ` data-explore="${link.explore}"`
+      : link.opens
+        ? " data-opens"
+        : "";
+  return `<li><a ${linkAttrs(target)}${data}>${labels[link.key]}</a></li>`;
+}
+
+export function footer(copy, lang) {
+  const f = copy.footer;
+  const columns = footerColumns
+    .map(
+      (column) => `
+   <div class="footCol">
+    <h2 id="foot-${column.key}">${f.columns[column.key]}</h2>
+    <ul aria-labelledby="foot-${column.key}">${column.links.map((link) => footerLink(link, f.links, lang)).join("")}</ul>
+   </div>`,
+    )
+    .join("");
+  const legal = legalLinks
+    .map((key) => [key, href(key, lang)])
+    .filter(([, target]) => target)
+    .map(([key, target]) => `<a ${linkAttrs(target)}>${f.legal[key]}</a>`);
+  return `<footer class="siteFooter"><div class="wrap">
+  <div class="footGrid">
+   <div class="footBrand">
+    ${brand}
+    <p>${f.description}</p>
+    <a class="footMail" href="mailto:info@firstchairservices.com">${svg(mail)}info@firstchairservices.com</a>
+    <a class="footPartner" ${linkAttrs(external.appExchange)}>${f.appExchange}</a>
+    <div class="social">
+     <a ${linkAttrs(external.linkedin)} aria-label="${f.linkedin}">${svg(linkedin, 22)}</a>
+    </div>
    </div>
+   <nav class="footNav" aria-label="${f.nav}">${columns}
+   </nav>
+  </div>
+  <div class="footBottom">
+   <span>© <span data-year>${new Date().getFullYear()}</span> FirstChair Services</span>
+   <div class="footLegal">${[...legal, `<a href="#home">${f.top}</a>`].join('<span aria-hidden="true">·</span>')}</div>
+  </div>
  </div></footer>`;
 }

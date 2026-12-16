@@ -1,15 +1,16 @@
 {
   "meta": {
-    "description": "FirstChair implements Salesforce Revenue Cloud, Nue, CPQ, Sales Cloud, Service Cloud and more. Explore nearshore consulting, automation and integration services.",
-    "title": "FirstChair Services — Salesforce & Quote-to-Cash consulting"
+    "description": "Nearshore Salesforce Quote-to-Cash consulting: Revenue Cloud and Nue.io implementation, Salesforce CPQ optimization and migration, and staff augmentation.",
+    "title": "Salesforce Revenue Cloud & CPQ Consulting | FirstChair Services",
+    "locale": "en-US",
+    "ogLocale": "en_US"
   },
   "skip": "Skip to content",
+  "mainNav": "Main navigation",
   "navigation": {
     "solutions": "Solutions",
     "services": "Services",
-    "stories": "Customer Story",
-    "resources": "Resources",
-    "about": "About"
+    "resources": "Resources"
   },
   "language": "Cambiar a español",
   "menu": "Menu",
@@ -29,7 +30,6 @@
     "title": "Which platform fits the way you sell?",
     "more": "More Salesforce solutions",
     "rules": "Scenario rules",
-    "discuss": "Discuss your project",
     "example": "Example",
     "reset": "Reset",
     "hint": "Illustrative terms · Before taxes",
@@ -48,7 +48,9 @@
           "Annual order total",
           "First invoice"
         ],
-        "notes": ["Paid in one installment.", "Remaining invoices"]
+        "notes": ["Paid in one installment.", "Remaining invoices"],
+        "explore": "Explore Revenue Cloud",
+        "overview": "Salesforce Revenue Cloud connects the product catalog, pricing, quotes, contracts, orders and billing in Salesforce, so the terms a customer accepts carry through to the invoice.\n\nAs an implementation partner, FirstChair documents how you sell today, configures products, pricing rules and approvals, and tests representative quotes, amendments, renewals and invoices with your sales and finance teams before go-live. We can lead the project or add consultants, developers and QA specialists to your team."
       },
       {
         "tab": "Nue.io",
@@ -64,7 +66,9 @@
           "Overage fee",
           "Monthly invoice"
         ],
-        "notes": ["Overage charges apply.", "Unused credits"]
+        "notes": ["Overage charges apply.", "Unused credits"],
+        "explore": "Explore Nue.io",
+        "overview": "Nue.io is a Quote-to-Cash platform built on Salesforce for subscription, usage-based and hybrid pricing.\n\nFirstChair configures plans, prepaid credits and usage charges, connects usage data to billing, and tests how upgrades, midterm changes and renewals affect the next invoice. Nue.io is worth evaluating when credits or consumption drive a significant share of your revenue."
       },
       {
         "tab": "Salesforce CPQ",
@@ -85,7 +89,9 @@
           "Manager approval required",
           "Auto-approved",
           " (limit 20%)."
-        ]
+        ],
+        "explore": "Explore Salesforce CPQ",
+        "overview": "If your Salesforce CPQ rules still support the way you sell, optimizing the existing setup can be the fastest path.\n\nFirstChair reviews price rules, product rules and approval processes, resolves configuration conflicts and documents the setup so your team can maintain it as the catalog changes. We also help you compare that path with Revenue Cloud or Nue.io before you commit to a migration."
       },
       {
         "tab": "CPQ migration",
@@ -108,7 +114,9 @@
         "notes": [
           "Amounts match. Check dates and contract terms next.",
           "Review the discount or uplift before cutover."
-        ]
+        ],
+        "explore": "Explore CPQ Migration",
+        "overview": "Consider migrating from Salesforce CPQ when your roadmap or billing requirements call for a different Quote-to-Cash platform, or when maintaining customizations slows down every pricing change.\n\nFirstChair maps active contracts, products and pricing rules, agrees with you on what to keep, rebuild or retire, and compares quotes and renewals in both systems before cutover, so differences are resolved before go-live."
       }
     ],
     "clouds": [
@@ -216,20 +224,21 @@
       }
     ]
   },
-  "story": {
-    "unit": "months",
-    "eyebrow": "Customer story",
-    "title": "A dedicated Revenue Cloud team",
-    "description": "FirstChair provided a dedicated team for two and a half years to support a client’s ongoing work in Salesforce Revenue Cloud.",
-    "action": "Discuss a similar project"
+  "experience": {
+    "value": "3+",
+    "unit": "years",
+    "eyebrow": "Our experience",
+    "title": "Dedicated Salesforce Revenue Cloud teams",
+    "description": "For more than three years, FirstChair has provided implementation teams to companies adopting Salesforce Revenue Cloud. We work with sales and finance teams to configure pricing, test quotes and confirm that invoices match the agreed terms.",
+    "action": "Explore Revenue Cloud"
   },
-  "about": {
-    "eyebrow": "About FirstChair",
-    "title": "Nearshore collaboration across the Americas",
-    "description": "Our consultants in Latin America work with your sales, finance and IT teams during shared business hours. We plan workshops, testing and releases together.",
-    "hint": "Reference times for Bolivia, Honduras, Brazil and Chile use La Paz, Tegucigalpa, São Paulo and Santiago, respectively.",
+  "careers": {
+    "eyebrow": "Join FirstChair",
+    "title": "Want to work with us?",
+    "description": "Join a team of Salesforce consultants, developers, architects and QA specialists working together across the Americas. Help companies solve real challenges in pricing, quoting and billing while building your career in the Salesforce ecosystem.",
+    "action": "Careers",
     "brazil": "Brazil",
-    "map": "Time zones in the Americas"
+    "map": "Map of the Americas connecting Missoula, Honduras, Bolivia, Chile, Brazil and Buenos Aires"
   },
   "resources": {
     "eyebrow": "Resources",
@@ -238,10 +247,12 @@
     "action": "Read the guide",
     "items": [
       {
+        "slug": "salesforce-cpq-revenue-cloud-or-nue",
         "title": "Salesforce CPQ, Revenue Cloud or Nue.io?",
         "body": "Keep Salesforce CPQ on your shortlist if existing rules meet your needs. Evaluate Revenue Cloud for a connected Salesforce product and order lifecycle. Test Nue.io when subscriptions, prepaid credits or usage drive billing.\n\nAsk each team to quote the same deal, change the plan midterm and reconcile the first invoice. Compare the manual steps, integration work and migration risks."
       },
       {
+        "slug": "staff-or-project-augmentation",
         "title": "Staff or project augmentation?",
         "body": "Choose staff augmentation when your lead owns the backlog and needs a specialist. Choose project augmentation when a team can own a defined outcome.\n\nFor billing tests, the first model adds a QA specialist to your sprints. The second assigns a test scope, evidence and handoff to an external team."
       }
@@ -303,7 +314,42 @@
     ]
   },
   "footer": {
-    "contact": "Contact",
+    "description": "Nearshore Salesforce consulting and Quote-to-Cash implementation services for companies across the Americas.",
+    "appExchange": "Salesforce Consulting Partner on AppExchange",
+    "linkedin": "FirstChair Services on LinkedIn",
+    "nav": "Footer",
+    "columns": {
+      "why": "Why FirstChair",
+      "solutions": "Solutions",
+      "services": "Services",
+      "resources": "Resources"
+    },
+    "links": {
+      "about": "About FirstChair",
+      "experience": "Our Revenue Cloud Experience",
+      "partners": "Partners & Technologies",
+      "careers": "Careers",
+      "revenueCloud": "Salesforce Revenue Cloud",
+      "nue": "Nue.io",
+      "salesforceCpq": "Salesforce CPQ",
+      "cpqMigration": "CPQ Migration",
+      "agentforce": "Agentforce",
+      "experienceCloud": "Experience Cloud",
+      "salesCloud": "Sales Cloud",
+      "implementation": "Implementation",
+      "projectAugmentation": "Project Augmentation",
+      "staffAugmentation": "Staff Augmentation",
+      "managedServices": "Managed Services",
+      "blog": "Blog",
+      "customerStories": "Customer Stories",
+      "faq": "Frequently Asked Questions",
+      "contact": "Contact"
+    },
+    "legal": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use",
+      "accessibility": "Accessibility"
+    },
     "top": "Back to top"
   }
 }
