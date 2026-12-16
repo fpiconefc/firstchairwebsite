@@ -1,11 +1,13 @@
 import { sculpt, wave } from "./illustrations.js";
 import { arrow } from "./icons.js";
+import { href } from "../config/routes.js";
+import { serviceIds } from "../config/navigation.js";
 
 export function services(copy) {
   const cards = copy.items
     .map(
       (item, i) => `
-  <button class="svc" data-service="${i + 1}">
+  <button class="svc" id="${serviceIds[i]}" data-service="${i + 1}">
    ${sculpt(i)}<h3>${item.name}</h3><p>${item.summary}</p>
    <span class="link">${copy.details}${arrow}</span>
    <template>${item.detail}</template>
@@ -20,12 +22,13 @@ export function services(copy) {
   <div class="serviceList">${cards}</div>
  </div></section>`;
 }
-export function story(copy) {
-  return `<section class="story" id="stories"><div class="wrap caseGrid">
-   <div class="num">${wave(2)}<div>30<span>${copy.unit}</span></div></div>
+// Revenue Cloud experience. The figure describes FirstChair's experience, not a single client.
+export function experience(copy, lang) {
+  return `<section class="story" id="experience"><div class="wrap caseGrid">
+   <div class="num">${wave(2)}<div>${copy.value}<span>${copy.unit}</span></div></div>
    <div class="caseText"><div class="tag">${copy.eyebrow}</div>
     <h2>${copy.title}</h2><p>${copy.description}</p>
-    <a href="#contact" class="link" data-product="1" data-service="0">${copy.action}${arrow}</a>
+    <a class="link" href="${href("revenueCloud", lang)}" data-explore="0">${copy.action}${arrow}</a>
    </div>
  </div></section>`;
 }

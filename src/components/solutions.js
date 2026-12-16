@@ -1,7 +1,13 @@
 import { icon, arrow } from "./icons.js";
 import { wave } from "./illustrations.js";
 import { scenarios, calculate, money, order } from "../client/pricing.js";
-function panel(copy, item, index) {
+import { href, routes, solutionRoutes } from "../config/routes.js";
+import { cloudIds } from "../config/navigation.js";
+// Contact form preselection: product index, then service index.
+const contactChoice = (index) =>
+  `data-product="${Math.min(index + 1, 3)}" data-service="${index === 3 ? 5 : 1}"`;
+function panel(copy, item, index, cta, lang) {
+  const id = routes[solutionRoutes[index]].fallback.slice(1);
   const { ranges, defaults } = scenarios[index];
   const { lines, note } = calculate(index, defaults, item.notes);
   const sliders = ranges
@@ -25,11 +31,15 @@ function panel(copy, item, index) {
         `<div><span>${item.outputs[i]}</span><b>${typeof value === "number" ? money(value) : value}</b></div>`,
     )
     .join("");
-  return `<div class="feature pair"${index ? " hidden" : ""}>
+  return `<div class="feature pair" id="${id}"${index ? " hidden" : ""}>
    <div class="featText">
     <h3>${item.title}</h3><p>${item.description}</p>
     <div class="basis"><small>${copy.rules}</small><p>${item.rules}</p></div>
-    <a class="primary" href="#contact" data-service="${index === 3 ? 5 : 1}" data-product="${Math.min(index + 1, 3)}">${copy.discuss}${arrow}</a>
+    <div class="ctaPair">
+     <a class="primary" href="${href(solutionRoutes[index], lang)}" data-explore="${index}">${item.explore}${arrow}</a>
+     <a class="pill" href="#contact" ${contactChoice(index)}>${cta}</a>
+    </div>
+    <template class="overview">${item.overview}</template>
    </div>
    <div class="example">${wave(1)}
     <div class="sheet">
@@ -42,13 +52,13 @@ function panel(copy, item, index) {
    </div>
  </div>`;
 }
-export function solutions(copy) {
+export function solutions({ solutions: copy, cta }, lang) {
   return `<section id="solutions" class="skyPanel"><div class="wrap pad platforms">
    <div class="tag">${copy.eyebrow}</div><h2>${copy.title}</h2>
    <div class="tabs">${copy.items.map((item, i) => `<button class="${i ? "" : "on"}" aria-pressed="${!i}">${item.tab}</button>`).join("")}</div>
-   ${copy.items.map((item, index) => panel(copy, item, index)).join("")}
+   ${copy.items.map((item, index) => panel(copy, item, index, cta, lang)).join("")}
    <div class="minor"><small>${copy.more}</small>
-    ${copy.clouds.map((c, i) => `<button data-product="${i + 4}">${icon(16 + i)}${c.name}${arrow}<template>${c.description}</template></button>`).join("")}
+    ${copy.clouds.map((c, i) => `<button id="${cloudIds[i]}" data-product="${i + 4}">${icon(16 + i)}${c.name}${arrow}<template>${c.description}</template></button>`).join("")}
    </div>
  </div></section>`;
 }

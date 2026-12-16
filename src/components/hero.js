@@ -1,5 +1,5 @@
-import { header } from "./navigation.js";
 import { icon, arrow } from "./icons.js";
+import { href } from "../config/routes.js";
 export function hero(copy, lang) {
   const { hero, process } = copy;
   const ticks = process.steps
@@ -9,7 +9,6 @@ export function hero(copy, lang) {
     )
     .join("");
   return `<section class="hero" id="home">
-  ${header(copy, lang)}
   <div class="wrap intro">
    <div class="copy">
     <div class="tag">${hero.eyebrow}</div>
@@ -17,7 +16,7 @@ export function hero(copy, lang) {
     <p>${hero.description}</p>
     <div class="actions">
      <a class="pill" href="#contact">${copy.cta}${arrow}</a>
-     <a class="link" href="#solutions">${hero.explore}${arrow}</a>
+     <a class="link" href="${href("revenueCloud", lang)}" data-explore="0">${hero.explore}${arrow}</a>
     </div>
    </div>
    <div class="stage" aria-hidden="true"><canvas></canvas><div class="note"></div></div>

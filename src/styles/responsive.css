@@ -2,10 +2,6 @@
   .wrap {
     width: 92%;
   }
-  nav {
-    gap: 15px;
-    font-size: 13px;
-  }
   .brand {
     font-size: 21px;
   }
@@ -32,29 +28,6 @@
   }
 }
 @media (max-width: 950px) {
-  .menu {
-    display: block;
-  }
-  nav {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    right: 0;
-    padding: 25px;
-    background: #102b42;
-    border: 1px solid #45637a;
-    border-radius: 15px;
-    flex-direction: column;
-    align-items: start;
-    font-size: 16px;
-  }
-  nav.open {
-    display: flex;
-  }
-  header {
-    height: 78px;
-  }
   .copy p {
     font-size: 16px;
     max-width: 90%;
@@ -223,9 +196,6 @@
   }
   .faq summary {
     font-size: 17px;
-  }
-  footer .brand {
-    width: 100%;
   }
   .ticks button {
     width: 18px;

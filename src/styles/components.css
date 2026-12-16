@@ -14,7 +14,6 @@ small,
 .guide small,
 .tabs button,
 .rail button,
-#clocks,
 .adjust,
 .pick,
 .form p,
@@ -41,17 +40,6 @@ summary,
     linear-gradient(125deg, #fff 25%, #f2f7fb 85%);
   border-bottom: 1px solid #c4d6e5;
 }
-header {
-  border-bottom: 1px solid #c4d6e591;
-  height: 84px;
-}
-.hero nav,
-.langs,
-.langs b,
-.mobileLang,
-.mobileLang b,
-.hero .menu,
-.outline,
 .hero .tag,
 .hero .control,
 .hero .copy p,
@@ -63,14 +51,6 @@ header {
 }
 .hero .sky {
   color: #195781;
-}
-.hero .outline {
-  border: 1px solid #195781;
-  color: #113e62 !important;
-  background: white;
-}
-.hero .outline:hover {
-  background: #ddeffc;
 }
 .hero .copy p {
   font-size: 20px;
@@ -110,9 +90,6 @@ header {
     linear-gradient(90deg, transparent, #000 29%, #000 90%, transparent),
     linear-gradient(0deg, transparent, #000 14%, #000 90%, transparent);
   mask-composite: intersect;
-}
-nav {
-  gap: clamp(12px, 1.55vw, 26px);
 }
 .primary {
   background: #fff;
@@ -402,18 +379,6 @@ nav {
 .guide .link {
   color: #124d74;
 }
-footer {
-  background: white;
-  border-top: 1px solid #c4d6e5;
-  color: #0a2036;
-}
-footer .row + .row {
-  color: #203d55;
-  border-color: #c4d6e5;
-}
-footer .row {
-  gap: 18px;
-}
 .contact {
   background: linear-gradient(115deg, #e8f5ff, #f2f7fb);
 }
@@ -439,22 +404,8 @@ footer .row {
   .example {
     padding: 24px;
   }
-  .hero nav {
-    font-size: 12px;
-    gap: 14px;
-  }
-  .hero .outline {
-    font-size: 12px;
-    padding-inline: 12px;
-  }
 }
 @media (max-width: 1120px) {
-  .hero nav {
-    gap: 11px;
-  }
-  .hero .outline {
-    display: none;
-  }
   .svc h3 {
     font-size: 17px;
   }
@@ -485,16 +436,6 @@ footer .row {
   }
 }
 @media (max-width: 1023px) {
-  .hero nav {
-    background: white;
-    border: 1px solid #abc5d9;
-    font-size: 15px;
-    gap: 3px;
-    box-shadow: 0 8px 24px #0614211f;
-  }
-  .hero .outline {
-    display: inline-flex;
-  }
   .hero .copy p {
     font-size: 17px;
   }

@@ -1,15 +1,16 @@
 {
   "meta": {
-    "description": "Implementación de Salesforce Revenue Cloud, Nue, CPQ, Sales Cloud y Service Cloud. Consultoría nearshore, automatización e integración de Salesforce.",
-    "title": "FirstChair Services — Consultoría Salesforce y Quote-to-Cash"
+    "description": "Consultoría nearshore de Salesforce Quote-to-Cash: implementación de Revenue Cloud y Nue.io, optimización y migración de Salesforce CPQ y staff augmentation.",
+    "title": "Consultoría Salesforce Revenue Cloud y CPQ | FirstChair Services",
+    "locale": "es-419",
+    "ogLocale": "es_LA"
   },
   "skip": "Saltar al contenido",
+  "mainNav": "Navegación principal",
   "navigation": {
     "solutions": "Soluciones",
     "services": "Servicios",
-    "stories": "Caso",
-    "resources": "Recursos",
-    "about": "Nosotros"
+    "resources": "Recursos"
   },
   "language": "Switch to English",
   "menu": "Menú",
@@ -29,7 +30,6 @@
     "title": "¿Qué plataforma se adapta a tu forma de vender?",
     "more": "Más soluciones Salesforce",
     "rules": "Reglas del ejemplo",
-    "discuss": "Cuéntanos tu proyecto",
     "example": "Ejemplo",
     "reset": "Restablecer",
     "hint": "Condiciones ilustrativas · Antes de impuestos",
@@ -48,7 +48,9 @@
           "Total del pedido anual",
           "Primera factura"
         ],
-        "notes": ["Pago único.", "Facturas restantes"]
+        "notes": ["Pago único.", "Facturas restantes"],
+        "explore": "Conoce Revenue Cloud",
+        "overview": "Salesforce Revenue Cloud conecta el catálogo de productos, los precios, las cotizaciones, los contratos, los pedidos y la facturación en Salesforce, para que las condiciones que acepta el cliente lleguen sin cambios a la factura.\n\nComo partner de implementación, FirstChair releva cómo vendes hoy, configura productos, reglas de precios y aprobaciones, y prueba con tus equipos de ventas y finanzas cotizaciones, modificaciones, renovaciones y facturas representativas antes de salir a producción. Podemos liderar el proyecto o sumar consultores, desarrolladores y especialistas en calidad a tu equipo."
       },
       {
         "tab": "Nue.io",
@@ -68,7 +70,9 @@
           "Cargo adicional",
           "Factura mensual"
         ],
-        "notes": ["Se aplica el cargo por excedente.", "Créditos sin usar"]
+        "notes": ["Se aplica el cargo por excedente.", "Créditos sin usar"],
+        "explore": "Conoce Nue.io",
+        "overview": "Nue.io es una plataforma Quote-to-Cash construida sobre Salesforce para precios por suscripción, por consumo e híbridos.\n\nFirstChair configura planes, créditos prepagos y cargos por consumo, conecta los datos de uso con la facturación y prueba cómo las ampliaciones, los cambios de plan y las renovaciones afectan la próxima factura. Conviene evaluar Nue.io cuando los créditos o el consumo representan una parte importante de tus ingresos."
       },
       {
         "tab": "Salesforce CPQ",
@@ -89,7 +93,9 @@
           "Requiere aprobación gerencial",
           "Aprobación automática",
           " (límite 20%)."
-        ]
+        ],
+        "explore": "Conoce Salesforce CPQ",
+        "overview": "Si las reglas de Salesforce CPQ siguen respondiendo a tu forma de vender, optimizar la configuración actual puede ser el camino más rápido.\n\nFirstChair revisa reglas de precios, reglas de producto y procesos de aprobación, resuelve conflictos de configuración y documenta la solución para que tu equipo pueda mantenerla a medida que cambia el catálogo. También te ayudamos a comparar esa opción con Revenue Cloud o Nue.io antes de decidir una migración."
       },
       {
         "tab": "Migración de CPQ",
@@ -116,7 +122,9 @@
         "notes": [
           "Importes iguales. Revisa fechas y condiciones.",
           "Revisa el descuento o el aumento antes de migrar."
-        ]
+        ],
+        "explore": "Conoce la migración de CPQ",
+        "overview": "Conviene evaluar una migración desde Salesforce CPQ cuando tu hoja de ruta o tus requisitos de facturación exigen otra plataforma Quote-to-Cash, o cuando mantener las personalizaciones demora cada cambio de precios.\n\nFirstChair releva contratos activos, productos y reglas de precios, define contigo qué mantener, rediseñar o retirar, y compara cotizaciones y renovaciones en ambos sistemas antes del cambio, para resolver las diferencias antes de salir a producción."
       }
     ],
     "clouds": [
@@ -224,20 +232,21 @@
       }
     ]
   },
-  "story": {
-    "unit": "meses",
-    "eyebrow": "Caso de cliente",
-    "title": "Un equipo dedicado a Revenue Cloud",
-    "description": "Durante dos años y medio, FirstChair aportó un equipo dedicado para dar continuidad al trabajo del cliente en Salesforce Revenue Cloud.",
-    "action": "Consulta por un proyecto similar"
+  "experience": {
+    "value": "3+",
+    "unit": "años",
+    "eyebrow": "Nuestra experiencia",
+    "title": "Equipos dedicados de Salesforce Revenue Cloud",
+    "description": "Desde hace más de tres años, FirstChair aporta equipos de implementación a empresas que adoptan Salesforce Revenue Cloud. Trabajamos con los equipos de ventas y finanzas para configurar precios, probar cotizaciones y verificar que las facturas reflejen las condiciones acordadas.",
+    "action": "Conoce Revenue Cloud"
   },
-  "about": {
-    "eyebrow": "Sobre FirstChair",
-    "title": "Colaboración nearshore en América",
-    "description": "Desde Latinoamérica trabajamos con tus equipos de ventas, finanzas y tecnología en horarios compartidos. Coordinamos talleres, pruebas y entregas en conjunto.",
-    "hint": "Para Bolivia, Honduras, Brasil y Chile usamos como referencia La Paz, Tegucigalpa, São Paulo y Santiago, respectivamente.",
+  "careers": {
+    "eyebrow": "Únete a FirstChair",
+    "title": "¿Quieres trabajar con nosotros?",
+    "description": "Forma parte de un equipo de consultores, desarrolladores, arquitectos y especialistas en calidad que colaboran en proyectos de Salesforce en toda América. Ayuda a las empresas a resolver desafíos de precios, cotización y facturación mientras desarrollas tu carrera profesional.",
+    "action": "Trabaja con nosotros",
     "brazil": "Brasil",
-    "map": "Husos horarios en América"
+    "map": "Mapa de América que conecta Missoula, Honduras, Bolivia, Chile, Brasil y Buenos Aires"
   },
   "resources": {
     "eyebrow": "Recursos",
@@ -246,10 +255,12 @@
     "action": "Leer la guía",
     "items": [
       {
+        "slug": "salesforce-cpq-revenue-cloud-o-nue",
         "title": "¿Salesforce CPQ, Revenue Cloud o Nue.io?",
         "body": "Considera conservar CPQ si cubre los requisitos actuales. Evalúa Revenue Cloud para conectar catálogo y pedidos en Salesforce. Prueba Nue.io si facturas por consumo, créditos o suscripciones.\n\nCotiza la misma operación, cambia el plan a mitad del contrato y concilia la primera factura en cada alternativa. Compara pasos manuales, integraciones y riesgos de migración."
       },
       {
+        "slug": "staff-o-project-augmentation",
         "title": "¿Staff o project augmentation?",
         "body": "Elige staff augmentation si diriges las tareas y necesitas un especialista. Elige project augmentation si puedes delegar un resultado concreto.\n\nPara probar facturación, el primer modelo incorpora un especialista a tus sprints. El segundo asigna las pruebas, sus evidencias y la entrega a un equipo externo."
       }
@@ -311,7 +322,42 @@
     ]
   },
   "footer": {
-    "contact": "Contacto",
+    "description": "Consultoría nearshore de Salesforce e implementación de soluciones Quote-to-Cash para empresas de toda América.",
+    "appExchange": "Salesforce Consulting Partner en AppExchange",
+    "linkedin": "FirstChair Services en LinkedIn",
+    "nav": "Pie de página",
+    "columns": {
+      "why": "Por qué FirstChair",
+      "solutions": "Soluciones",
+      "services": "Servicios",
+      "resources": "Recursos"
+    },
+    "links": {
+      "about": "Sobre FirstChair",
+      "experience": "Nuestra experiencia en Revenue Cloud",
+      "partners": "Partners y tecnologías",
+      "careers": "Empleos",
+      "revenueCloud": "Salesforce Revenue Cloud",
+      "nue": "Nue.io",
+      "salesforceCpq": "Salesforce CPQ",
+      "cpqMigration": "Migración de CPQ",
+      "agentforce": "Agentforce",
+      "experienceCloud": "Experience Cloud",
+      "salesCloud": "Sales Cloud",
+      "implementation": "Implementación",
+      "projectAugmentation": "Project Augmentation",
+      "staffAugmentation": "Staff Augmentation",
+      "managedServices": "Soporte gestionado",
+      "blog": "Blog",
+      "customerStories": "Casos de éxito",
+      "faq": "Preguntas frecuentes",
+      "contact": "Contacto"
+    },
+    "legal": {
+      "privacy": "Política de privacidad",
+      "terms": "Términos de uso",
+      "accessibility": "Accesibilidad"
+    },
     "top": "Volver arriba"
   }
 }

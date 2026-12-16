@@ -3,7 +3,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 25px;
+  scroll-padding-top: 100px;
 }
 body {
   margin: 0;
@@ -122,8 +122,6 @@ small,
   padding-block: clamp(72px, 7.5vw, 126px);
 }
 .row,
-header,
-nav,
 .brand,
 .actions,
 .pill,
@@ -132,8 +130,7 @@ nav,
   display: flex;
   align-items: center;
 }
-.row,
-header {
+.row {
   justify-content: space-between;
   gap: 22px;
 }
@@ -145,20 +142,6 @@ header {
 }
 .brand img {
   width: 46px;
-}
-header {
-  height: 94px;
-  position: relative;
-  z-index: 9;
-}
-nav {
-  gap: clamp(16px, 2.1vw, 40px);
-  font-size: 14px;
-  font-weight: 490;
-  color: #e1eaf3;
-}
-nav a {
-  white-space: nowrap;
 }
 .pill,
 .link {
@@ -203,9 +186,6 @@ nav a {
 .actions {
   gap: 28px;
   flex-wrap: wrap;
-}
-.menu {
-  display: none;
 }
 .hero {
   position: relative;
@@ -631,18 +611,6 @@ label:nth-child(n + 3),
 }
 .contact {
   background: linear-gradient(120deg, #071624, #103654);
-}
-footer {
-  font-size: 14px;
-}
-footer .row {
-  padding: 34px 0;
-  flex-wrap: wrap;
-}
-footer .row + .row {
-  border-top: 1px solid #ffffff24;
-  color: #aec3d7;
-  padding: 20px 0;
 }
 dialog {
   border: 0;
