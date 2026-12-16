@@ -1,0 +1,105 @@
+import { header, footer } from "../components/navigation.js";
+import {
+  opening,
+  walkthrough,
+  billing,
+  architecture,
+  consulting,
+} from "../components/revenue.js";
+import { inquiry, questions } from "../components/inquiry.js";
+import { SITE_URL, routes, external } from "../config/routes.js";
+
+const escape = (s) =>
+  s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+
+export function revenuePage(c, r, lang) {
+  const url = (key) => SITE_URL + routes.revenueCloud[key];
+  const canonical = url(lang),
+    title = escape(r.meta.title),
+    description = escape(r.meta.description);
+  const org = SITE_URL + "/#organization";
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": org,
+        name: "FirstChair Services",
+        url: SITE_URL + "/",
+        logo: SITE_URL + "/images/firstchair.png",
+        sameAs: [external.appExchange, external.linkedin],
+      },
+      {
+        "@type": "Service",
+        name: r.services[0][0],
+        serviceType: "Salesforce Revenue Cloud",
+        provider: { "@id": org },
+        url: canonical,
+        description: r.meta.description,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: r.hero.home,
+            item: SITE_URL + "/" + lang + "/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Revenue Cloud",
+            item: canonical,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": canonical + "#questions",
+        inLanguage: c.meta.locale,
+        mainEntity: r.faqs.map(([name, text]) => ({
+          "@type": "Question",
+          name,
+          acceptedAnswer: { "@type": "Answer", text },
+        })),
+      },
+    ],
+  };
+  return `<!doctype html>
+<html lang="${lang}"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${canonical}">
+<link rel="alternate" hreflang="en" href="${url("en")}">
+<link rel="alternate" hreflang="es" href="${url("es")}">
+<link rel="alternate" hreflang="x-default" href="${url("en")}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FirstChair Services">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:locale" content="${c.meta.ogLocale}">
+<link rel="preload" href="/fonts/montserrat-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/revenue.css">
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
+<script type="module" src="/assets/revenue.js"></script>
+</head><body>
+<div id="root"><a class="skip" href="#main">${c.skip}</a>
+${header(c, lang, "revenueCloud")}
+<main class="rc" id="main" tabindex="-1">
+${opening(c, r, lang)}
+${walkthrough(c, r)}
+${billing(c, r)}
+${architecture(c, r)}
+${consulting(c, r)}
+${questions(r)}
+${inquiry(r)}
+</main>
+${footer(c, lang, "revenueCloud")}
+</div></body></html>`;
+}

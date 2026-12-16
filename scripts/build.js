@@ -5,6 +5,8 @@ import {
   readFileSync,
   writeFileSync,
 } from "node:fs";
+import { revenuePage } from "../src/pages/revenue.js";
+import { routes } from "../src/config/routes.js";
 import { home } from "../src/pages/home.js";
 
 const read = (file) => readFileSync(file, "utf8");
@@ -24,8 +26,13 @@ writeFileSync(
   "dist/assets/site.css",
   styles.map((name) => read(`src/styles/${name}.css`)).join("\n"),
 );
+cpSync("src/styles/revenue.css", "dist/assets/revenue.css");
 for (const lang of ["en", "es"]) {
   const copy = JSON.parse(read(`src/content/${lang}.json`));
+  const rc = JSON.parse(read(`src/content/revenue-${lang}.json`));
+  const dir = "dist" + routes.revenueCloud[lang];
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(dir + "index.html", revenuePage(copy, rc, lang));
   const page = home(copy, lang);
   mkdirSync("dist/" + lang, { recursive: true });
   writeFileSync("dist/" + lang + "/index.html", page);
