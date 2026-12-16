@@ -4,6 +4,7 @@
 export const SITE_URL = "https://firstchairwebsite.vercel.app";
 
 export const external = {
+  youtube: null, // Official FirstChair channel or Revenue Cloud playlist, once confirmed
   careers: "https://www.firstchairservices.com/about-4",
   about: "https://www.firstchairservices.com/about-1",
   appExchange:
@@ -13,7 +14,7 @@ export const external = {
 
 export const routes = {
   revenueCloud: {
-    published: false,
+    published: true,
     en: "/en/solutions/revenue-cloud/",
     es: "/es/soluciones/revenue-cloud/",
     fallback: "#revenue-cloud",

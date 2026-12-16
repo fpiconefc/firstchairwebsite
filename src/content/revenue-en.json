@@ -1,0 +1,358 @@
+{
+  "meta": {
+    "title": "Salesforce Revenue Cloud Implementation & Billing | FirstChair",
+    "description": "FirstChair implements Salesforce Revenue Cloud for quoting, orders, subscriptions and billing. Test a deal, see the invoices and discuss your ERP integration."
+  },
+  "hero": {
+    "home": "Home",
+    "title": "Salesforce Revenue Cloud implementation,",
+    "emphasis": "from quote to cash.",
+    "description": "FirstChair connects your product catalog, pricing and contracts to orders, invoices and payments. See how a deal changes when a customer adds seats or switches billing cycles.",
+    "demo": "View Demo",
+    "youtube": "Opens YouTube in a new tab",
+    "order": "Annual order",
+    "invoice": "First invoice",
+    "paid": "Payment received",
+    "frequency": "Quarterly billing",
+    "example": "Example · USD before tax"
+  },
+  "trust": {
+    "partner": "Salesforce Consulting Partner",
+    "years": "3+ years with Revenue Cloud",
+    "team": "Nearshore teams in the Americas",
+    "scope": "Quote-to-cash & billing"
+  },
+  "pain": {
+    "tag": "The challenge",
+    "title": "Where does your quote-to-cash process break down?",
+    "description": "Choose a problem to see how the underlying rules affect a deal."
+  },
+  "issues": [
+    [
+      "Product configuration",
+      "Reps need a specialist to check which products can be sold together."
+    ],
+    [
+      "Inconsistent pricing",
+      "A spreadsheet gives a different price than the quoting tool."
+    ],
+    [
+      "Slow approvals",
+      "Discount exceptions sit in email while the customer waits."
+    ],
+    [
+      "Manual handoffs",
+      "Finance retypes dates and terms from a signed agreement."
+    ],
+    [
+      "Invoice disputes",
+      "A customer questions a charge after adding seats midterm."
+    ],
+    [
+      "Difficult renewals",
+      "Sales has to reconstruct what the customer owns today."
+    ]
+  ],
+  "deal": {
+    "tag": "Interactive walkthrough",
+    "title": "Follow one deal from quote to cash.",
+    "description": "Try a 12-month subscription at $40 per seat per month. A one-time $900 setup fee appears only on the first invoice. The discount applies to licenses.",
+    "terms": "Deal terms",
+    "reset": "Reset",
+    "seats": "Seats",
+    "discount": "Approved discount",
+    "cycle": "Billing cycle",
+    "annual": "Annual",
+    "quarterly": "Quarterly",
+    "monthly": "Monthly",
+    "amend": "Add 10 seats in month 7",
+    "pay": "Record first payment",
+    "renew": "Preview renewal",
+    "year": "Year one",
+    "net": "Net licenses",
+    "setup": "Setup",
+    "added": "Additional seats",
+    "invoice": "First invoice",
+    "total": "Order total",
+    "balance": "First invoice balance",
+    "renewal": "Renewal · next 12 months",
+    "explanation": "Same rate and discount, all active seats, no setup fee.",
+    "next": "Next step",
+    "start": "Start again",
+    "month": "Month",
+    "schedule": "Invoice schedule",
+    "note": "Example in USD, before tax. Changes take effect at the start of month 7. Any extra charge on an annual plan is billed separately then."
+  },
+  "steps": [
+    [
+      "Product catalog",
+      "Which products belong together?",
+      "Define eligible plans, bundles and add-ons. Here, one setup service goes with any number of seats."
+    ],
+    [
+      "Configuration & pricing",
+      "What does each seat cost?",
+      "Apply the approved discount to recurring charges. Check that the setup fee stays at list price."
+    ],
+    [
+      "Quote & approval",
+      "Who approves the discount?",
+      "Route exceptions to the right approver before sending the quote. Here the selected discount is already approved."
+    ],
+    [
+      "Contract",
+      "What did the customer accept?",
+      "Capture the term, effective dates and payment frequency so Finance can check what was agreed."
+    ],
+    [
+      "Order activation",
+      "When should billing start?",
+      "Validate quantities and service dates on the order. Our example starts every seat on the first day of the term."
+    ],
+    [
+      "Billing schedule",
+      "When do charges come due?",
+      "Compare annual, quarterly and monthly billing. Only the timing changes for the same order."
+    ],
+    [
+      "Invoicing",
+      "Why is the first invoice different?",
+      "The first bill combines setup and the first service period. Later bills exclude setup."
+    ],
+    [
+      "Payment",
+      "What remains outstanding?",
+      "Record the first payment to settle that invoice. Later scheduled charges are separate."
+    ],
+    [
+      "Changes & renewal",
+      "What happens at renewal?",
+      "Add ten seats for the last six months, then preview a full year at the revised quantity."
+    ]
+  ],
+  "billing": {
+    "tag": "Revenue Cloud Billing",
+    "title": "Make every invoice reflect what was sold.",
+    "description": "Explore the billing rules behind your order or try a separate usage-based example. Available features depend on your Salesforce licenses.",
+    "calls": "API calls per month",
+    "included": "Included calls",
+    "extra": "Extra calls",
+    "base": "Base fee",
+    "overage": "Overage",
+    "total": "Monthly invoice",
+    "note": "Independent example · USD before tax",
+    "edit": "Change deal terms",
+    "pay": "Payment",
+    "balance": "Open balance",
+    "invoiced": "Billed",
+    "collected": "Collected",
+    "due": "Receivable",
+    "first": "First invoice only · simplified example",
+    "docs": "Billing documentation"
+  },
+  "tabs": [
+    [
+      "Billing schedules",
+      "Plan when to bill",
+      "Group charges by billing date and frequency. The amounts below follow your subscription choices above."
+    ],
+    [
+      "Subscriptions",
+      "Prorate changes",
+      "Ten new seats starting in month seven cost six months of service. Toggle the change to compare totals."
+    ],
+    [
+      "Usage-based billing",
+      "What if usage exceeds the plan?",
+      "A $500 monthly subscription includes 100,000 API calls. Each additional call costs $0.01."
+    ],
+    [
+      "Invoicing",
+      "Check the first bill",
+      "Reconcile the first service period and one-time setup against the order before sending an invoice."
+    ],
+    [
+      "Payments & collections",
+      "Apply a payment",
+      "Apply the first payment to the right invoice. Use the outstanding balance to guide follow-up."
+    ],
+    [
+      "Financial accounting",
+      "Reconcile with your ledger",
+      "Compare invoiced amounts, payments and receivables before posting to your ERP. Revenue recognition follows your accounting policies."
+    ]
+  ],
+  "models": {
+    "tag": "Revenue models",
+    "title": "How do you charge customers?",
+    "description": "Choose the closest example. We’ll include it in your inquiry below."
+  },
+  "model": [
+    [
+      "One-time",
+      "Equipment or setup",
+      "Check when delivery or acceptance triggers the invoice."
+    ],
+    [
+      "Subscription",
+      "Annual software licenses",
+      "Align contract dates, billing intervals and renewal quantities."
+    ],
+    [
+      "Usage-based",
+      "API calls or storage",
+      "Decide how to capture usage, rate overages and correct late data."
+    ],
+    [
+      "Milestone",
+      "Project deliverables",
+      "Define which sign-off releases each charge and who records it."
+    ],
+    [
+      "Hybrid",
+      "A plan plus consumption",
+      "Combine a base fee, onboarding and variable usage without charging twice."
+    ]
+  ],
+  "erp": {
+    "tag": "ERP & integrations",
+    "title": "Can you keep your current ERP?",
+    "description": "Yes. First decide where invoices are issued and payments are recorded. Select a system to explore its role.",
+    "sales": "Salesforce bills",
+    "salesBody": "Revenue Cloud issues invoices and sends accounting data to the ERP.",
+    "system": "ERP bills",
+    "systemBody": "Salesforce sends approved order details to the ERP and receives invoice status.",
+    "both": "Shared process",
+    "bothBody": "Define one owner per charge, then reconcile invoices and payments across both systems."
+  },
+  "systems": [
+    [
+      "Sales Cloud",
+      "Connect the opportunity and account to the quote so sales can track the order."
+    ],
+    [
+      "Portals",
+      "Let customers review invoices and balances with access limited to their own account."
+    ],
+    [
+      "E-commerce",
+      "Share the catalog and pricing rules between digital checkout and assisted sales."
+    ],
+    [
+      "ERP",
+      "Sync customer IDs, currencies and order references. Match invoice totals before posting."
+    ],
+    [
+      "Taxes",
+      "Pass location and product tax codes to the tax engine. Return the calculation to the invoice."
+    ],
+    [
+      "Payments",
+      "Match the payment provider’s transaction reference to the invoice, including any refunds."
+    ]
+  ],
+  "help": {
+    "tag": "Our services",
+    "title": "What do you need help with?",
+    "why": "Why FirstChair",
+    "intro": "A team for sales and finance",
+    "description": "For over three years, FirstChair has provided nearshore teams to companies implementing Salesforce Revenue Cloud. We can lead an implementation or work alongside your team.",
+    "process": "We start with an example quote, trace it to the expected invoice and test changes with both teams before go-live. After launch, we can support new products, pricing rules and renewals.",
+    "profile": "See our Salesforce partner profile",
+    "years": "years with Revenue Cloud"
+  },
+  "services": [
+    [
+      "Revenue Cloud implementation",
+      "Map the catalog, configure pricing and approvals, and test orders through the first billing cycle."
+    ],
+    [
+      "Salesforce CPQ migration",
+      "Inventory existing rules and contracts. Compare quotes and renewals in parallel before switching."
+    ],
+    [
+      "Billing implementation & optimization",
+      "Configure schedules, usage charges, credits and integrations. Reconcile sample invoices with Finance."
+    ],
+    [
+      "Managed services & staff augmentation",
+      "Bring consultants, developers, architects or QA specialists into a release or an ongoing support team."
+    ]
+  ],
+  "faqTitles": {
+    "tag": "FAQs",
+    "title": "Questions about Revenue Cloud",
+    "choose": "Choosing a platform",
+    "billing": "Billing & integrations",
+    "services": "Working with FirstChair",
+    "docs": "Salesforce documentation",
+    "pricing": "Licensing",
+    "migration": "CPQ migration"
+  },
+  "faqs": [
+    [
+      "What is Salesforce Revenue Cloud?",
+      "Salesforce Revenue Cloud connects product configuration, pricing, quoting, contracts, orders and billing. It helps sales and finance use the same commercial terms through the life of a deal."
+    ],
+    [
+      "How does Revenue Cloud differ from Salesforce CPQ?",
+      "Salesforce CPQ focuses on configuring products, pricing and quoting. Revenue Cloud extends that work to orders, asset changes, consumption and invoicing, depending on your edition."
+    ],
+    [
+      "Do we have to migrate from Salesforce CPQ?",
+      "Salesforce has ended new sales of CPQ. Existing customers can review contract terms, ongoing support and future billing needs before deciding whether to migrate. If your main issue is one approval rule, fixing it may be enough."
+    ],
+    [
+      "Is Revenue Cloud included in Sales Cloud?",
+      "Standard Sales Cloud does not include a Revenue Cloud license. Confirm the edition and add-ons with your Salesforce account team."
+    ],
+    [
+      "Does Revenue Cloud include Billing?",
+      "Revenue Cloud Advanced includes consumption and invoicing capabilities. Salesforce offers Revenue Cloud Billing separately for advanced needs such as usage rating, digital wallets and the accounting subledger. Check your entitlements before designing the process."
+    ],
+    [
+      "Can we combine subscriptions and usage charges?",
+      "Yes. A plan can include a flat subscription and a charge for consumption above an allowance. Define the usage source, cut-off date and how to handle corrections."
+    ],
+    [
+      "Can we keep invoicing in our ERP?",
+      "Yes. An integration can send approved orders to your ERP and return invoice and payment status to Salesforce. Agree on record ownership and reconcile totals between systems."
+    ],
+    [
+      "What happens when customers add seats mid-contract?",
+      "An amendment records the effective date and quantity. The billing policy and period boundaries determine the prorated charge or credit."
+    ],
+    [
+      "How long does implementation take?",
+      "The timeline depends on catalog complexity, active contracts, integration work and testing. A representative quote, contract and invoice let us estimate the work by phase."
+    ],
+    [
+      "How much does an implementation cost?",
+      "Estimate licensing separately from implementation. The main project costs come from configuration, data migration, integrations, testing and the support you need after launch."
+    ],
+    [
+      "Can FirstChair work with our existing partner?",
+      "Yes. We can own a specific workstream, such as billing tests, or provide specialists who work under your project lead."
+    ],
+    [
+      "What should we bring to a first conversation?",
+      "Describe a deal that is difficult to quote or invoice. A redacted quote, expected invoice and list of systems can help later. Keep customer data out of the initial inquiry."
+    ]
+  ],
+  "lead": {
+    "tag": "Talk to an Expert",
+    "title": "Let’s review your quote-to-cash process.",
+    "description": "Tell us where a deal gets complicated. We’ll discuss how you quote, bill and collect today, and what to test first.",
+    "name": "Full name",
+    "email": "Work email",
+    "company": "Company (optional)",
+    "need": "What do you need help with?",
+    "model": "Revenue model",
+    "details": "Project details (optional)",
+    "prepare": "Prepare email",
+    "note": "This opens a draft in your email app. Review and send it there, or write to us directly.",
+    "erp": "ERP integration",
+    "unsure": "Still exploring",
+    "other": "Not sure yet"
+  }
+}

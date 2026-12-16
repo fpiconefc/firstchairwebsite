@@ -30,7 +30,7 @@ The build generates `dist/`. English is available at `/` and `/en/`, and Spanish
 
 ## Routes and temporary destinations
 
-`src/config/routes.js` holds the final URL of every planned page and the destination used until it is published. Solution pages (`/en/solutions/…`, `/es/soluciones/…`) currently open the matching solution on the Home with an overview and a Talk to an Expert action. Careers and About use the current pages on firstchairservices.com. Blog uses the Resources section. Customer Stories and the legal pages have no destination yet, so they are not rendered. After building a page, set `published: true` for its route. Every link that uses the route updates, including all Explore Revenue Cloud links.
+`src/config/routes.js` holds the final URL of every planned page and the destination used until it is published. Unpublished solution pages (`/en/solutions/…`, `/es/soluciones/…`) currently open the matching solution on the Home with an overview and a Talk to an Expert action. Careers and About use the current pages on firstchairservices.com. Blog uses the Resources section. Customer Stories and the legal pages have no destination yet, so they are not rendered. After building a page, set `published: true` for its route. Every link that uses the route updates, including all Explore Revenue Cloud links.
 
 Header and footer menus are configured in `src/config/navigation.js`. Labels are in the content files. See `docs/sanity-resources.md` for the planned Sanity integration of Resources.
 
@@ -55,3 +55,32 @@ npm run test:browser
 The repository is linked to Vercel. Branch pushes create preview deployments and updates to `main` deploy to [firstchairwebsite.vercel.app](https://firstchairwebsite.vercel.app). The current release sets `noindex,nofollow`, and the contact section is a local demonstration. It previews the supplied values on the page. The public email link is available for contact.
 
 The original V4 is recorded in commit `419fd83`. Font and map notices are in `public/licenses/`.
+
+## Revenue Cloud
+
+The static build also generates `/en/solutions/revenue-cloud/` and
+`/es/soluciones/revenue-cloud/`. Update both `src/content/revenue-*.json` files
+together. The header and footer are shared with Home. The English root still
+serves the English Home. When changing indexing, check **both** page templates.
+
+- **View Demo** uses `external.youtube` in `src/config/routes.js`. Set it to the
+  confirmed HTTPS URL of FirstChair's YouTube channel or playlist and rebuild.
+  Until then it opens the nine-step walkthrough on the same page.
+- **Talk to an Expert** prepares an email to the public FirstChair address.
+  Visitors send it themselves. This page has no API, CRM writes or paid services.
+  The original Home form remains a local preview. A draft is not a lead.
+- The two simulations are illustrative, before taxes. The license scenario
+  shares Home pricing. Month 7 amendments take effect on the first day of the
+  month, with six months remaining. Annual prepayment gets a separate charge.
+  Renewal carries the revised quantity and discount, excluding initial setup.
+  The usage example is independent. Neither simulation contacts Salesforce.
+- Each interaction dispatches a `firstchair:analytics` CustomEvent and, if
+  present, pushes the same detail to the site's dataLayer. No analytics SDK
+  is installed. Events include `view_demo_click` (destination), `demo_started`
+  and `demo_completed` (local walkthrough only), `billing_topic_selected`,
+  `billing_model_selected`, `solution_service_selected`, `talk_to_expert_click`,
+  `contact_form_started` and `email_draft_requested`. No form text is tracked.
+  Do not infer YouTube viewing, sent email or lead creation from a click.
+- Use `npm run validate` and `npm run test:browser`. Set `SCREENSHOTS` to an
+  output directory for captures, or `BASE_URL` to an accessible deployment
+  to check the same routes remotely.

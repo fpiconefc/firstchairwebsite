@@ -1,0 +1,358 @@
+{
+  "meta": {
+    "title": "Implementación de Salesforce Revenue Cloud y Billing | FirstChair",
+    "description": "FirstChair implementa Salesforce Revenue Cloud para cotizar, gestionar pedidos y facturar. Simula una venta y evalúa la integración con tu ERP."
+  },
+  "hero": {
+    "home": "Inicio",
+    "title": "Implementación de Salesforce Revenue Cloud,",
+    "emphasis": "de la cotización al cobro.",
+    "description": "FirstChair conecta tu catálogo, precios y contratos con pedidos, facturas y pagos. Descubre qué cambia cuando un cliente añade licencias o modifica la frecuencia de facturación.",
+    "demo": "Ver demo",
+    "youtube": "Abre YouTube en otra pestaña",
+    "order": "Pedido anual",
+    "invoice": "Primera factura",
+    "paid": "Pago recibido",
+    "frequency": "Facturación trimestral",
+    "example": "Ejemplo · USD sin impuestos"
+  },
+  "trust": {
+    "partner": "Salesforce Consulting Partner",
+    "years": "3+ años con Revenue Cloud",
+    "team": "Equipos nearshore en América",
+    "scope": "Quote-to-Cash y facturación"
+  },
+  "pain": {
+    "tag": "El desafío",
+    "title": "¿Dónde se complica tu proceso de venta y cobro?",
+    "description": "Selecciona un problema para ver cómo las reglas afectan una venta."
+  },
+  "issues": [
+    [
+      "Configuración de productos",
+      "Ventas necesita ayuda para saber qué productos puede vender juntos."
+    ],
+    [
+      "Precios inconsistentes",
+      "La hoja de cálculo muestra un precio distinto al del cotizador."
+    ],
+    [
+      "Aprobaciones lentas",
+      "Las excepciones de descuento quedan pendientes en correos."
+    ],
+    [
+      "Carga manual",
+      "Finanzas vuelve a ingresar las fechas y condiciones del contrato."
+    ],
+    [
+      "Facturas en disputa",
+      "El cliente cuestiona un cargo al añadir licencias a mitad del contrato."
+    ],
+    [
+      "Renovaciones complejas",
+      "Ventas tiene que reconstruir qué productos tiene el cliente hoy."
+    ]
+  ],
+  "deal": {
+    "tag": "Recorrido interactivo",
+    "title": "Sigue una venta desde la cotización hasta el cobro.",
+    "description": "Prueba una suscripción de 12 meses a USD 40 por licencia al mes. La primera factura incluye USD 900 de instalación por única vez. El descuento aplica a las licencias.",
+    "terms": "Condiciones",
+    "reset": "Restablecer",
+    "seats": "Licencias",
+    "discount": "Descuento aprobado",
+    "cycle": "Frecuencia",
+    "annual": "Anual",
+    "quarterly": "Trimestral",
+    "monthly": "Mensual",
+    "amend": "Añadir 10 licencias en el mes 7",
+    "pay": "Registrar el primer pago",
+    "renew": "Simular renovación",
+    "year": "Primer año",
+    "net": "Licencias netas",
+    "setup": "Instalación",
+    "added": "Licencias adicionales",
+    "invoice": "Primera factura",
+    "total": "Total del pedido",
+    "balance": "Saldo de la primera factura",
+    "renewal": "Renovación · próximos 12 meses",
+    "explanation": "Misma tarifa y descuento para todas las licencias activas, sin instalación.",
+    "next": "Siguiente paso",
+    "start": "Volver al inicio",
+    "month": "Mes",
+    "schedule": "Calendario de facturas",
+    "note": "Ejemplo en USD sin impuestos. Los cambios rigen desde el inicio del mes 7. En el plan anual, el cargo adicional se factura por separado ese mes."
+  },
+  "steps": [
+    [
+      "Catálogo",
+      "¿Qué productos se venden juntos?",
+      "Define planes, paquetes y complementos compatibles. Aquí hay una sola instalación para cualquier cantidad de licencias."
+    ],
+    [
+      "Configuración y precios",
+      "¿Cuánto cuesta cada licencia?",
+      "Aplica el descuento a los cargos recurrentes. Comprueba que la instalación conserve su precio de lista."
+    ],
+    [
+      "Cotización y aprobación",
+      "¿Quién aprueba el descuento?",
+      "Dirige las excepciones a la persona indicada antes de enviar la cotización. En el ejemplo, el descuento ya está aprobado."
+    ],
+    [
+      "Contrato",
+      "¿Qué aceptó el cliente?",
+      "Registra el plazo, las fechas y la frecuencia de pago para que Finanzas verifique lo acordado."
+    ],
+    [
+      "Activación del pedido",
+      "¿Cuándo empieza la facturación?",
+      "Valida cantidades y fechas en el pedido. En este caso, las licencias iniciales se activan el primer día."
+    ],
+    [
+      "Calendario de facturación",
+      "¿Cuándo corresponde facturar?",
+      "Compara las frecuencias anual, trimestral y mensual. Solo cambia la distribución de los cargos del mismo pedido."
+    ],
+    [
+      "Facturación",
+      "¿Por qué cambia la primera factura?",
+      "El primer cobro incluye la instalación y el primer período de servicio. Los siguientes excluyen la instalación."
+    ],
+    [
+      "Pago",
+      "¿Qué saldo queda pendiente?",
+      "Registra el primer pago para saldar esa factura. Los cargos futuros se gestionan por separado."
+    ],
+    [
+      "Cambios y renovación",
+      "¿Qué sucede al renovar?",
+      "Añade diez licencias durante los últimos seis meses y simula un año completo con la nueva cantidad."
+    ]
+  ],
+  "billing": {
+    "tag": "Revenue Cloud Billing",
+    "title": "Que cada factura refleje lo acordado.",
+    "description": "Revisa las reglas de facturación del pedido o prueba un ejemplo independiente por consumo. Las funciones dependen de tus licencias de Salesforce.",
+    "calls": "Llamadas a la API por mes",
+    "included": "Llamadas incluidas",
+    "extra": "Llamadas adicionales",
+    "base": "Tarifa base",
+    "overage": "Excedente",
+    "total": "Factura mensual",
+    "note": "Ejemplo independiente · USD sin impuestos",
+    "edit": "Cambiar condiciones",
+    "pay": "Pago",
+    "balance": "Saldo pendiente",
+    "invoiced": "Facturado",
+    "collected": "Cobrado",
+    "due": "Por cobrar",
+    "first": "Solo primera factura · ejemplo simplificado",
+    "docs": "Documentación de facturación"
+  },
+  "tabs": [
+    [
+      "Calendarios",
+      "Planifica cuándo facturar",
+      "Agrupa cargos por fecha y frecuencia. Los importes reflejan las condiciones de la suscripción anterior."
+    ],
+    [
+      "Suscripciones",
+      "Prorratea los cambios",
+      "Diez licencias nuevas desde el séptimo mes implican seis meses de servicio. Activa el cambio para comparar los totales."
+    ],
+    [
+      "Facturación por consumo",
+      "¿Qué pasa si se supera el plan?",
+      "La suscripción de USD 500 incluye 100.000 llamadas a la API al mes. Cada llamada adicional cuesta USD 0,01."
+    ],
+    [
+      "Facturas",
+      "Revisa la primera factura",
+      "Compara el primer período de servicio y la instalación con el pedido antes de emitir la factura."
+    ],
+    [
+      "Pagos y cobranzas",
+      "Aplica un pago",
+      "Asigna el primer pago a su factura. Usa el saldo pendiente para decidir si debes gestionar el cobro."
+    ],
+    [
+      "Contabilidad",
+      "Concilia con tu libro mayor",
+      "Compara importes facturados, pagos y cuentas por cobrar antes de registrarlos en el ERP. El reconocimiento de ingresos sigue tus políticas contables."
+    ]
+  ],
+  "models": {
+    "tag": "Modelos de ingresos",
+    "title": "¿Cómo les cobras a tus clientes?",
+    "description": "Elige el ejemplo más cercano a tu negocio. Lo incluiremos en tu consulta."
+  },
+  "model": [
+    [
+      "Pago único",
+      "Equipos o instalación",
+      "Revisa si la factura se emite contra entrega o aceptación."
+    ],
+    [
+      "Suscripción",
+      "Licencias anuales",
+      "Alinea las fechas, la frecuencia y las cantidades de renovación."
+    ],
+    [
+      "Consumo",
+      "API o almacenamiento",
+      "Define cómo medir el uso, cobrar excedentes y corregir datos tardíos."
+    ],
+    [
+      "Hitos",
+      "Entregables de proyecto",
+      "Define qué aprobación habilita cada cargo y quién la registra."
+    ],
+    [
+      "Híbrido",
+      "Plan más consumo",
+      "Combina tarifa fija, instalación y consumo variable sin duplicar cargos."
+    ]
+  ],
+  "erp": {
+    "tag": "ERP e integraciones",
+    "title": "¿Puedes conservar tu ERP actual?",
+    "description": "Sí. Primero define dónde se emiten las facturas y se registran los pagos. Elige un sistema para ver su función.",
+    "sales": "Factura Salesforce",
+    "salesBody": "Revenue Cloud emite las facturas y envía información contable al ERP.",
+    "system": "Factura el ERP",
+    "systemBody": "Salesforce envía el pedido aprobado al ERP y recibe el estado de la factura.",
+    "both": "Proceso compartido",
+    "bothBody": "Define un responsable por cargo y concilia las facturas y los pagos de ambos sistemas."
+  },
+  "systems": [
+    [
+      "Sales Cloud",
+      "Vincula la oportunidad y la cuenta a la cotización para que Ventas pueda seguir el pedido."
+    ],
+    [
+      "Portales",
+      "Permite a cada cliente consultar solo las facturas y los saldos de su cuenta."
+    ],
+    [
+      "E-commerce",
+      "Comparte el catálogo y las reglas de precios entre la tienda y la venta asistida."
+    ],
+    [
+      "ERP",
+      "Sincroniza identificadores, monedas y referencias del pedido. Concilia los totales antes del registro."
+    ],
+    [
+      "Impuestos",
+      "Envía ubicación y códigos fiscales al motor de impuestos. Incorpora el cálculo a la factura."
+    ],
+    [
+      "Pagos",
+      "Concilia la referencia del proveedor de pagos con la factura, incluidos los reembolsos."
+    ]
+  ],
+  "help": {
+    "tag": "Servicios",
+    "title": "¿Qué necesitas resolver?",
+    "why": "Por qué FirstChair",
+    "intro": "Un equipo para Ventas y Finanzas",
+    "description": "Desde hace más de tres años, FirstChair aporta equipos nearshore a empresas que implementan Salesforce Revenue Cloud. Podemos liderar la implementación o sumarnos a tu equipo.",
+    "process": "Partimos de una cotización, la comparamos con la factura esperada y probamos cambios con ambas áreas antes del lanzamiento. Después, podemos acompañarte con nuevos productos, precios y renovaciones.",
+    "profile": "Ver nuestro perfil de partner de Salesforce",
+    "years": "años con Revenue Cloud"
+  },
+  "services": [
+    [
+      "Implementación de Revenue Cloud",
+      "Define el catálogo, configura precios y aprobaciones y prueba pedidos hasta el primer ciclo de facturación."
+    ],
+    [
+      "Migración de Salesforce CPQ",
+      "Revisa reglas y contratos vigentes. Compara cotizaciones y renovaciones en paralelo antes de migrar."
+    ],
+    [
+      "Implementación y mejora de Billing",
+      "Configura calendarios, consumo, créditos e integraciones. Concilia facturas de prueba con Finanzas."
+    ],
+    [
+      "Soporte y ampliación de equipos",
+      "Incorpora consultores, desarrolladores, arquitectos o especialistas en calidad para un lanzamiento o soporte continuo."
+    ]
+  ],
+  "faqTitles": {
+    "tag": "Preguntas frecuentes",
+    "title": "Preguntas sobre Revenue Cloud",
+    "choose": "Elección de plataforma",
+    "billing": "Facturación e integraciones",
+    "services": "Trabajar con FirstChair",
+    "docs": "Documentación de Salesforce",
+    "pricing": "Licencias",
+    "migration": "Migración de CPQ"
+  },
+  "faqs": [
+    [
+      "¿Qué es Salesforce Revenue Cloud?",
+      "Salesforce Revenue Cloud conecta configuración de productos, precios, cotizaciones, contratos, pedidos y facturación. Permite que Ventas y Finanzas usen las mismas condiciones durante la operación."
+    ],
+    [
+      "¿En qué se diferencia de Salesforce CPQ?",
+      "Salesforce CPQ se centra en productos, precios y cotizaciones. Según la edición, Revenue Cloud amplía el proceso a pedidos, cambios en activos, consumo y facturación."
+    ],
+    [
+      "¿Es obligatorio migrar desde Salesforce CPQ?",
+      "Salesforce dejó de vender CPQ a nuevos clientes. Los clientes actuales pueden evaluar contrato, soporte y necesidades futuras antes de migrar. Si el problema es una regla de aprobación, quizá baste con corregirla."
+    ],
+    [
+      "¿Está incluido en Sales Cloud?",
+      "La licencia estándar de Sales Cloud no incluye Revenue Cloud. Confirma la edición y los complementos con tu equipo de Salesforce."
+    ],
+    [
+      "¿Revenue Cloud incluye Billing?",
+      "Revenue Cloud Advanced incluye funciones de consumo y facturación. Salesforce ofrece Revenue Cloud Billing por separado para necesidades avanzadas como tarifas de consumo, billeteras digitales y el libro auxiliar contable. Revisa tus licencias antes de diseñar el proceso."
+    ],
+    [
+      "¿Se pueden combinar suscripciones y consumo?",
+      "Sí. Un plan puede combinar una tarifa fija y un cargo por excedente. Define el origen de los datos, la fecha de corte y cómo se corrigen los consumos."
+    ],
+    [
+      "¿Podemos seguir facturando en el ERP?",
+      "Sí. Una integración puede enviar pedidos aprobados al ERP y devolver estados de facturas y pagos a Salesforce. Define quién administra cada registro y cómo conciliar los totales."
+    ],
+    [
+      "¿Qué ocurre si el cliente añade licencias durante el contrato?",
+      "Una modificación registra la fecha efectiva y la cantidad. La política de facturación y los límites del período determinan el cargo o crédito proporcional."
+    ],
+    [
+      "¿Cuánto demora la implementación?",
+      "Depende del catálogo, los contratos activos, las integraciones y las pruebas. Una cotización, un contrato y una factura de ejemplo permiten estimar el trabajo por fase."
+    ],
+    [
+      "¿Cuánto cuesta implementar Revenue Cloud?",
+      "Conviene separar licencias y servicios. El costo del proyecto depende de la configuración, migración de datos, integraciones, pruebas y soporte posterior."
+    ],
+    [
+      "¿FirstChair puede trabajar con nuestro partner actual?",
+      "Sí. Podemos asumir un frente concreto, como las pruebas de facturación, o aportar especialistas bajo la dirección de tu equipo."
+    ],
+    [
+      "¿Qué necesitamos para la primera conversación?",
+      "Describe una venta difícil de cotizar o facturar. Más adelante puede servir una cotización anonimizada, la factura esperada y los sistemas involucrados. Evita datos de clientes en la consulta inicial."
+    ]
+  ],
+  "lead": {
+    "tag": "Habla con un experto",
+    "title": "Revisemos tu proceso de venta y cobro.",
+    "description": "Cuéntanos dónde se complica una venta. Revisaremos cómo cotizas, facturas y cobras hoy y qué conviene probar primero.",
+    "name": "Nombre completo",
+    "email": "Correo de trabajo",
+    "company": "Empresa (opcional)",
+    "need": "¿Qué necesitas resolver?",
+    "model": "Modelo de ingresos",
+    "details": "Detalles del proyecto (opcional)",
+    "prepare": "Preparar correo",
+    "note": "Se abrirá un borrador en tu aplicación de correo. Revísalo y envíalo allí o escríbenos directamente.",
+    "erp": "Integración con ERP",
+    "unsure": "Estoy evaluando opciones",
+    "other": "Aún no lo sé"
+  }
+}

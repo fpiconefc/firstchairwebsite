@@ -1,3 +1,4 @@
+import { checkRevenue } from "./revenue-browser.js";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { mkdirSync } from "node:fs";
@@ -129,6 +130,11 @@ try {
     );
     // Explore opens the solution overview while its page is unpublished.
     await panel.locator(".ctaPair .primary").click();
+    if (index === 0) {
+      await page.waitForURL("**/en/solutions/revenue-cloud/");
+      await page.goBack();
+      continue;
+    }
     const dialog = page.locator("dialog");
     assert.ok(await dialog.isVisible());
     assert.equal(
@@ -143,7 +149,7 @@ try {
     );
   }
 
-  // All Explore Revenue Cloud CTAs share one destination and select the Revenue Cloud tab.
+  // All Explore Revenue Cloud CTAs share the localized product page.
   const revenueCloud = page.locator('a[data-explore="0"]');
   const destinations = await revenueCloud.evaluateAll((links) =>
     links.map((link) => link.getAttribute("href")),
@@ -152,9 +158,8 @@ try {
   assert.equal(new Set(destinations).size, 1);
   await tabs.nth(2).click();
   await page.locator('.siteFooter a[data-explore="0"]').click();
-  assert.equal(await tabs.nth(0).getAttribute("aria-pressed"), "true");
-  assert.ok(await page.locator("dialog").isVisible());
-  await page.keyboard.press("Escape");
+  await page.waitForURL("**/en/solutions/revenue-cloud/");
+  await page.goBack();
 
   // Footer links to services and clouds open their detail.
   await page.locator('.siteFooter a[href="#staff-augmentation"]').click();
@@ -272,6 +277,7 @@ try {
     }
   }
 
+  await checkRevenue(page, base, widths, shots);
   assert.deepEqual(errors, []);
   console.log(
     `Browser checks passed at ${widths.length} widths and in both languages.`,
