@@ -42,11 +42,9 @@
   "sample": "Vista previa · Los puestos son de ejemplo. No se reciben postulaciones.",
   "search": "Busca por puesto o habilidad",
   "example": "Prueba con Apex, QA o Billing",
-  "filters": "Filtros",
+  "teamLabel": "Área",
   "reset": "Quitar filtros",
   "area": "Todas las áreas",
-  "level": "Todos los niveles",
-  "region": "Todas las regiones",
   "dev": "Desarrollo",
   "consulting": "Consultoría",
   "qa": "QA",
@@ -68,16 +66,6 @@
   "copied": "Enlace copiado",
   "none": "¿No encuentras un puesto para ti?",
   "general": "Postulación espontánea",
-  "life": "La vida en FirstChair",
-  "meet": "Conoce al equipo.",
-  "prev": "Persona anterior",
-  "next": "Persona siguiente",
-  "focus": [
-    "De las conversaciones con clientes al diseño de una solución viable.",
-    "Pruebas de escenarios de venta, desde la cotización hasta la factura final.",
-    "Diseño de la integración entre Salesforce, facturación y finanzas.",
-    "Desarrollo de componentes y automatizaciones para procesos de venta."
-  ],
   "process": "Proceso de selección",
   "expect": "¿Qué pasa después de postularte?",
   "stages": "Las etapas pueden variar según el puesto. Este es un ejemplo.",
@@ -85,7 +73,7 @@
     ["Postulación", "Comparte tu CV y el puesto que te interesa."],
     ["Primera charla", "Conversa sobre tu experiencia y tus objetivos."],
     ["Entrevista técnica", "Analiza un problema relacionado con el puesto."],
-    ["Conoce al equipo", "Pregunta por los proyectos y la forma de trabajar."],
+    ["Charla con el equipo", "Pregunta por los proyectos y la forma de trabajar."],
     [
       "Oferta e incorporación",
       "Si hay acuerdo, revisa la propuesta y los próximos pasos."

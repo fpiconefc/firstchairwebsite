@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { routes, SITE_URL } from "../src/config/routes.js";
-import { roles, team } from "../src/content/positions.js";
+import { roles } from "../src/content/positions.js";
 
 for (const lang of ["en", "es"]) {
   test(`Careers preview and role links (${lang})`, () => {
@@ -15,10 +15,11 @@ for (const lang of ["en", "es"]) {
     assert.equal((html.match(/<form /g) || []).length, 1);
     assert.equal((html.match(/<h1>/g) || []).length, 1);
     assert.equal((html.match(/<details>/g) || []).length, 8);
-    for (const [name, role] of team)
-      assert.ok(
-        html.includes(`<h3>${name}</h3><strong lang="en">${role}</strong>`),
-      );
+    assert.doesNotMatch(
+      html,
+      /id="(level|region|toggle-filters)"|jr-people|jr-track|data-slide/,
+    );
+    assert.match(html, /class="jr-steps"/);
     for (const role of roles) {
       const suffix = role.slug + "/";
       assert.ok(html.includes(`href="${path}${suffix}"`));

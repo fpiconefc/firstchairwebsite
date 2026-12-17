@@ -1,11 +1,4 @@
 // Preview fixtures. These are examples, not active requisitions.
-export const team = [
-  ["Santiago Bogarin", "Solution Consultant"],
-  ["Julieta Paez", "QA Engineer"],
-  ["Andres Panzini", "Solution Architect"],
-  ["Matias Soto", "Salesforce Developer"],
-];
-
 export const roles = [
   {
     slug: "salesforce-developer",

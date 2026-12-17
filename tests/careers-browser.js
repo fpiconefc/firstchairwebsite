@@ -39,7 +39,8 @@ export async function checkCareers(page, base, widths, shots) {
       await pick("#keyword").fill("apex");
       assert.equal(await pick("[data-job]:visible").count(), 1);
       await pick("#clear").click();
-      if (width <= 820) await pick("#toggle-filters").click();
+      assert.equal(await pick("#positions select").count(), 1);
+      assert.ok(await pick("#area").isVisible());
       await pick("#area").selectOption("qa");
       assert.equal(await pick("[data-job]:visible").count(), 1);
       await pick("[data-job]:visible").click();
@@ -61,8 +62,6 @@ export async function checkCareers(page, base, widths, shots) {
       );
       await pick(".jr-top [data-apply]").click();
       assert.equal(await pick("#position").inputValue(), "");
-      await pick("[data-slide='1']").click();
-      assert.ok(await pick(".jr-track").evaluate((el) => el.scrollLeft > 0));
       await pick("#questions summary").first().click();
       assert.ok(await pick("details[open] p").isVisible());
     }

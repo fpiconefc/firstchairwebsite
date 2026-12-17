@@ -1,5 +1,5 @@
 import { icon, arrow } from "./icons.js";
-import { roles, team } from "../content/positions.js";
+import { roles } from "../content/positions.js";
 import { routes } from "../config/routes.js";
 import { callArt } from "./careers-art.js";
 
@@ -50,15 +50,14 @@ ${heading(j.open, j.find)}<p class="jr-note">${j.sample}</p>
 <div class="jr-browser${slug ? " jr-open" : ""}" data-base="${routes.careers[lang]}" data-other="${routes.careers[lang === "en" ? "es" : "en"]}" data-selected="${slug}">
 <div class="jr-toolbar">
 <label>${j.search}<input type="search" id="keyword" placeholder="${j.example}"></label>
-<button id="toggle-filters" class="jr-outline" aria-expanded="false" aria-controls="filters">${j.filters}</button>
-<div id="filters">${["area", "level", "region"].map((key) => `<select id="${key}" aria-label="${j[key]}"><option value="">${j[key]}</option>${[...new Set(roles.map((r) => r[key]))].map((v) => `<option value="${v}">${j[v]}</option>`).join("")}</select>`).join("")}</div></div>
+<label>${j.teamLabel}<select id="area"><option value="">${j.area}</option>${[...new Set(roles.map((r) => r.area))].map((area) => `<option value="${area}">${j[area]}</option>`).join("")}</select></label></div>
 <div class="jr-results"><span role="status">${j.count} (<b id="count">${roles.length}</b>)</span><button class="link" id="clear">${j.reset}</button></div>
 <div class="jr-board"><div class="jr-list">
 ${roles
   .map(
     (
       r,
-    ) => `<a href="${routes.careers[lang]}${r.slug}/" data-job="${r.slug}" data-keywords="${r.skills.join(" ")}" data-area="${r.area}" data-level="${r.level}" data-region="${r.region}" aria-current="${current === r.slug}">
+    ) => `<a href="${routes.careers[lang]}${r.slug}/" data-job="${r.slug}" data-keywords="${r.skills.join(" ")}" data-area="${r.area}" aria-current="${current === r.slug}">
 <strong>${r.title}</strong><span>${meta(j, r)}</span>${arrow}</a>`,
   )
   .join("")}
@@ -67,25 +66,8 @@ ${roles
 <div class="jr-general"><h3>${j.none}</h3>${general(j)}</div></div></section>`;
 }
 
-export function people(j) {
-  return `<section class="jr-people"><div class="wrap jr-section">
-<div class="jr-between"><div>${heading(j.life, j.meet)}</div>
-<div><button type="button" aria-label="${j.prev}" data-slide="-1">${icon(15)}</button>
-<button type="button" aria-label="${j.next}" data-slide="1">${arrow}</button></div></div>
-<div class="jr-track" tabindex="0" role="group" aria-label="${j.life}">${team
-    .map(
-      (
-        [name, role],
-        i,
-      ) => `<article><div class="jr-avatar" aria-hidden="true">${name
-        .split(" ")
-        .map((word) => word[0])
-        .join("")}</div>
-<h3>${name}</h3><strong lang="en">${role}</strong><p>${j.focus[i]}</p></article>`,
-    )
-    .join("")}</div>
-</div></section>
-<section class="wrap jr-section">${heading(j.process, j.expect)}<p>${j.stages}</p>
+export function hiringProcess(j) {
+  return `<section class="wrap jr-section">${heading(j.process, j.expect)}<p>${j.stages}</p>
 <ol class="jr-steps">${j.steps.map(([title, body], i) => `<li><span aria-hidden="true">0${i + 1}</span><h3>${title}</h3><p>${body}</p></li>`).join("")}</ol></section>`;
 }
 

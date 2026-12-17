@@ -2,7 +2,7 @@ import { header, footer } from "../components/navigation.js";
 import {
   opening,
   board,
-  people,
+  hiringProcess,
   application,
   faq,
 } from "../components/careers.js";
@@ -64,7 +64,7 @@ ${header(c, lang, "careers", suffix)}
 <main class="jr" id="main" tabindex="-1">
 ${opening(j, lang)}
 ${board(j, lang, slug)}
-${people(j)}
+${hiringProcess(j)}
 ${application(j, lang)}
 ${faq(j)}
 </main>

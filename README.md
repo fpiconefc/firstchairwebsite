@@ -87,6 +87,6 @@ serves the English Home. When changing indexing, check **both** page templates.
 
 ## Careers design preview
 
-Open `/en/careers/` or `/es/empleos/`. The build generates a shareable path for each illustrative role. The roles and team are in `src/content/positions.js`. Page copy and labels are in `src/content/careers-{en,es}.json`. Review the sample descriptions, benefits and interview steps before launch. The illustration is decorative and the team cards use initials, not attributed quotes.
+Open `/en/careers/` or `/es/empleos/`. The build generates a shareable path for each illustrative role. The sample roles are in `src/content/positions.js`. Page copy and labels are in `src/content/careers-{en,es}.json`. Review the sample descriptions, benefits and interview steps before launch. The hero illustration is decorative.
 
 This preview has no application endpoint, persistent storage, analytics integration or CMS. Test with dummy data. The form checks fields and the selected file locally. The check button never submits anything. Before accepting applications, replace the sample roles with confirmed openings, approve the privacy notice and connect a private application service with server-side validation, restricted file access and retention controls. Keep candidate data separate from any future public vacancy content in Sanity.

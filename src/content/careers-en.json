@@ -42,11 +42,9 @@
   "sample": "Design preview · These roles are examples. Applications are closed.",
   "search": "Search by role or skill",
   "example": "Try Apex, QA or Billing",
-  "filters": "Filters",
+  "teamLabel": "Team",
   "reset": "Clear filters",
   "area": "All teams",
-  "level": "All levels",
-  "region": "All regions",
   "dev": "Development",
   "consulting": "Consulting",
   "qa": "QA",
@@ -68,16 +66,6 @@
   "copied": "Link copied",
   "none": "Don’t see the right role?",
   "general": "General application",
-  "life": "Life at FirstChair",
-  "meet": "Meet the team.",
-  "prev": "Previous person",
-  "next": "Next person",
-  "focus": [
-    "Turning conversations with customers into a solution the team can build.",
-    "Testing real sales scenarios, from the first quote to the final invoice.",
-    "Designing how Salesforce, billing and finance systems work together.",
-    "Building the components and automations behind a sales workflow."
-  ],
   "process": "Hiring process",
   "expect": "What happens after you apply?",
   "stages": "The steps can vary by role. Here’s an example.",
@@ -85,7 +73,7 @@
     ["Application", "Share your CV and the role you’re interested in."],
     ["Initial call", "Talk about your experience and goals."],
     ["Technical interview", "Walk through a problem related to your role."],
-    ["Meet the team", "Ask about projects and how the team works."],
+    ["Team conversation", "Ask about projects and how the team works."],
     [
       "Offer and onboarding",
       "If there’s a match, review the terms and next steps."

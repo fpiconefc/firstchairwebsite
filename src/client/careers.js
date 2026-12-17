@@ -3,7 +3,6 @@ import { mountHeader } from "./header.js";
 const one = (s) => document.querySelector(s);
 const all = (s) => [...document.querySelectorAll(s)];
 const compact = matchMedia("(max-width: 820px)");
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const normalize = (s) =>
   s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 let cycle;
@@ -17,9 +16,8 @@ function mountBoard(signal, initial) {
   const board = one(".jr-browser");
   const links = all("[data-job]");
   const base = board.dataset.base;
-  const filters = all("#filters select");
+  const area = one("#area");
   const keyword = one("#keyword");
-  const toggle = one("#toggle-filters");
   const other = one(".langs");
   const alternate = board.dataset.other;
   const defaultTitle = document.title.split(" | ").at(-1);
@@ -45,7 +43,7 @@ function mountBoard(signal, initial) {
       const search = normalize(a.textContent + " " + a.dataset.keywords);
       a.hidden =
         !words.every((word) => search.includes(word)) ||
-        filters.some((f) => f.value && a.dataset[f.id] !== f.value);
+        (area.value !== "" && a.dataset.area !== area.value);
     }
     const visible = links.filter((a) => !a.hidden);
     one("#count").textContent = visible.length;
@@ -55,16 +53,11 @@ function mountBoard(signal, initial) {
       display(visible[0]?.dataset.job || "", false);
     }
   }
-  toggle.onclick = () =>
-    toggle.setAttribute(
-      "aria-expanded",
-      toggle.getAttribute("aria-expanded") !== "true",
-    );
   keyword.oninput = filter;
-  filters.forEach((f) => (f.onchange = filter));
+  area.onchange = filter;
   function reset() {
     keyword.value = "";
-    filters.forEach((f) => (f.value = ""));
+    area.value = "";
     filter();
   }
   one("#clear").onclick = () => {
@@ -210,29 +203,6 @@ function mountForm() {
   };
 }
 
-function mountTeam(signal) {
-  const track = one(".jr-track"),
-    buttons = all("[data-slide]");
-  function refresh() {
-    buttons[0].disabled = track.scrollLeft < 2;
-    buttons[1].disabled =
-      track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-  }
-  track.onscroll = refresh;
-  addEventListener("resize", refresh, { signal });
-  buttons.forEach(
-    (b) =>
-      (b.onclick = () =>
-        track.scrollBy({
-          left:
-            Number(b.dataset.slide) *
-            (track.children[1].offsetLeft - track.children[0].offsetLeft),
-          behavior: reduced.matches ? "instant" : "smooth",
-        })),
-  );
-  refresh();
-}
-
 // Transfer only local DOM state. Never serialize an application into storage, URLs or requests.
 async function translate(e) {
   if (e.metaKey || e.shiftKey || e.ctrlKey || e.altKey) return;
@@ -255,12 +225,6 @@ async function translate(e) {
     all(".jr details").forEach(
       (d, i) => (doc.querySelectorAll(".jr details")[i].open = d.open),
     );
-    doc
-      .querySelector("#toggle-filters")
-      .setAttribute(
-        "aria-expanded",
-        one("#toggle-filters").getAttribute("aria-expanded"),
-      );
     const anchor = all(".jr section")
       .filter((el) => el.getBoundingClientRect().top <= 105)
       .at(-1);
@@ -296,7 +260,6 @@ function mount(initial = false) {
   mountHeader(cycle.signal);
   mountBoard(cycle.signal, initial);
   mountForm();
-  mountTeam(cycle.signal);
   one(".langs").onclick = translate;
 }
 mount(true);
