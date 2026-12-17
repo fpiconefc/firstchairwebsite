@@ -30,13 +30,13 @@ The build generates `dist/`. English is available at `/` and `/en/`, and Spanish
 
 ## Routes and temporary destinations
 
-`src/config/routes.js` holds the final URL of every planned page and the destination used until it is published. Revenue Cloud and Nue.io have their own pages. The global Solutions menu, Home cards, and footer use the same destinations. The Nue.io partner logo also links to its localized page. The other solution pages (`/en/solutions/…`, `/es/soluciones/…`) are unpublished and still open the matching solution on the Home with an interactive calculator and a Talk to an Expert action that preselects the relevant product and service. Careers links to the bilingual design preview. About uses the current page on firstchairservices.com. Blog uses the Resources section. Customer Stories and the legal pages have no destination yet, so they are not rendered. After building a page, set `published: true` for its route. Every link that uses the route updates, including all Explore Revenue Cloud links.
+`src/config/routes.js` holds the final URL of every planned page and the destination used until it is published. Revenue Cloud, Nue.io and Salesforce CPQ have their own pages. The global Solutions menu, Home cards, and footer use the same destinations. The Nue.io partner logo also links to its localized page. CPQ Migration (`/en/solutions/salesforce-cpq-migration/`, `/es/soluciones/migracion-salesforce-cpq/`) is unpublished and still opens on the Home with an interactive calculator and a Talk to an Expert action that preselects the relevant product and service. Careers links to the bilingual design preview. About uses the current page on firstchairservices.com. Blog uses the Resources section. Customer Stories and the legal pages have no destination yet, so they are not rendered. After building a page, set `published: true` for its route. Every link that uses the route updates, including all Explore Revenue Cloud links.
 
 Header and footer menus are configured in `src/config/navigation.js`. Labels are in the content files. See `docs/sanity-resources.md` for the planned Sanity integration of Resources.
 
 ## Before public launch
 
-- Remove `noindex,nofollow` in `src/pages/home.js`, `src/pages/revenue.js`, `src/pages/careers.js` and `src/pages/nue.js`.
+- Remove `noindex,nofollow` in `src/pages/home.js`, `src/pages/revenue.js`, `src/pages/careers.js`, `src/pages/nue.js` and `src/pages/cpq.js`.
 - Set `SITE_URL` in `src/config/routes.js` to the final domain. Canonical, hreflang, Open Graph and JSON-LD URLs use it.
 - Add `robots.txt` and `sitemap.xml` with both languages and their hreflang alternates.
 - Decide whether `/` redirects to `/en/` or keeps serving English with the `/en/` canonical.
@@ -115,6 +115,47 @@ styles in `revenue.css` and adds `nue.css`.
   dataLayer push with `solution: "nue"`. They never include names, emails,
   companies, free text or entered amounts.
 - Use `npm run validate` and `npm run test:browser`.
+
+## Salesforce CPQ
+
+The build generates `/en/solutions/salesforce-cpq/` and
+`/es/soluciones/salesforce-cpq/` from `src/pages/cpq.js`. Sections are in
+`src/components/cpq.js`. The page reuses `revenue.css` and `nue.css` and adds
+`cpq.css` (classes prefixed `cq-`). The Salesforce logo is the official file
+in `public/images/partners/salesforce.svg`; there is no separate CPQ logo.
+
+- **Copy and translations**: `src/content/cpq-en.json` and
+  `src/content/cpq-es.json`. Keep both files in step: the tests compare their
+  structure, word counts, the rendered HTML and the FAQ JSON-LD. Product facts
+  and their sources are in `docs/salesforce-cpq-sources.md`. Check the
+  Salesforce status page before changing what the page says about end of sale.
+  The review date is shown in the Product Status section.
+- **View Demo**: set `external.cpqYoutube` in `src/config/routes.js` to the
+  HTTPS URL of FirstChair's own Salesforce CPQ video, then rebuild. Do not use
+  third-party or Salesforce videos. While it is `null`, the button scrolls to
+  the simulator.
+- **Simulator and health check**: defaults, limits, illustrative prices,
+  approval thresholds and health check rules are in `src/client/cpq-math.js`
+  (integer cents and basis points, one half-up rounding per line). Results
+  markup is in `src/client/cpq-view.js`, shared by the build and the browser.
+  The browser code is `src/client/cpq.js`. Update `tests/cpq.test.js` when
+  you change a default.
+- **Contact form**: opens an email draft to info@firstchairservices.com, like
+  the Nue.io page. The action is in `inquiry()` in `src/components/cpq.js` and
+  the draft in `mountContact()` in `src/client/cpq.js`. There is no API, CRM or
+  storage, a draft is not a lead, and no success message is shown. The health
+  check summary is copied into the message only when the visitor asks for it.
+- **Analytics**: `firstchair:analytics` CustomEvent and dataLayer push with
+  `solution: "salesforce-cpq"`: `cpq_demo_click`, `cpq_simulator_start`,
+  `cpq_scenario_change`, `cpq_configuration_complete`,
+  `cpq_health_check_start`, `cpq_health_check_complete` (counts only),
+  `cpq_health_check_cta_click`, `cpq_service_cta_click`, `cpq_contact_start`,
+  `cpq_contact_submit_attempt`, `cpq_migration_click`,
+  `cpq_revenue_cloud_click` and `cpq_nue_click`. Events never include names,
+  emails, companies, free text, entered amounts or individual answers.
+- **CPQ Migration** keeps its provisional Home modal until its page exists.
+  Explore CPQ Migration on this page links to `/{lang}/#cpq-migration`.
+- Use `npm run validate` and `npm run test:browser` (`tests/cpq-browser.js`).
 
 ## Careers design preview
 

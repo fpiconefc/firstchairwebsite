@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { revenuePage } from "../src/pages/revenue.js";
 import { nuePage } from "../src/pages/nue.js";
+import { cpqPage } from "../src/pages/cpq.js";
 import { routes } from "../src/config/routes.js";
 import { home } from "../src/pages/home.js";
 
@@ -33,6 +34,7 @@ writeFileSync(
 cpSync("src/styles/revenue.css", "dist/assets/revenue.css");
 cpSync("src/styles/careers.css", "dist/assets/careers.css");
 cpSync("src/styles/nue.css", "dist/assets/nue.css");
+cpSync("src/styles/cpq.css", "dist/assets/cpq.css");
 for (const lang of ["en", "es"]) {
   const copy = JSON.parse(read(`src/content/${lang}.json`));
   const rc = JSON.parse(read(`src/content/revenue-${lang}.json`));
@@ -43,6 +45,10 @@ for (const lang of ["en", "es"]) {
   const nueDir = "dist" + routes.nue[lang];
   mkdirSync(nueDir, { recursive: true });
   writeFileSync(nueDir + "index.html", nuePage(copy, nue, lang));
+  const cpq = JSON.parse(read(`src/content/cpq-${lang}.json`));
+  const cpqDir = "dist" + routes.salesforceCpq[lang];
+  mkdirSync(cpqDir, { recursive: true });
+  writeFileSync(cpqDir + "index.html", cpqPage(copy, cpq, lang));
   const jobs = JSON.parse(read(`src/content/careers-${lang}.json`));
   for (const slug of ["", ...roles.map((role) => role.slug)]) {
     const path = "dist" + routes.careers[lang] + (slug ? slug + "/" : "");

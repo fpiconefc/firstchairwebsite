@@ -1,0 +1,954 @@
+{
+  "meta": {
+    "title": "Consultoría y soporte de Salesforce CPQ | FirstChair",
+    "description": "Optimiza precios, configuraciones de productos, aprobaciones y renovaciones en Salesforce CPQ con nuestros consultores nearshore. Solicita una evaluación.",
+    "service": "Consultoría, optimización y soporte de Salesforce CPQ",
+    "serviceType": "Consultoría de Salesforce CPQ"
+  },
+  "hero": {
+    "home": "Inicio",
+    "crumb": "Salesforce CPQ",
+    "crumbLabel": "Ruta de navegación",
+    "tag": "Servicios de consultoría de Salesforce CPQ",
+    "lead": "Consultoría, optimización",
+    "emphasis": "y soporte de Salesforce CPQ.",
+    "description": "Mantén Salesforce CPQ funcionando bien a medida que tu negocio evoluciona. En FirstChair te ayudamos a simplificar configuraciones de productos, optimizar reglas de precios, agilizar aprobaciones y gestionar renovaciones de suscripciones complejas.",
+    "talk": "Habla con un experto",
+    "demo": "Ver demo",
+    "youtube": "Abre YouTube en una pestaña nueva",
+    "visual": {
+      "label": "Ejemplo de cotización en Salesforce CPQ",
+      "bundle": "Paquete de software empresarial",
+      "quote": "Cotización Q-00125 · Anual",
+      "steps": [
+        "Configurar",
+        "Precio",
+        "Descuento",
+        "Aprobar",
+        "Cotizar"
+      ],
+      "licenses": "100 licencias Enterprise",
+      "volume": "Descuento por volumen 15%",
+      "additional": "Descuento adicional 10%",
+      "net": "Licencias netas",
+      "support": "Soporte Premium 15%",
+      "total": "Cotización anual",
+      "effective": "Descuento efectivo",
+      "approval": "Estado de aprobación",
+      "pending": "Pendiente",
+      "approved": "Aprobada",
+      "document": "Documento de cotización listo",
+      "note": "Ejemplo ilustrativo · USD antes de impuestos.",
+      "pause": "Pausar animación",
+      "play": "Reproducir animación",
+      "step": "Paso {n} de 5: {name}"
+    }
+  },
+  "status": {
+    "tag": "Estado de Salesforce CPQ",
+    "title": "¿Salesforce CPQ va a dejar de existir?",
+    "answer": "No. Salesforce CPQ llegó al fin de venta para clientes nuevos, que no es lo mismo que el fin de vida. Los clientes actuales pueden seguir usándolo, renovar sus licencias, sumar usuarios y recibir soporte, y Salesforce no anunció una fecha de fin de vida ni exige migrar. El desarrollo de nuevas funciones pasó a Revenue Cloud, así que conviene revisar tu plan de quote-to-cash a largo plazo.",
+    "cards": [
+      [
+        "Clientes actuales",
+        "Sigue usando Salesforce CPQ, renueva licencias y suma usuarios. El soporte y las correcciones críticas continúan según tu contrato."
+      ],
+      [
+        "Desarrollo del producto",
+        "Salesforce CPQ está en una fase de mantenimiento, sin funciones nuevas. Salesforce ahora invierte en Revenue Cloud Advanced."
+      ],
+      [
+        "Planificación",
+        "Revisa tu configuración actual, decide qué optimizar ahora y planifica tus próximos pasos con tus propios tiempos."
+      ]
+    ],
+    "source": "Salesforce: estado de CPQ (en inglés)",
+    "reviewed": "Última revisión: {date}",
+    "date": "17 de diciembre de 2026"
+  },
+  "challenges": {
+    "tag": "Desafíos frecuentes",
+    "title": "¿Dónde está frenando Salesforce CPQ a tu equipo de ventas?",
+    "description": "A medida que cambian tu catálogo, tus modelos de precios y los requisitos del negocio, mantener la configuración de Salesforce CPQ se vuelve más difícil.",
+    "help": "Cómo te ayuda FirstChair",
+    "items": [
+      {
+        "title": "Cálculos lentos",
+        "text": "Las cotizaciones grandes tardan demasiado en calcularse, guardarse o actualizarse.",
+        "help": "Medimos el tiempo de cálculo con cotizaciones representativas, revisamos price rules, summary variables, triggers y flows que corren sobre las líneas, el Quote Calculator Plugin y configuraciones como Large Quote Threshold, Quote Batch Size y Calculate Immediately, y quitamos el trabajo que no necesita correr en cada cálculo."
+      },
+      {
+        "title": "Paquetes de productos complejos",
+        "text": "Las dependencias entre productos y las reglas de configuración generan conflictos.",
+        "help": "Mapeamos bundles, features, options y product rules, encontramos reglas que se superponen o se contradicen, reemplazamos lógica rígida por option constraints o configuration attributes cuando corresponde y probamos cada paquete con escenarios reales."
+      },
+      {
+        "title": "Precios inconsistentes",
+        "text": "Discount schedules, precios contratados y price rules producen resultados inesperados.",
+        "help": "Seguimos una línea de cotización por la cascada de precios, comparamos discount schedules, precios contratados y los eventos en que se evalúan las price rules, documentamos qué regla gana y corregimos el orden o las condiciones que dan precios inesperados."
+      },
+      {
+        "title": "Aprobaciones trabadas",
+        "text": "Las cotizaciones quedan detenidas en aprobaciones o requieren revisiones manuales innecesarias.",
+        "help": "Revisamos condiciones, umbrales y circuitos de aprobación, los basamos en el descuento combinado y no en un solo campo, eliminamos pasos duplicados y documentamos quién aprueba qué para que ventas pueda anticipar el resultado."
+      },
+      {
+        "title": "Problemas en enmiendas y renovaciones",
+        "text": "Los cambios de contrato generan cantidades, fechas o prorrateos incorrectos.",
+        "help": "Revisamos la contratación, las fechas de suscripción, el prorrateo y el precio de renovación, armamos contratos de prueba para los cambios habituales y corregimos los registros o reglas que generan cantidades, fechas o precios incorrectos."
+      },
+      {
+        "title": "Deuda técnica",
+        "text": "Años de personalizaciones hacen que cada nuevo requisito sea más difícil de implementar.",
+        "help": "Inventariamos reglas, Apex, flows, plugins y plantillas, identificamos lógica sin uso o redundante, documentamos dependencias y acordamos un plan de limpieza priorizado que mantiene estable la cotización."
+      }
+    ]
+  },
+  "simulator": {
+    "tag": "Simulador interactivo de CPQ",
+    "title": "Mira cómo calcula una cotización Salesforce CPQ.",
+    "description": "Configura un paquete, aplica descuentos y descubre cómo las decisiones de precios afectan la cotización final y las aprobaciones necesarias.",
+    "heading": "Simulador de cotizaciones de Salesforce CPQ",
+    "disclaimer": "Precios ilustrativos en USD antes de impuestos. Los resultados se calculan en esta página, no en una organización de Salesforce.",
+    "label": "Escenarios del simulador",
+    "tabs": [
+      "Configuración de productos",
+      "Cascada de precios",
+      "Reglas de aprobación",
+      "Enmiendas y prorrateo"
+    ],
+    "settings": "Datos",
+    "results": "Resultados",
+    "rules": "Cómo funciona este escenario",
+    "reset": "Restablecer escenario",
+    "resetDone": "El escenario volvió a sus valores de ejemplo.",
+    "invalid": "Los resultados usan el último valor válido hasta que corrijas el campo.",
+    "rounding": "Los precios mantienen toda su precisión entre pasos. Los importes se redondean al centavo una sola vez por línea, hacia arriba desde la mitad, y los totales suman las líneas redondeadas.",
+    "errors": {
+      "required": "Ingresa un valor.",
+      "number": "Usa solo números, con punto decimal (por ejemplo, 0.12).",
+      "min": "El mínimo es {min}.",
+      "max": "El máximo es {max}.",
+      "integer": "Usa un número entero.",
+      "decimals": "Usa hasta {decimals} decimales.",
+      "remaining": "El plazo restante no puede superar la duración del contrato."
+    },
+    "ctaTitle": "¿Tu Salesforce CPQ calcula las cotizaciones como esperas?",
+    "ctaText": "Podemos seguir tus reglas de precios reales y mostrarte dónde cambian los resultados.",
+    "cta": "Habla con un experto",
+    "configuration": {
+      "intro": "Arma un paquete de software empresarial. Las reglas revisan las dependencias antes de que puedas guardar la configuración.",
+      "edition": "Edición",
+      "editions": {
+        "standard": "Standard Edition · USD 400 por usuario/año",
+        "enterprise": "Enterprise Edition · USD 600 por usuario/año"
+      },
+      "licenses": "Cantidad de licencias",
+      "support": "Nivel de soporte",
+      "supports": {
+        "standard": "Soporte Standard · incluido",
+        "premium": "Soporte Premium · 15% de las licencias netas"
+      },
+      "options": "Productos opcionales",
+      "analytics": "Advanced Analytics · USD 120 por usuario/año",
+      "implementation": "Servicios de implementación · USD 2.500 por única vez",
+      "storage": "Unidades de almacenamiento adicional · USD 100 por unidad/año",
+      "selected": "Productos seleccionados",
+      "products": {
+        "licenses": "Licencias",
+        "support": "Soporte Premium",
+        "analytics": "Advanced Analytics",
+        "storage": "Almacenamiento adicional",
+        "implementation": "Servicios de implementación"
+      },
+      "detailLicenses": "{n} × {edition}",
+      "detailSupport": "{rate} % del valor anual neto de licencias",
+      "detailAnalytics": "{n} usuarios × {price} por año",
+      "detailStorage": "{n} unidades × {price} por año",
+      "detailImplementation": "Cargo por única vez",
+      "recurring": "Importe recurrente anual",
+      "oneTime": "Cargos por única vez",
+      "firstYear": "Total del primer año",
+      "status": {
+        "valid": "Configuración válida",
+        "blocked": "La configuración no se puede guardar",
+        "adjusted": "Una regla seleccionó el Soporte Premium"
+      },
+      "statusText": {
+        "valid": "Se cumplen todas las dependencias y reglas de validación.",
+        "blocked": "Regla de validación: Advanced Analytics requiere Enterprise Edition. Cambia la edición o quita Advanced Analytics.",
+        "adjusted": "Regla de selección: desde {n} licencias se requiere Soporte Premium, que reemplaza al Soporte Standard."
+      },
+      "switch": "Cambiar a Enterprise Edition",
+      "locked": "Obligatorio desde {n} licencias",
+      "rules": [
+        "Opción obligatoria: todo paquete incluye licencias y un nivel de soporte.",
+        "Dependencia: Advanced Analytics necesita Enterprise Edition.",
+        "Regla de validación: una configuración con Advanced Analytics y Standard Edition no se puede guardar. Nada cambia hasta que elijas.",
+        "Regla de selección: desde 500 licencias se selecciona el Soporte Premium y se muestra el motivo.",
+        "Los cargos recurrentes se repiten cada año. Los servicios de implementación se cobran una sola vez."
+      ]
+    },
+    "waterfall": {
+      "intro": "Sigue una línea de cotización por el orden estándar de la cascada de precios de Salesforce CPQ.",
+      "quantity": "Cantidad",
+      "list": "Precio de lista por unidad (USD)",
+      "contracted": "Precio contratado por unidad (USD, opcional)",
+      "contractedHint": "Déjalo vacío si la cuenta no tiene un precio contratado.",
+      "volume": "Descuento por volumen (%)",
+      "additional": "Descuento adicional (%)",
+      "partner": "Descuento de partner (%)",
+      "distributor": "Descuento de distribuidor (%)",
+      "netPrice": "Precio neto por unidad",
+      "netTotal": "Total neto",
+      "effective": "Descuento efectivo",
+      "chart": "Precio por unidad en cada etapa · cantidad {n}",
+      "keyPrice": "Precio por unidad",
+      "keyDrop": "Reducción respecto de la etapa anterior",
+      "keyRise": "Aumento respecto de la etapa anterior",
+      "stagesLabel": "Etapas de la cascada de precios",
+      "stages": {
+        "original": [
+          "Original Price",
+          "El precio del producto en el price book."
+        ],
+        "list": [
+          "List Price",
+          "Suele ser el precio del price book. Percent of total, block pricing o un precio de opción pueden definirlo. Aquí es igual al precio original."
+        ],
+        "special": [
+          "Special Price",
+          "Lo define un precio contratado, cost plus markup o un descuento de opción. Si no hay ninguno, es igual al precio de lista."
+        ],
+        "regular": [
+          "Regular Price",
+          "El resultado de los descuentos por volumen, como un discount schedule. En suscripciones, CPQ prorratea el precio según el plazo antes de estos descuentos."
+        ],
+        "customer": [
+          "Customer Price",
+          "El resultado del descuento adicional que el vendedor puede editar."
+        ],
+        "partner": [
+          "Partner Price",
+          "El resultado del descuento de partner."
+        ],
+        "net": [
+          "Net Price",
+          "El resultado del descuento de distribuidor: el precio por unidad después de todos los descuentos. El total neto es el precio neto por la cantidad."
+        ]
+      },
+      "result": "Total neto de {total} frente a {list} a precio de lista: un descuento efectivo de {effective}.",
+      "zero": "El precio de lista es cero, así que no hay descuento efectivo para calcular.",
+      "rules": [
+        "Precio original = precio del price book. Precio de lista = precio original en este ejemplo.",
+        "Special Price = precio contratado cuando existe; si no, el precio de lista.",
+        "Regular Price = Special Price × (1 − descuento por volumen).",
+        "Customer Price = Regular Price × (1 − descuento adicional).",
+        "Partner Price = Customer Price × (1 − descuento de partner). Net Price = Partner Price × (1 − descuento de distribuidor).",
+        "Total neto = Net Price × cantidad. Descuento efectivo = 1 − Net Price ÷ List Price.",
+        "En una organización real, price rules, block pricing, productos percent of total, productos no descontables, la configuración de descuentos de canal y el prorrateo de suscripciones pueden cambiar qué etapas se aplican. Este ejemplo usa un plazo de un año, así que no hay prorrateo."
+      ]
+    },
+    "approval": {
+      "intro": "Licencias Enterprise a USD 600 por año. El escalón de volumen y el descuento del vendedor se combinan antes de evaluar la aprobación.",
+      "licenses": "Cantidad de licencias",
+      "additional": "Descuento adicional (%)",
+      "additionalLine": "Descuento adicional {pct}",
+      "support": "Nivel de soporte",
+      "supports": {
+        "standard": "Soporte Standard · incluido",
+        "premium": "Soporte Premium · 15% de las licencias netas"
+      },
+      "effective": "Descuento efectivo",
+      "total": "Total anual de la cotización",
+      "required": "Aprobación necesaria",
+      "levels": {
+        "none": "No requiere aprobación",
+        "manager": "Gerente de Ventas",
+        "director": "Director de Ventas",
+        "vp": "VP de Ventas y Finanzas"
+      },
+      "ranges": [
+        "Hasta 10%",
+        "Más de 10% y hasta 20%",
+        "Más de 20% y hasta 30%",
+        "Más de 30%"
+      ],
+      "pathLabel": "Circuito de aprobación de esta cotización",
+      "preview": "Vista previa de la cotización",
+      "gross": "Valor bruto de licencias",
+      "detailGross": "{n} licencias × {price} por año",
+      "volume": "Descuento por volumen {pct}",
+      "tierText": "Menos de 50: 0% · 50 a 99: 10% · 100 o más: 15%",
+      "afterVolume": "Se aplica después del descuento por volumen",
+      "net": "Valor neto de licencias",
+      "supportFee": "Soporte Premium",
+      "detailSupport": "15% del valor neto de licencias",
+      "why": "El descuento combinado es de {effective}, así que la cotización va a: {level}.",
+      "rules": [
+        "Descuento por volumen: menos de 50 licencias 0%, de 50 a 99 licencias 10%, 100 o más 15%.",
+        "El descuento adicional se aplica después del descuento por volumen, así que se multiplican en lugar de sumarse.",
+        "La aprobación usa el descuento efectivo: hasta 10% ninguna, más de 10% y hasta 20% Gerente de Ventas, más de 20% y hasta 30% Director de Ventas, más de 30% VP de Ventas y Finanzas.",
+        "Estos umbrales son ejemplos configurables. Las approval rules, condiciones, cadenas y smart approvals vienen del paquete Advanced Approvals para Salesforce CPQ, que se instala por separado y usa permission set licenses. Confirma el licenciamiento con Salesforce."
+      ]
+    },
+    "amendment": {
+      "intro": "Suma licencias a un contrato activo. Las licencias nuevas terminan con el contrato y se renuevan junto con él.",
+      "quantity": "Cantidad original de licencias",
+      "price": "Precio anual por licencia (USD)",
+      "months": "Duración del contrato (meses)",
+      "added": "Licencias adicionales",
+      "remaining": "Plazo restante del contrato (meses)",
+      "original": "Valor original del contrato",
+      "amendmentLine": "Enmienda prorrateada",
+      "updated": "Valor actualizado del contrato",
+      "renewal": "Renovación anual proyectada",
+      "timeline": "Contrato de {months} meses · cambio con {remaining} meses restantes",
+      "month": "Mes {n}",
+      "next": "Próximo plazo",
+      "events": {
+        "start": "Inicio del contrato",
+        "change": "Empieza la enmienda",
+        "end": "Fin del contrato",
+        "renewal": "Renovación proyectada"
+      },
+      "keyOriginal": "{n} licencias originales",
+      "keyAdded": "{n} licencias agregadas, con fin común",
+      "preview": "Vista previa del contrato",
+      "detailOriginal": "{n} × {price} por año × {months}/12",
+      "detailAmendment": "{n} × {price} por año × {months}/12",
+      "detailRenewal": "{n} licencias × {price}, mismos precios",
+      "rules": [
+        "Valor original del contrato = cantidad original × precio anual por unidad × meses del contrato ÷ 12.",
+        "Enmienda prorrateada = licencias adicionales × precio anual por unidad × meses restantes ÷ 12.",
+        "Valor actualizado del contrato = valor original + enmienda prorrateada.",
+        "Renovación anual proyectada = (licencias originales + adicionales) × precio anual por unidad, sin aumento.",
+        "Es un prorrateo mensual simplificado. Salesforce CPQ admite otros métodos y configuraciones de prorrateo que pueden dar resultados distintos."
+      ]
+    }
+  },
+  "capabilities": {
+    "tag": "Funcionalidades de Salesforce CPQ",
+    "title": "De la configuración del producto a la renovación del contrato.",
+    "description": "Seis áreas que configuramos, revisamos y extendemos en Salesforce CPQ. Elige una para ver cómo funciona y qué cambiamos.",
+    "label": "Áreas de Salesforce CPQ",
+    "problem": "Problema de negocio",
+    "how": "Cómo funciona Salesforce CPQ",
+    "firstchair": "Qué configura u optimiza FirstChair",
+    "example": "Ejemplo",
+    "features": "Funcionalidades",
+    "addon": "Paquete Advanced Approvals",
+    "items": [
+      {
+        "title": "Configuración de productos",
+        "features": [
+          "Product Bundles",
+          "Product Features",
+          "Product Options",
+          "Product Rules",
+          "Configuration Attributes",
+          "Option Constraints"
+        ],
+        "problem": "Los vendedores arman paquetes que no se pueden entregar o que omiten componentes obligatorios.",
+        "how": "Un bundle agrupa product options en features con mínimos y máximos de selección. Las product rules validan, alertan, seleccionan o filtran opciones durante la configuración, y las option constraints controlan qué opciones dependen de otras.",
+        "firstchair": "Estructura de bundles, límites por feature, product rules, configuration attributes y las pruebas que demuestran que cada combinación funciona.",
+        "example": "Un paquete de software exige un nivel de soporte y bloquea un complemento de analítica que la edición elegida no admite."
+      },
+      {
+        "title": "Precios",
+        "features": [
+          "Price Rules",
+          "Discount Schedules",
+          "Block Pricing",
+          "Contracted Pricing",
+          "Percent of Total",
+          "Subscription Pricing"
+        ],
+        "problem": "Los precios cambian según volumen, cliente y plazo, y los vendedores los corrigen a mano.",
+        "how": "Cada línea pasa por la cascada de precios. Los métodos de precio incluyen lista, cost plus markup, block y percent of total. Los discount schedules aplican descuentos por volumen o plazo, los precios contratados reemplazan el precio de lista para una cuenta y las price rules cambian campos en eventos de cálculo definidos.",
+        "firstchair": "Métodos de precio, discount schedules, precios contratados y price rules, con un orden de evaluación documentado.",
+        "example": "El soporte se calcula como percent of total de las licencias, y el precio contratado de un cliente reemplaza automáticamente el precio de lista."
+      },
+      {
+        "title": "Cotizaciones",
+        "features": [
+          "Quote Line Editor",
+          "Quote Templates",
+          "Quote Documents",
+          "Quote Line Groups",
+          "Multi-Dimensional Quoting"
+        ],
+        "problem": "Las cotizaciones grandes son difíciles de editar y los documentos no coinciden con lo que espera el cliente.",
+        "how": "Los vendedores trabajan en el Quote Line Editor, agrupan líneas y usan Multi-Dimensional Quoting para cotizar un producto por segmentos, como años. Las quote templates generan el documento a partir de los datos de la cotización.",
+        "firstchair": "Diseños y field sets del Quote Line Editor, grupos de líneas, productos MDQ y quote templates.",
+        "example": "Un acuerdo de tres años muestra cada año en una columna con su precio y descuento, en un solo documento."
+      },
+      {
+        "title": "Aprobaciones",
+        "features": [
+          "Approval Rules",
+          "Approval Conditions",
+          "Approval Chains",
+          "Dynamic Approvers",
+          "Smart Approvals"
+        ],
+        "problem": "Los descuentos esperan aprobaciones que nadie puede anticipar.",
+        "how": "Advanced Approvals, un paquete para Salesforce CPQ que se instala por separado, amplía el proceso de aprobación estándar de Salesforce. Las approval rules y condiciones definen quién aprueba, las cadenas ordenan aprobadores en serie o en paralelo y las smart approvals omiten pasos cuyos valores no cambiaron.",
+        "firstchair": "Condiciones basadas en el descuento efectivo, cadenas de aprobación, asignación de aprobadores y smart approvals.",
+        "example": "Un descuento combinado de 23,5% va al Director de Ventas; uno de 10% no requiere aprobación.",
+        "addon": true
+      },
+      {
+        "title": "Contratos",
+        "features": [
+          "Contracting",
+          "Subscriptions",
+          "Assets",
+          "Amendments",
+          "Co-Termination"
+        ],
+        "problem": "Los cambios a mitad de plazo generan cantidades, fechas o prorrateos incorrectos.",
+        "how": "La contratación crea un contrato con registros de subscription para los productos de suscripción y registros de asset para los productos que se convierten en activos. Una enmienda crea una oportunidad y una cotización de enmienda, y las licencias agregadas terminan junto con el contrato.",
+        "firstchair": "Configuración de contratación, plazos de suscripción, prorrateo, comportamiento de enmiendas y fin común de productos nuevos.",
+        "example": "Veinticinco licencias agregadas a mitad de un contrato de 12 meses se cobran por seis meses y terminan con el contrato."
+      },
+      {
+        "title": "Renovaciones",
+        "features": [
+          "Renewal Opportunities",
+          "Renewal Quotes",
+          "Renewal Pricing",
+          "Renewal Uplifts"
+        ],
+        "problem": "Las renovaciones empiezan tarde o con precios incorrectos.",
+        "how": "Desde un contrato, Salesforce CPQ puede crear una oportunidad de renovación para el forecast y una cotización de renovación. El método de precio de renovación mantiene el precio de la suscripción (Same), usa el precio de lista (List) o suma un porcentaje de aumento (Uplift).",
+        "firstchair": "Configuración de forecast y cotización de renovaciones, método de precio, aumentos y los reportes que muestran las próximas renovaciones.",
+        "example": "Un contrato con 135 licencias se renueva con una cotización que incluye todas las enmiendas del año."
+      }
+    ]
+  },
+  "health": {
+    "tag": "Health check de Salesforce CPQ",
+    "title": "¿Qué tan saludable es tu implementación de Salesforce CPQ?",
+    "description": "Responde seis preguntas sobre tu entorno actual de Salesforce CPQ e identifica las áreas que pueden necesitar atención.",
+    "progress": "Pregunta {n} de {total}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "finish": "Ver resultados",
+    "restart": "Reiniciar evaluación",
+    "choose": "Elige una respuesta para continuar.",
+    "resultsTitle": "Tu autoevaluación",
+    "resultsText": "Estado por área, según tus respuestas.",
+    "recommendationsTitle": "Próximos pasos recomendados",
+    "preventiveTitle": "Para mantenerlo saludable",
+    "status": {
+      "healthy": "Saludable",
+      "attention": "Requiere atención",
+      "priority": "Revisión prioritaria"
+    },
+    "categories": {
+      "configuration": "Configuración de productos",
+      "pricing": "Precisión de precios",
+      "performance": "Rendimiento de cotizaciones",
+      "approvals": "Procesos de aprobación",
+      "contracts": "Gestión de contratos",
+      "maintainability": "Mantenibilidad"
+    },
+    "questions": [
+      [
+        "¿Con qué frecuencia los vendedores ajustan precios a mano para corregir cálculos inesperados?",
+        [
+          "Rara vez",
+          "A veces",
+          "Con frecuencia"
+        ]
+      ],
+      [
+        "¿Qué tan rápido se calculan las cotizaciones complejas en tu Salesforce CPQ?",
+        [
+          "Rápido",
+          "Con algunas demoras",
+          "Con demoras importantes"
+        ]
+      ],
+      [
+        "¿Tu equipo puede sumar productos nuevos sin ayuda de desarrolladores?",
+        [
+          "Sí",
+          "A veces",
+          "No"
+        ]
+      ],
+      [
+        "¿Tus procesos de aprobación son previsibles y fáciles de gestionar?",
+        [
+          "Sí",
+          "En parte",
+          "No"
+        ]
+      ],
+      [
+        "¿Las enmiendas y renovaciones requieren correcciones manuales?",
+        [
+          "Rara vez",
+          "A veces",
+          "Con frecuencia"
+        ]
+      ],
+      [
+        "¿Están documentadas las reglas y personalizaciones de tu Salesforce CPQ?",
+        [
+          "Por completo",
+          "En parte",
+          "No"
+        ]
+      ]
+    ],
+    "recommendations": {
+      "pricing": "Revisa las price rules, los precios contratados, los discount schedules y el orden en que se aplican los ajustes de precio.",
+      "performance": "Revisa el tiempo de cálculo de las cotizaciones, la automatización, los scripts personalizados y la configuración para cotizaciones grandes.",
+      "configuration": "Revisa las dependencias entre productos, las option constraints y las reglas de configuración.",
+      "approvals": "Revisa las condiciones de aprobación, la lógica de asignación, los umbrales y los pasos de aprobación innecesarios.",
+      "contracts": "Revisa las fechas de suscripción, la lógica de enmiendas, el precio de renovación y la configuración de prorrateo.",
+      "maintainability": "Documenta las personalizaciones existentes e identifica reglas, automatizaciones y dependencias redundantes.",
+      "regression": "Mantén un conjunto de pruebas de regresión con cotizaciones, enmiendas y renovaciones representativas, y ejecútalo antes de cada versión o cambio de configuración.",
+      "maintenance": "Programa una revisión periódica de reglas, productos y automatizaciones sin uso para que la configuración siga siendo simple a medida que crece el catálogo."
+    },
+    "disclaimer": "Esta autoevaluación ofrece una orientación general basada en tus respuestas. Una evaluación técnica requiere revisar tu entorno de Salesforce CPQ.",
+    "cta": "Solicita un CPQ Health Check",
+    "summary": "Agregar mi autoevaluación al formulario de contacto",
+    "summaryDone": "Se agregó al campo del mensaje. Puedes editarla o borrarla antes de enviar.",
+    "summaryTitle": "Resultados de la autoevaluación",
+    "live": "{category}: {status}."
+  },
+  "lifecycle": {
+    "tag": "Ciclo de vida del contrato",
+    "title": "¿Qué pasa después de firmar la cotización?",
+    "description": "Sigue un contrato de software de 12 meses desde la primera venta hasta su renovación. Cada cambio termina con el contrato, así que la renovación incluye todo lo vendido durante el año.",
+    "label": "Eventos del contrato",
+    "commercial": "Qué sucede",
+    "records": "Registros que pueden intervenir",
+    "calculation": "Cómo se recalculan los importes",
+    "review": "Qué revisa un consultor de Salesforce CPQ",
+    "renewal": "Efecto en la renovación",
+    "contract": "Valor del contrato hasta aquí",
+    "licenses": "Licencias",
+    "analytics": "Usuarios de Advanced Analytics",
+    "annual": "Renovación anual a precios actuales",
+    "rules": "Ejemplo: licencias Enterprise a USD 600 por año y Advanced Analytics a USD 120 por usuario por año, en un contrato de enero a diciembre. Las enmiendas se prorratean por mes y la renovación usa los mismos precios, sin aumento. Tu organización puede usar otros registros y configuraciones.",
+    "events": [
+      {
+        "month": "Enero",
+        "title": "Venta inicial",
+        "summary": "100 licencias Enterprise",
+        "commercial": "El cliente firma un contrato de 12 meses por 100 licencias.",
+        "records": [
+          "Opportunity",
+          "Quote",
+          "Quote Line",
+          "Contract",
+          "Subscription"
+        ],
+        "calculation": "100 × USD 600 × 12/12 = {amount}.",
+        "review": "Plazo, fechas de inicio y fin de la suscripción, y que la contratación cree una subscription por cada producto de suscripción.",
+        "renewal": "Define la fecha de fin que siguen todos los cambios posteriores."
+      },
+      {
+        "month": "Abril",
+        "title": "Expansión",
+        "summary": "25 licencias adicionales",
+        "commercial": "El cliente suma 25 licencias por los nueve meses restantes.",
+        "records": [
+          "Amendment Opportunity",
+          "Amendment Quote",
+          "Quote Line",
+          "Subscription"
+        ],
+        "calculation": "25 × USD 600 × 9/12 = {amount}.",
+        "review": "Que la cotización de enmienda empiece en la fecha del cambio, termine con el contrato y cobre solo las licencias nuevas.",
+        "renewal": "La renovación incluirá 125 licencias."
+      },
+      {
+        "month": "Julio",
+        "title": "Productos adicionales",
+        "summary": "Se agrega Advanced Analytics",
+        "commercial": "Se agrega Advanced Analytics para los 125 usuarios durante los últimos seis meses.",
+        "records": [
+          "Amendment Opportunity",
+          "Amendment Quote",
+          "Quote Line",
+          "Subscription"
+        ],
+        "calculation": "125 × USD 120 × 6/12 = {amount}.",
+        "review": "Product rules y dependencias en la enmienda, y que el producto nuevo siga la fecha de fin del contrato.",
+        "renewal": "La renovación incluirá Advanced Analytics para 125 usuarios."
+      },
+      {
+        "month": "Octubre",
+        "title": "Enmienda del contrato",
+        "summary": "10 licencias más",
+        "commercial": "El cliente suma 10 licencias por los últimos tres meses.",
+        "records": [
+          "Amendment Opportunity",
+          "Amendment Quote",
+          "Quote Line",
+          "Subscription"
+        ],
+        "calculation": "10 × USD 600 × 3/12 = {amount}.",
+        "review": "Cantidades en todas las subscriptions, prorrateo y que las enmiendas anteriores no se vuelvan a cobrar.",
+        "renewal": "La renovación incluirá 135 licencias."
+      },
+      {
+        "month": "Diciembre",
+        "title": "Renovación",
+        "summary": "Próximo acuerdo anual",
+        "commercial": "Ventas prepara el próximo acuerdo de 12 meses con todo lo que tiene el cliente.",
+        "records": [
+          "Renewal Opportunity",
+          "Renewal Quote",
+          "Quote Line"
+        ],
+        "calculation": "135 × USD 600 + 125 × USD 120 = {amount} por año.",
+        "review": "Momento de la renovación, método de precio y aumentos, y que la cotización de renovación incluya todas las enmiendas.",
+        "renewal": "El nuevo plazo empieza con las cantidades combinadas."
+      }
+    ]
+  },
+  "integrations": {
+    "tag": "Integraciones",
+    "title": "¿Cómo se conecta Salesforce CPQ con tus sistemas actuales?",
+    "description": "Elige un sistema para ver qué puede intercambiar con Salesforce CPQ. Solo Sales Cloud comparte la misma organización. Salesforce Billing es un paquete adicional, y los demás sistemas se conectan con apps del proveedor, middleware o integraciones a medida.",
+    "core": "Salesforce CPQ",
+    "coreText": "Cotizaciones, productos, precios, contratos y suscripciones en Salesforce",
+    "inputs": "Venta y acuerdos",
+    "outputs": "Finanzas y operaciones",
+    "data": "Información que se intercambia",
+    "stage": "Etapa del proceso",
+    "architecture": "Decisiones de arquitectura",
+    "firstchair": "Qué puede implementar FirstChair",
+    "native": "Misma organización de Salesforce",
+    "package": "App de terceros o API",
+    "custom": "Middleware o a medida",
+    "note": "FirstChair trabaja con estos sistemas a través de sus paquetes y APIs publicados. No afirmamos certificaciones de partner con los proveedores mencionados.",
+    "items": [
+      {
+        "key": "crm",
+        "title": "CRM",
+        "systems": "Salesforce Sales Cloud",
+        "type": "native",
+        "data": "Cuentas, contactos, oportunidades, productos y price books.",
+        "stage": "Creación de la cotización, de la oportunidad a la cotización principal.",
+        "architecture": "Qué campos se sincronizan entre la cotización principal y la oportunidad, y quién administra productos y price books.",
+        "firstchair": "Sincronización entre oportunidad y cotización, diseños de página, permission sets y automatizaciones que respetan el cálculo de CPQ."
+      },
+      {
+        "key": "clm",
+        "title": "Gestión del ciclo de vida de contratos",
+        "systems": "DocuSign CLM, Conga CLM",
+        "type": "package",
+        "data": "Documentos de cotización, términos del contrato, cambios negociados y acuerdos firmados.",
+        "stage": "Negociación, del documento de cotización al contrato firmado.",
+        "architecture": "Si los términos viven en Salesforce CPQ o en el CLM, y qué sistema es la fuente del contrato firmado.",
+        "firstchair": "Generación de documentos con datos de la cotización, actualización de estados en la cotización y traspasos a la contratación."
+      },
+      {
+        "key": "esign",
+        "title": "Firma electrónica",
+        "systems": "DocuSign, Adobe Acrobat Sign",
+        "type": "package",
+        "data": "Documentos de cotización, datos de los firmantes y estado de la firma.",
+        "stage": "Cierre, después de aprobar la cotización.",
+        "architecture": "Cuándo enviar a firma y qué pasa con la oportunidad, el pedido o el contrato después de firmar.",
+        "firstchair": "Envío de documentos de cotización a firma y automatización de los pasos posteriores a la firma del cliente."
+      },
+      {
+        "key": "billing",
+        "title": "Facturación",
+        "systems": "Salesforce Billing, sistemas de facturación externos",
+        "type": "package",
+        "data": "Pedidos, información de suscripciones, calendarios de facturación y estado de las facturas.",
+        "stage": "Después de que la cotización se convierte en pedido.",
+        "architecture": "Salesforce Billing es un paquete adicional que requiere Salesforce CPQ y parte de sus pedidos. Decide si facturas en Salesforce o en un sistema externo, y cómo llegan las enmiendas a la facturación.",
+        "firstchair": "Traspaso de pedidos y suscripciones, campos de facturación en los productos y sincronización del estado de las facturas."
+      },
+      {
+        "key": "erp",
+        "title": "ERP",
+        "systems": "SAP, Oracle, NetSuite",
+        "type": "custom",
+        "data": "Clientes, catálogos de productos, información de precios, pedidos y datos de facturación.",
+        "stage": "Antes de cotizar para los datos maestros y después del cierre para los pedidos.",
+        "architecture": "Qué sistema administra clientes, productos y precios, y si usar middleware con APIs o una integración punto a punto, en tiempo real o por lotes.",
+        "firstchair": "Diseño de la integración, mapeo de campos, manejo de errores y reportes de conciliación."
+      },
+      {
+        "key": "platform",
+        "title": "Plataformas de integración",
+        "systems": "MuleSoft, APIs y middleware",
+        "type": "custom",
+        "data": "Cualquiera de los anteriores: cotizaciones, contratos, pedidos e información de suscripciones.",
+        "stage": "A lo largo del proceso, donde se cruzan varios sistemas.",
+        "architecture": "Punto a punto o middleware, eventos o procesos programados, y cómo se monitorean reintentos y errores.",
+        "firstchair": "Integraciones con Apex y APIs, flujos en middleware y monitoreo de sincronizaciones fallidas."
+      }
+    ]
+  },
+  "comparison": {
+    "tag": "Optimizar o migrar",
+    "title": "¿Conviene seguir con Salesforce CPQ o migrar a Revenue Cloud?",
+    "answer": "Depende de tu situación, y las dos opciones son válidas. Si Salesforce CPQ cubre tus requisitos, optimizarlo protege tu inversión. Si necesitas capacidades que no ofrece, como facturación por uso nativa o una nueva arquitectura de ingresos, conviene evaluar Revenue Cloud o Nue.io. Migrar es un proyecto, así que la decisión debe partir de los requisitos, no de la urgencia.",
+    "factorsTitle": "Factores a considerar",
+    "factors": [
+      "Complejidad de la implementación actual",
+      "Requisitos actuales del negocio",
+      "Modelos de suscripción y facturación",
+      "Deuda técnica",
+      "Requisitos de integración",
+      "Hoja de ruta del producto",
+      "Recursos internos",
+      "Preparación para migrar"
+    ],
+    "criterion": "Criterio",
+    "columns": [
+      "Optimizar Salesforce CPQ",
+      "Salesforce Revenue Cloud",
+      "Nue.io"
+    ],
+    "caption": "Optimizar Salesforce CPQ comparado con pasar a Salesforce Revenue Cloud o Nue.io",
+    "rows": [
+      [
+        "Conservar la inversión en CPQ",
+        "Mantiene tu configuración, datos, integraciones y el conocimiento del equipo.",
+        "La configuración y los datos se rediseñan y migran a otro modelo de datos.",
+        "La configuración y los datos se rediseñan y migran a los objetos de Nue."
+      ],
+      [
+        "Mejorar paquetes y reglas de precios",
+        "De forma directa: se ajustan reglas y paquetes donde ya están.",
+        "Se reconstruyen con el catálogo y los precios de Revenue Cloud.",
+        "Se reconstruyen con el product y price builder de Nue."
+      ],
+      [
+        "Mantener los procesos de cotización",
+        "Sí, con las mejoras que elijas.",
+        "La forma de cotizar cambia y hay que capacitar a los usuarios.",
+        "La forma de cotizar cambia y hay que capacitar a los usuarios."
+      ],
+      [
+        "Modernizar la arquitectura de quote-to-cash",
+        "Limitada a lo que permiten Salesforce CPQ y sus integraciones.",
+        "La plataforma actual de Salesforce para cotizaciones, pedidos y facturación.",
+        "Cotización en Salesforce, con facturación y consumo en la plataforma de Nue."
+      ],
+      [
+        "Ampliar la facturación por uso",
+        "Suele requerir Salesforce Billing o un sistema de facturación externo.",
+        "La venta por uso está incluida en algunas ediciones. La tarificación y la facturación del uso requieren Revenue Cloud Billing.",
+        "La tarificación del uso y la facturación son parte de la plataforma."
+      ],
+      [
+        "Incorporar créditos prepagos",
+        "Requiere desarrollo a medida o un sistema externo.",
+        "Revenue Cloud Billing incluye un digital wallet para modelos prepagos y con rollover.",
+        "Consumo de créditos, bolsas de créditos y rollover son parte de la plataforma."
+      ],
+      [
+        "Soportar modelos de monetización más complejos",
+        "Posible con personalización, con mayor costo de mantenimiento.",
+        "Suscripciones, uso y cargos únicos en una plataforma, según la edición.",
+        "Suscripciones, uso, créditos y compromisos en una plataforma."
+      ],
+      [
+        "Evolución de la plataforma a largo plazo",
+        "Fin de venta para clientes nuevos y sin funciones nuevas. El soporte y las correcciones críticas continúan.",
+        "Revenue Cloud Advanced es donde Salesforce invierte en nuevas capacidades de quote-to-cash.",
+        "Evoluciona según la hoja de ruta propia de Nue."
+      ],
+      [
+        "Esfuerzo de migración e implementación",
+        "El menor: no hay migración. El esfuerzo depende de las mejoras.",
+        "Un proyecto de migración: rediseño, migración de datos y pruebas en paralelo.",
+        "Un proyecto de migración: rediseño, migración de datos y pruebas en paralelo."
+      ]
+    ],
+    "explore": {
+      "revenueCloud": "Conoce Revenue Cloud",
+      "nue": "Conoce Nue.io",
+      "migration": "Conoce la migración de CPQ"
+    }
+  },
+  "services": {
+    "tag": "Servicios de consultoría de Salesforce CPQ",
+    "title": "¿Cómo te ayuda FirstChair con Salesforce CPQ?",
+    "need": "Cuándo lo necesitas",
+    "nearshore": "Nuestros consultores nearshore trabajan desde Latinoamérica, en husos horarios que coinciden con el horario laboral de Estados Unidos, junto a tu equipo o como el equipo que lleva adelante el trabajo.",
+    "items": [
+      {
+        "key": "health",
+        "title": "CPQ Health Check",
+        "text": "Revisión de la configuración, evaluación de la deuda técnica y recomendaciones priorizadas.",
+        "need": "Quieres una mirada externa antes de invertir en cambios o decidir una migración.",
+        "cta": "Solicita un health check"
+      },
+      {
+        "key": "optimization",
+        "title": "Optimización de CPQ",
+        "text": "Mejoras en reglas de precios, configuraciones de productos, rendimiento y usabilidad.",
+        "need": "Las cotizaciones son lentas, los precios requieren correcciones manuales o los paquetes son difíciles de mantener.",
+        "cta": "Optimiza tu CPQ"
+      },
+      {
+        "key": "support",
+        "title": "Soporte gestionado",
+        "text": "Mantenimiento continuo, resolución de incidencias y mejoras.",
+        "need": "Tu equipo de administración necesita especialistas en CPQ para el día a día.",
+        "cta": "Conversemos sobre soporte"
+      },
+      {
+        "key": "development",
+        "title": "Desarrollo en CPQ",
+        "text": "Quote Calculator Plugins, Apex, automatizaciones e integraciones a medida.",
+        "need": "Tus requisitos van más allá de la configuración o conectan CPQ con otros sistemas.",
+        "cta": "Conversemos sobre desarrollo"
+      },
+      {
+        "key": "staff",
+        "title": "Staff augmentation",
+        "text": "Consultores, desarrolladores e ingenieros de QA nearshore especializados en Salesforce CPQ.",
+        "need": "Necesitas conocimiento de CPQ en tu equipo durante un proyecto o un período.",
+        "cta": "Solicita perfiles"
+      },
+      {
+        "key": "migration",
+        "title": "Preparación para migrar",
+        "text": "Inventario de la configuración actual, análisis de dependencias y planificación de la migración.",
+        "need": "Estás evaluando Revenue Cloud o Nue.io y necesitas saber qué implica migrar.",
+        "cta": "Planifica tu migración"
+      }
+    ]
+  },
+  "faq": {
+    "tag": "Preguntas frecuentes",
+    "title": "Preguntas frecuentes sobre Salesforce CPQ.",
+    "docs": "Fuentes oficiales (en inglés)",
+    "groups": [
+      "Estado del producto",
+      "Preguntas técnicas",
+      "Consultoría y servicios"
+    ],
+    "sources": [
+      [
+        "Estado de Salesforce CPQ",
+        "https://www.salesforce.com/sales/cpq/end-of-life/"
+      ],
+      [
+        "Migraciones de Salesforce CPQ",
+        "https://www.salesforce.com/sales/cpq/migrations/"
+      ],
+      [
+        "Trailhead: módulos de Salesforce CPQ",
+        "https://trailhead.salesforce.com/content/learn/modules/price-rules-in-salesforce-cpq"
+      ]
+    ],
+    "items": [
+      [
+        "¿Salesforce CPQ va a dejar de existir?",
+        "No. Salesforce CPQ ya no se vende a clientes nuevos, pero no se va a apagar: Salesforce lo define como fin de venta, no fin de vida. Los clientes actuales pueden seguir usándolo, renovar licencias, sumar usuarios y recibir soporte y correcciones críticas. El producto está en una fase de mantenimiento, sin funciones nuevas, mientras Salesforce invierte en Revenue Cloud Advanced.",
+        "#status",
+        "Lee el resumen del estado del producto"
+      ],
+      [
+        "¿Salesforce CPQ llegó al fin de su vida útil?",
+        "No. El fin de vida significaría que el producto deja de tener soporte o mantenimiento, y Salesforce no anunció una fecha de fin de vida para Salesforce CPQ. Está en fin de venta: los clientes nuevos no pueden comprar licencias, mientras que los actuales lo siguen usando con soporte. Si Salesforce publica fechas, aparecerán en su página oficial sobre el estado del producto, enlazada aquí.",
+        "https://www.salesforce.com/sales/cpq/end-of-life/",
+        "Salesforce: estado de CPQ (en inglés)"
+      ],
+      [
+        "¿Los clientes actuales pueden renovar sus licencias de Salesforce CPQ?",
+        "Sí. Salesforce indica que los clientes actuales pueden renovar sus licencias de Salesforce CPQ y comprar usuarios adicionales durante el plazo de su suscripción. Los precios y condiciones dependen de tu contrato, así que confírmalos con tu equipo de cuenta de Salesforce antes de la fecha de renovación. Renovar te da tiempo para optimizar la configuración y planificar cualquier cambio con tus propios tiempos.",
+        "https://www.salesforce.com/sales/cpq/end-of-life/",
+        "Salesforce: estado de CPQ (en inglés)"
+      ],
+      [
+        "¿Tengo que migrar de Salesforce CPQ a Revenue Cloud?",
+        "No. Salesforce indica que no hay una migración obligatoria de Salesforce CPQ a Revenue Cloud. Migrar tiene sentido cuando Revenue Cloud Advanced o Nue.io cubren requisitos que Salesforce CPQ no puede cubrir, como la facturación por uso nativa o una nueva arquitectura de ingresos. Empieza con un inventario de productos, reglas, contratos e integraciones: muestra qué implicaría migrar y qué puedes mejorar hoy.",
+        "#comparison",
+        "Compara optimizar y migrar"
+      ],
+      [
+        "¿Cómo funciona la cascada de precios de Salesforce CPQ?",
+        "Cada línea de cotización recorre una secuencia fija de precios. El precio original sale del price book, un precio contratado o cost plus markup pueden definir el special price, los discount schedules por volumen dan el regular price, el descuento adicional del vendedor da el customer price, y los descuentos de partner y distribuidor dan el partner price y el net price. En suscripciones, el precio se prorratea antes de los descuentos por volumen.",
+        "#simulator",
+        "Prueba la cascada de precios"
+      ],
+      [
+        "¿Qué diferencia hay entre Product Rules y Price Rules?",
+        "Las product rules controlan qué se puede vender junto: las reglas de validación, alerta, selección y filtro revisan o cambian productos mientras el vendedor configura un paquete o una cotización. Las price rules controlan cuánto cuesta: actualizan campos de las líneas en eventos de cálculo específicos. Por ejemplo, una product rule bloquea un complemento para la edición equivocada y una price rule fija el soporte como porcentaje de las licencias.",
+        "#capabilities",
+        "Conoce las funcionalidades de Salesforce CPQ"
+      ],
+      [
+        "¿Por qué es lento mi Quote Line Editor de Salesforce CPQ?",
+        "La lentitud suele venir del trabajo que corre en cada línea: muchas price rules y summary variables, triggers y flows sobre las líneas, código complejo en el Quote Calculator Plugin o cotizaciones muy grandes. Empieza midiendo cotizaciones representativas. Luego revisa configuraciones como Large Quote Threshold, Quote Batch Size y Calculate Immediately, quita automatizaciones innecesarias y prueba después de cada cambio, porque rara vez hay una sola causa.",
+        "#health-check",
+        "Evalúa el rendimiento de tus cotizaciones"
+      ],
+      [
+        "¿Cómo maneja Salesforce CPQ las enmiendas y renovaciones?",
+        "La contratación crea un contrato con registros de subscription. Para cambiarlo a mitad de plazo, una enmienda crea una oportunidad y una cotización de enmienda, y las licencias agregadas terminan junto con el contrato. Para renovar, CPQ puede crear una oportunidad de renovación para el forecast y una cotización de renovación con las suscripciones actuales. El método de precio de renovación mantiene el precio, usa el de lista o suma un aumento.",
+        "#lifecycle",
+        "Sigue el ciclo de vida de un contrato"
+      ],
+      [
+        "¿Qué hace un consultor de Salesforce CPQ?",
+        "Un consultor de Salesforce CPQ traduce la forma en que vendes en productos, paquetes, reglas, precios, aprobaciones y comportamiento de contratos dentro de Salesforce CPQ. En el día a día, diseña y corrige configuraciones, sigue precios inesperados, mejora el rendimiento, escribe escenarios de prueba y trabaja con desarrolladores en Apex o en el Quote Calculator Plugin cuando la configuración no alcanza.",
+        "#services",
+        "Conoce nuestros servicios de Salesforce CPQ"
+      ],
+      [
+        "¿Qué incluye un health check de Salesforce CPQ?",
+        "Un health check revisa la configuración y cómo se comporta: paquetes y product rules, price rules y discount schedules, aprobaciones, contratación, enmiendas y renovaciones, personalizaciones y rendimiento de las cotizaciones. El resultado es una lista de hallazgos con su impacto y un plan priorizado. La autoevaluación de esta página es un punto de partida, no reemplaza la revisión de tu entorno.",
+        "#health-check",
+        "Haz la autoevaluación"
+      ],
+      [
+        "¿FirstChair puede dar soporte a una implementación existente de Salesforce CPQ?",
+        "Sí. Damos soporte a implementaciones existentes de Salesforce CPQ con soporte gestionado, proyectos de optimización puntuales y consultores nearshore que se suman a tu equipo. Empezamos por entender tu configuración y documentación actuales, y luego acordamos cómo se priorizan y prueban los pedidos para que los cambios no afecten las cotizaciones de tu equipo de ventas.",
+        "#contact",
+        "Habla con un experto"
+      ],
+      [
+        "¿Cuánto cuesta la consultoría de Salesforce CPQ?",
+        "Depende del trabajo. Los factores principales son el alcance, la complejidad de tu implementación actual, cuánto desarrollo a medida y cuántas integraciones intervienen, la composición del equipo y el modelo de soporte, desde un health check puntual hasta soporte gestionado continuo. Hacemos la estimación después de una conversación breve sobre tu entorno, para que la propuesta refleje tu situación.",
+        "#contact",
+        "Solicita una estimación"
+      ]
+    ]
+  },
+  "lead": {
+    "tag": "Habla con un experto en Salesforce CPQ",
+    "title": "Revisemos tu implementación de Salesforce CPQ.",
+    "description": "Cuéntanos qué funciona, qué frena a tu equipo y hacia dónde quieres llevar tu entorno de Salesforce CPQ.",
+    "product": "Salesforce CPQ",
+    "name": "Nombre completo",
+    "email": "Correo corporativo",
+    "company": "Empresa",
+    "need": "¿En qué necesitas ayuda?",
+    "details": "Cuéntanos sobre tu entorno actual de CPQ (opcional)",
+    "choose": "Selecciona una opción",
+    "services": {
+      "health": "Health check de Salesforce CPQ",
+      "optimization": "Optimización de CPQ",
+      "support": "Soporte y mantenimiento de CPQ",
+      "pricing": "Precios y configuración de productos",
+      "renewals": "Enmiendas y renovaciones",
+      "development": "Desarrollo a medida e integraciones",
+      "staff": "Staff augmentation de CPQ",
+      "migration": "Migración de CPQ",
+      "other": "Otro"
+    },
+    "submit": "Habla con un experto",
+    "subject": "Consulta sobre Salesforce CPQ",
+    "note": "Se abrirá un borrador para info@firstchairservices.com en tu aplicación de correo. No se envía nada hasta que lo revises y lo envíes desde allí. También puedes escribirnos directamente."
+  }
+}
