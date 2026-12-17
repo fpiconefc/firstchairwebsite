@@ -1,0 +1,155 @@
+{
+  "home": "Inicio",
+  "nav": "Empleos",
+  "title": "Empleos de Salesforce en FirstChair",
+  "tag": "Empleos en FirstChair",
+  "headline": "Desarrolla tu carrera en Salesforce",
+  "accent": "con nosotros.",
+  "intro": "Colabora con consultores, desarrolladores, arquitectos y especialistas en QA de toda América. Ayuda a las empresas a conectar sus procesos de venta y facturación.",
+  "upload": "Sube tu CV",
+  "explore": "Explora las vacantes",
+  "why": "Por qué FirstChair",
+  "growth": "Un lugar para crecer, estés donde estés.",
+  "benefits": [
+    [
+      "Trabajo remoto",
+      "Colabora con personas de toda América desde tu espacio de trabajo."
+    ],
+    [
+      "Equilibrio personal",
+      "Acuerda horarios con tu equipo y reserva tiempo para trabajar sin interrupciones."
+    ],
+    [
+      "Certificaciones Salesforce",
+      "Usa lo que aprendes en cada proyecto para preparar tu próxima certificación."
+    ],
+    [
+      "Desarrollo profesional",
+      "Participa en cada etapa, desde la primera conversación con el cliente hasta el lanzamiento."
+    ],
+    [
+      "Proyectos internacionales",
+      "Conoce cómo gestionan precios y renovaciones los equipos de ventas y finanzas en distintos mercados."
+    ],
+    [
+      "Aprendizaje continuo",
+      "Comparte diseños, revisa código o prueba una solución con un colega."
+    ]
+  ],
+  "open": "Vacantes",
+  "find": "Encuentra tu próximo puesto.",
+  "exampleRole": "Puesto de ejemplo",
+  "sample": "Vista previa · Los puestos son de ejemplo. No se reciben postulaciones.",
+  "search": "Busca por puesto o habilidad",
+  "example": "Prueba con Apex, QA o Billing",
+  "filters": "Filtros",
+  "reset": "Quitar filtros",
+  "area": "Todas las áreas",
+  "level": "Todos los niveles",
+  "region": "Todas las regiones",
+  "dev": "Desarrollo",
+  "consulting": "Consultoría",
+  "qa": "QA",
+  "architecture": "Arquitectura",
+  "senior": "Senior",
+  "mid": "Intermedio",
+  "latam": "Latinoamérica",
+  "americas": "América",
+  "remote": "Remoto",
+  "full": "Tiempo completo",
+  "count": "Resultados",
+  "empty": "No hay puestos con esos filtros. Prueba con otra habilidad o quita los filtros.",
+  "work": "Qué harás",
+  "need": "Qué necesitas",
+  "plus": "Conocimientos valorados",
+  "apply": "Postúlate a este puesto",
+  "back": "Volver a las vacantes",
+  "share": "Compartir puesto",
+  "copied": "Enlace copiado",
+  "none": "¿No encuentras un puesto para ti?",
+  "general": "Postulación espontánea",
+  "life": "La vida en FirstChair",
+  "meet": "Conoce al equipo.",
+  "prev": "Persona anterior",
+  "next": "Persona siguiente",
+  "focus": [
+    "De las conversaciones con clientes al diseño de una solución viable.",
+    "Pruebas de escenarios de venta, desde la cotización hasta la factura final.",
+    "Diseño de la integración entre Salesforce, facturación y finanzas.",
+    "Desarrollo de componentes y automatizaciones para procesos de venta."
+  ],
+  "process": "Proceso de selección",
+  "expect": "¿Qué pasa después de postularte?",
+  "stages": "Las etapas pueden variar según el puesto. Este es un ejemplo.",
+  "steps": [
+    ["Postulación", "Comparte tu CV y el puesto que te interesa."],
+    ["Primera charla", "Conversa sobre tu experiencia y tus objetivos."],
+    ["Entrevista técnica", "Analiza un problema relacionado con el puesto."],
+    ["Conoce al equipo", "Pregunta por los proyectos y la forma de trabajar."],
+    [
+      "Oferta e incorporación",
+      "Si hay acuerdo, revisa la propuesta y los próximos pasos."
+    ]
+  ],
+  "form": "Tu postulación",
+  "join": "Súmate al equipo.",
+  "disclaimer": "Solo vista previa. El formulario revisa los campos en tu dispositivo. No envía ni guarda tus datos ni tu CV.",
+  "position": "Puesto de interés",
+  "change": "Cambiar puesto",
+  "first": "Nombre",
+  "last": "Apellido",
+  "email": "Correo electrónico",
+  "phone": "Teléfono con código de país",
+  "country": "País de residencia",
+  "specialty": "Especialidad",
+  "experience": "Años de experiencia con Salesforce",
+  "english": "Nivel de inglés",
+  "optional": "opcional",
+  "linkedin": "Perfil de LinkedIn",
+  "extra": "¿Algo más que quieras contarnos?",
+  "choose": "Selecciona",
+  "levels": ["Básico", "Intermedio", "Avanzado", "Fluido"],
+  "years": ["Menos de 1", "1–2", "3–5", "6–9", "10+"],
+  "drag": "Elige un archivo o arrástralo aquí",
+  "filehint": "PDF, DOC or DOCX · Máx. 5 MB",
+  "remove": "Quitar",
+  "invalid": "Elige un archivo PDF, DOC o DOCX de hasta 5 MB.",
+  "review": "Revisar postulación",
+  "checked": "Campos revisados. No se envió ni guardó la postulación.",
+  "faq": "Preguntas frecuentes",
+  "ask": "Antes de postularte",
+  "faqs": [
+    [
+      "¿Puedo postularme si no veo un puesto para mí?",
+      "Elige Postulación espontánea e indica la especialidad que te interesa. En esta vista previa puedes probar el formulario sin enviarlo."
+    ],
+    [
+      "¿Desde qué países puedo trabajar?",
+      "Consulta la región indicada en cada puesto remoto. Pregunta al equipo de selección por tu país y las horas que compartirías con el cliente."
+    ],
+    [
+      "¿Necesito una certificación de Salesforce?",
+      "Revisa los requisitos del puesto. Incluye tus certificaciones relevantes y explica cómo aplicaste esos conocimientos en un proyecto."
+    ],
+    [
+      "¿Qué nivel de inglés elijo?",
+      "Piensa en qué tareas puedes hacer en inglés, como redactar una prueba o dirigir una reunión con un cliente. Puedes dar un ejemplo en el último campo."
+    ],
+    [
+      "¿Qué destaco en mi CV?",
+      "Describe tu función, los productos de Salesforce que utilizaste y un problema que resolviste. Omite información confidencial de clientes."
+    ],
+    [
+      "¿Qué formatos de archivo puedo usar?",
+      "Elige un archivo PDF, DOC o DOCX de hasta 5 MB."
+    ],
+    [
+      "¿Y si me interesa más de un puesto?",
+      "Elige el puesto más afín a tu perfil y menciona los demás en el campo opcional."
+    ],
+    [
+      "¿Cuánto dura el proceso de selección?",
+      "Los plazos varían según el proyecto y el puesto. En la primera charla pregunta por las entrevistas y la fecha prevista de inicio."
+    ]
+  ]
+}

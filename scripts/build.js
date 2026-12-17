@@ -1,3 +1,5 @@
+import { careersPage } from "../src/pages/careers.js";
+import { roles } from "../src/content/positions.js";
 import {
   cpSync,
   mkdirSync,
@@ -27,12 +29,19 @@ writeFileSync(
   styles.map((name) => read(`src/styles/${name}.css`)).join("\n"),
 );
 cpSync("src/styles/revenue.css", "dist/assets/revenue.css");
+cpSync("src/styles/careers.css", "dist/assets/careers.css");
 for (const lang of ["en", "es"]) {
   const copy = JSON.parse(read(`src/content/${lang}.json`));
   const rc = JSON.parse(read(`src/content/revenue-${lang}.json`));
   const dir = "dist" + routes.revenueCloud[lang];
   mkdirSync(dir, { recursive: true });
   writeFileSync(dir + "index.html", revenuePage(copy, rc, lang));
+  const jobs = JSON.parse(read(`src/content/careers-${lang}.json`));
+  for (const slug of ["", ...roles.map((role) => role.slug)]) {
+    const path = "dist" + routes.careers[lang] + (slug ? slug + "/" : "");
+    mkdirSync(path, { recursive: true });
+    writeFileSync(path + "index.html", careersPage(copy, jobs, lang, slug));
+  }
   const page = home(copy, lang);
   mkdirSync("dist/" + lang, { recursive: true });
   writeFileSync("dist/" + lang + "/index.html", page);
