@@ -27,7 +27,26 @@
   "partners": "Partners & technologies",
   "solutions": {
     "eyebrow": "Our solutions",
-    "title": "Which platform fits the way you sell?",
+    "title": "Find the right solution for your revenue operations.",
+    "intro": "Explore the platforms we implement, optimize and support across your quote-to-cash lifecycle.",
+    "help": "Not sure which platform is right for you?",
+    "advice": "Tell us how you sell and bill today. We’ll help you compare your options.",
+    "all": "View all solutions",
+    "summaries": [
+      "Connect pricing, quoting, orders and billing in Salesforce.",
+      "Bill for subscriptions, prepaid credits and usage in one place.",
+      "Fine-tune product bundles, pricing rules and discount approvals.",
+      "Plan your move from Salesforce CPQ to Revenue Cloud or Nue.io."
+    ],
+    "hints": [
+      "Pricing, orders and billing",
+      "Subscriptions, usage and credits",
+      "Configuration, pricing and approvals",
+      "Explore your migration options",
+      "AI agents and automation",
+      "Customer and partner portals",
+      "Sales pipeline and forecasting"
+    ],
     "more": "More Salesforce solutions",
     "rules": "Scenario rules",
     "example": "Example",
@@ -94,7 +113,7 @@
         "overview": "If your Salesforce CPQ rules still support the way you sell, optimizing the existing setup can be the fastest path.\n\nFirstChair reviews price rules, product rules and approval processes, resolves configuration conflicts and documents the setup so your team can maintain it as the catalog changes. We also help you compare that path with Revenue Cloud or Nue.io before you commit to a migration."
       },
       {
-        "tab": "CPQ migration",
+        "tab": "CPQ Migration",
         "title": "Migrating from CPQ",
         "description": "Decide what to keep, rebuild or retire. We map active contracts and pricing rules, then compare quotes and renewals in parallel before the cutover.",
         "question": "Is the renewal ready to migrate?",

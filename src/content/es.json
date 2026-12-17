@@ -27,7 +27,26 @@
   "partners": "Partners y tecnologías",
   "solutions": {
     "eyebrow": "Soluciones",
-    "title": "¿Qué plataforma se adapta a tu forma de vender?",
+    "title": "Encuentra la solución ideal para tus operaciones comerciales.",
+    "intro": "Explora las plataformas que implementamos y optimizamos desde la cotización hasta el cobro.",
+    "help": "¿Qué plataforma te conviene?",
+    "advice": "Cuéntanos cómo vendes y facturas. Te ayudamos a comparar tus opciones.",
+    "all": "Ver todas las soluciones",
+    "summaries": [
+      "Conecta precios, cotizaciones, pedidos y facturación en Salesforce.",
+      "Factura suscripciones, créditos prepagos y consumo en un solo lugar.",
+      "Optimiza paquetes, reglas de precios y aprobaciones de descuentos.",
+      "Planifica el paso de Salesforce CPQ a Revenue Cloud o Nue.io."
+    ],
+    "hints": [
+      "Precios, pedidos y facturación",
+      "Suscripciones, consumo y créditos",
+      "Configuración, precios y aprobaciones",
+      "Opciones para migrar tu CPQ",
+      "Agentes de IA y automatización",
+      "Portales para clientes y partners",
+      "Oportunidades y previsiones de ventas"
+    ],
     "more": "Más soluciones Salesforce",
     "rules": "Reglas del ejemplo",
     "example": "Ejemplo",
@@ -123,7 +142,7 @@
           "Importes iguales. Revisa fechas y condiciones.",
           "Revisa el descuento o el aumento antes de migrar."
         ],
-        "explore": "Conoce la migración de CPQ",
+        "explore": "Explora la migración",
         "overview": "Conviene evaluar una migración desde Salesforce CPQ cuando tu hoja de ruta o tus requisitos de facturación exigen otra plataforma Quote-to-Cash, o cuando mantener las personalizaciones demora cada cambio de precios.\n\nFirstChair releva contratos activos, productos y reglas de precios, define contigo qué mantener, rediseñar o retirar, y compara cotizaciones y renovaciones en ambos sistemas antes del cambio, para resolver las diferencias antes de salir a producción."
       }
     ],

@@ -85,7 +85,7 @@ export const routes = {
   },
 };
 
-// Order matches the solution tabs and calculators.
+// Order matches the solution cards and calculators.
 export const solutionRoutes = [
   "revenueCloud",
   "nue",

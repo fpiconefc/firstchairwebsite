@@ -29,8 +29,8 @@ export function contact({ contact: c, solutions, services }) {
   </div>
  </div></section>`;
 }
-export function dialog({ close, cta }) {
+export function dialog({ close, cta }, examples = "") {
   return `<dialog aria-labelledby="dialog-title"><button class="circle" aria-label="${close}">×</button>
-  <article><h2 id="dialog-title"></h2><p></p><a class="link" href="#contact">${cta}${arrow}</a></article>
+  <article><h2 id="dialog-title"></h2><p></p>${examples}<a class="link" href="#contact">${cta}${arrow}</a></article>
  </dialog>`;
 }

@@ -134,33 +134,6 @@ main:focus {
   }
 }
 
-/* Solution cards: Explore (secondary) and Talk to an Expert (commercial). */
-.ctaPair {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-.ctaPair a {
-  min-height: 48px;
-  white-space: nowrap;
-}
-.ctaPair .primary {
-  padding-inline: 20px;
-}
-@media (max-width: 599px) {
-  .ctaPair {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .ctaPair a {
-    width: 100%;
-    justify-content: center;
-    white-space: normal;
-    text-align: center;
-  }
-}
-
 /* Careers */
 .join h2 {
   font-size: clamp(34px, 3.4vw, 48px);

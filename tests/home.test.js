@@ -80,6 +80,9 @@ test("header has three centered links and no removed pages", () => {
       (m) => m[1],
     );
     const copy = content(lang);
+    labels.unshift(nav.match(/id="solution-toggle">([^<]+)/)[1]);
+    assert.equal((nav.match(/data-explore=/g) ?? []).length, 4);
+    assert.equal((nav.match(/ data-opens/g) ?? []).length, 3);
     assert.deepEqual(labels, [
       copy.navigation.solutions,
       copy.navigation.services,
@@ -100,20 +103,22 @@ test("partners keep Salesforce in the center", () => {
   }
 });
 
-test("every solution has Explore and Talk to an Expert CTAs from one route config", () => {
+test("Home has four direct solution cards and a single shared contact CTA", () => {
   for (const lang of langs) {
     const html = page(lang);
     const copy = content(lang);
-    const pairs = [...html.matchAll(/<div class="ctaPair">([\s\S]*?)<\/div>/g)];
-    assert.equal(pairs.length, 4);
-    pairs.forEach(([, pair], index) => {
+    const cards = [...html.matchAll(/<a class="sol-card"([^>]+)>([\s\S]*?)<\/a>/g)];
+    assert.equal(cards.length, 4);
+    cards.forEach(([, attrs, card], index) => {
       const target = href(solutionRoutes[index], lang);
-      assert.ok(pair.includes(`href="${target}" data-explore="${index}"`));
-      assert.ok(pair.includes(copy.solutions.items[index].explore));
-      assert.match(pair, /class="pill" href="#contact" data-product="\d" data-service="\d"/);
-      assert.ok(pair.includes(`>${copy.cta}</a>`));
+      assert.ok(attrs.includes(`href="${target}" data-explore="${index}"`));
+      assert.ok(card.includes(copy.solutions.items[index].explore));
+      assert.ok(card.includes(`<h3>${copy.solutions.items[index].tab}</h3>`));
     });
-    assert.doesNotMatch(html, /Discuss your project|Cuéntanos tu proyecto/);
+    const section = html.match(/<section id="solutions"[\s\S]*?<\/section>/)[0];
+    assert.equal(section.match(/href="#contact"/g)?.length, 1);
+    assert.ok(html.includes(`class="nue" href="${href('nue', lang)}"`));
+    assert.doesNotMatch(html, /class="tabs"|class="ctaPair"|Discuss your project|Cuéntanos tu proyecto/);
     // Every Explore Revenue Cloud link uses the same destination.
     const revenueCloud = [...html.matchAll(/href="([^"]+)" data-explore="0"/g)];
     assert.ok(revenueCloud.length >= 4, "hero, card, experience and footer");

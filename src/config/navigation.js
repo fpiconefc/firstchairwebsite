@@ -1,6 +1,6 @@
-// Header and footer menus are configured separately. Labels live in src/content/*.json.
+// The header dropdown reuses the footer solution links. Labels live in src/content/*.json.
 // `route` resolves through routes.js; `href` is an in-page anchor.
-// `explore` marks a solution link (index of the tab it opens while its page is unpublished).
+// `explore` marks a solution link (index of the example it opens while its page is unpublished).
 // `opens` marks an anchor whose target button opens a detail dialog.
 export const headerLinks = [
   { key: "solutions", href: "#solutions" },

@@ -21,6 +21,7 @@ const styles = [
   "components",
   "panels",
   "site",
+  "solutions",
 ];
 rmSync("dist", { force: true, recursive: true });
 cpSync("public", "dist", { recursive: true });

@@ -1,3 +1,4 @@
+import { href, linkAttrs } from "../config/routes.js";
 // Display order: Salesforce sits in the center position.
 const logos = [
   {
@@ -6,12 +7,12 @@ const logos = [
     src: "/images/partners/logik.png",
     url: "https://appexchange.salesforce.com/appxListingDetail?listingId=a0N4V00000DkV9tUAF",
   },
-  { cls: "nue", name: "Nue.io", src: "/images/partners/nue.svg", url: "https://www.nue.io/" },
+  { cls: "nue", name: "Nue.io", src: "/images/partners/nue.svg", route: "nue" },
   {
     cls: "sforce",
     name: "Salesforce",
     src: "/images/partners/salesforce.svg",
-    url: "https://www.salesforce.com/",
+    url: "#solutions",
   },
   { cls: "oai", name: "OpenAI", src: "/images/partners/openai.svg", url: "https://openai.com/" },
   {
@@ -22,11 +23,11 @@ const logos = [
   },
 ];
 
-export function partners(title) {
+export function partners(title, lang) {
   const items = logos
     .map(
-      ({ cls, name, src, url }) => `
-<a class="${cls}" href="${url}" target="_blank" rel="noopener">
+      ({ cls, name, src, url, route }) => `
+<a class="${cls}" ${linkAttrs(route ? href(route, lang) : url)}>
 <img alt="${name}" src="${src}">
 </a>`,
     )

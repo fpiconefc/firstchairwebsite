@@ -11,7 +11,15 @@ export function choose(source) {
 export function showDialog(heading, body, source) {
   const dialog = document.querySelector("dialog");
   dialog.querySelector("h2").textContent = heading;
-  dialog.querySelector("p").textContent = body;
+  const intro = dialog.querySelector("article > p");
+  intro.textContent = body;
+  intro.hidden = !body;
+  dialog.classList.toggle(
+    "sol-dialog",
+    !!source?.hasAttribute("data-scenario"),
+  );
+  for (const panel of dialog.querySelectorAll("[data-scenario]"))
+    panel.hidden = panel !== source;
   const action = dialog.querySelector("a");
   action.hidden = !source;
   action.onclick = () => {
@@ -19,6 +27,7 @@ export function showDialog(heading, body, source) {
     dialog.close();
   };
   dialog.showModal();
+  dialog.scrollTop = 0;
 }
 
 export function mountContact() {
