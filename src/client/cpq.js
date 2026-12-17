@@ -24,6 +24,7 @@ const state = {
   answers: HEALTH.map(() => null),
   question: 0,
   finished: false,
+  summaryIncluded: false,
   capability: 0,
   life: 0,
   system: "crm",
@@ -145,7 +146,7 @@ function readField(input) {
   const key = input.dataset.field;
   if (input.type === "radio" && !input.checked) return;
   const raw = input.type === "checkbox" ? input.checked : input.value;
-  const { value, error } = parseField(scenario, key, raw);
+  const { value, error } = parseField(scenario, key, raw, lang);
   if (input.type === "text") showError(input, error, scenario, key);
   if (!error) state.values[scenario][key] = value;
   // A cross-field error belongs to the field that has to change.
@@ -153,7 +154,7 @@ function readField(input) {
   for (const field of Object.keys(fields[scenario])) {
     const el = one(`#cq-${scenario}-${field}`);
     if (!el || el.type !== "text") continue;
-    const own = parseField(scenario, field, el.value).error;
+    const own = parseField(scenario, field, el.value, lang).error;
     showError(el, own || cross[field] || null, scenario, field);
   }
   const form = input.closest("form");
@@ -352,6 +353,13 @@ function mountHealth() {
   const h = copy.health;
   const form = one("[data-health-form]");
   const resultsBox = one("[data-health-results]");
+  const summary = one("#cq-assessment");
+  function setSummaryVisible(visible) {
+    state.summaryIncluded = visible;
+    summary.disabled = !visible;
+    summary.closest("label").hidden = !visible;
+    one("[data-summary-done]").hidden = !visible;
+  }
   const prev = one("[data-health-prev]");
   const next = one("[data-health-next]");
   const hint = one("[data-health-hint]");
@@ -401,7 +409,6 @@ function mountHealth() {
     one("[data-recs]").innerHTML = r.recommendations
       .map((key) => `<li data-rec="${key}">${h.recommendations[key]}</li>`)
       .join("");
-    one("[data-summary-done]").hidden = true;
     if (focus) resultsBox.focus();
     return r;
   };
@@ -435,6 +442,8 @@ function mountHealth() {
   };
   form.onsubmit = (event) => event.preventDefault();
   one("[data-health-restart]").onclick = () => {
+    summary.value = "";
+    setSummaryVisible(false);
     state.answers = HEALTH.map(() => null);
     state.finished = false;
     sent.delete("health_start");
@@ -446,23 +455,23 @@ function mountHealth() {
   one("[data-health-cta]").addEventListener("click", () =>
     track("cpq_health_check_cta_click"),
   );
-  // Opt-in: the visitor chooses to copy their results into the message field,
-  // where they can edit or remove them before anything is sent.
+  // Keep the optional assessment separate from the visitor's own notes.
+  // Repeated clicks preserve any edits made to the current summary.
   one("[data-health-summary]").onclick = () => {
     const r = health(state.answers);
     if (!r.complete) return;
-    const lines = HEALTH_PANEL.map(
-      (key) => `- ${h.categories[key]}: ${h.status[r.categories[key]]}`,
-    );
-    const text = `${h.summaryTitle}\n${lines.join("\n")}`;
-    const details = one("#cq-details");
-    details.value = details.value.trim() ? `${details.value.trim()}\n\n${text}` : text;
+    if (summary.disabled || !summary.value.trim()) {
+      summary.value = HEALTH_PANEL.map(
+        (key) => `- ${h.categories[key]}: ${h.status[r.categories[key]]}`,
+      ).join("\n");
+    }
+    setSummaryVisible(true);
     const service = one("#cq-service");
     if (!service.value) service.value = "health";
-    one("[data-summary-done]").hidden = false;
   };
   if (state.finished) showResults(false);
   else showQuestion(state.question);
+  setSummaryVisible(state.finished && state.summaryIncluded);
 }
 
 // ---- Integrations ----------------------------------------------------------------
@@ -549,6 +558,7 @@ function mountContact() {
     const body = all("label", form)
       .map((label) => {
         const el = label.control;
+        if (el.disabled) return "";
         const value =
           el.tagName === "SELECT"
             ? el.value
@@ -607,12 +617,12 @@ async function switchLanguage(event) {
       const target = doc.getElementById(el.id);
       if (!target) continue;
       if (el.type === "checkbox" || el.type === "radio") target.checked = el.checked;
-      else if (el.tagName === "SELECT") target.value = el.value;
-      else target.setAttribute("value", el.value), (target.value = el.value);
+      else if (el.dataset.field && el.inputMode === "decimal" && /^\d+[.,]\d{1,2}$/.test(el.value))
+        target.value = el.value.replace(/[.,]/, doc.documentElement.lang === "es" ? "," : ".");
+      else target.value = el.value;
       if (el.tagName === "TEXTAREA") target.textContent = el.value;
     }
     const open = all("main details").map((d) => d.open);
-    const summaryShown = !one("[data-summary-done]").hidden;
     const anchor = all("main > section").find((s) => s.getBoundingClientRect().bottom > 110);
     const offset = anchor?.getBoundingClientRect().top;
     for (const node of all(
@@ -628,7 +638,6 @@ async function switchLanguage(event) {
     mount();
     // Results re-render in the new language; accordions keep their state after that.
     all("main details").forEach((d, i) => (d.open = open[i] ?? d.open));
-    one("[data-summary-done]").hidden = !summaryShown;
     if (anchor) {
       const same = document.getElementById(anchor.id);
       if (same) scrollTo({ top: scrollY + same.getBoundingClientRect().top - offset, behavior: "instant" });

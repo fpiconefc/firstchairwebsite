@@ -58,13 +58,17 @@ export const initialState = () =>
 // Validates one raw value. Returns { value } or { error }. An empty optional
 // field returns { value: null }. Error codes: required, number, min, max,
 // integer, decimals, option, remaining.
-export function parseField(scenario, key, raw) {
+export function parseField(scenario, key, raw, lang = "en") {
   const rule = fields[scenario]?.[key];
   if (!rule) return { error: "unknown" };
   if (rule.boolean) return { value: raw === true || raw === "true" };
   if (rule.options)
     return rule.options.includes(raw) ? { value: raw } : { error: "option" };
-  const text = String(raw ?? "").trim();
+  const input = String(raw ?? "").trim();
+  // Accept decimal keyboards in Spanish. Never strip thousands separators.
+  const text = lang === "es" && rule.decimals && /^\d+,\d{1,2}$/.test(input)
+    ? input.replace(",", ".")
+    : input;
   if (text === "") return rule.optional ? { value: null } : { error: "required" };
   if (!/^\d+(\.\d+)?$/.test(text)) return { error: "number" };
   const value = Number(text);

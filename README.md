@@ -144,7 +144,8 @@ in `public/images/partners/salesforce.svg`; there is no separate CPQ logo.
   the Nue.io page. The action is in `inquiry()` in `src/components/cpq.js` and
   the draft in `mountContact()` in `src/client/cpq.js`. There is no API, CRM or
   storage, a draft is not a lead, and no success message is shown. The health
-  check summary is copied into the message only when the visitor asks for it.
+  check adds an optional, editable summary to the form on request. Restarting
+  clears that summary and keeps the visitor’s own message intact.
 - **Analytics**: `firstchair:analytics` CustomEvent and dataLayer push with
   `solution: "salesforce-cpq"`: `cpq_demo_click`, `cpq_simulator_start`,
   `cpq_scenario_change`, `cpq_configuration_complete`,

@@ -551,6 +551,7 @@
         "Depende de los mismos factores, más las licencias y funcionalidades incluidas."
       ]
     ],
+    "cpqLink": "¿Evalúas una migración? Revisa primero tu configuración de Salesforce CPQ",
     "nueFit": "Conviene evaluar Nue.io cuando",
     "nueFitItems": [
       "los créditos, compromisos o el consumo son centrales en tus precios",

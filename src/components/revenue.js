@@ -1,5 +1,5 @@
 import { arrow, icon } from "./icons.js";
-import { external, linkAttrs } from "../config/routes.js";
+import { external, href, linkAttrs } from "../config/routes.js";
 import { wave } from "./illustrations.js";
 import { scenarios, order } from "../client/pricing.js";
 
@@ -189,7 +189,7 @@ export function architecture(c, r) {
   </div></section>`;
 }
 
-export function consulting(c, r) {
+export function consulting(c, r, lang) {
   const h = r.help;
   return `<section id="rc-services" class="wrap rc-block"><div class="tag">${h.tag}</div><h2>${h.title}</h2>
     <div class="rc-services">${each(
@@ -197,6 +197,7 @@ export function consulting(c, r) {
       ([name, text], i) => `<article>
       ${icon([11, 7, 5, 10][i])}<h3>${name}</h3><p>${text}</p>${talk(c.cta, i)}</article>`,
     )}</div>
+    <a class="rc-text" href="${href("salesforceCpq", lang)}" data-explore="2">${h.cpqLink} ${arrow}</a>
   </section>
   <section class="rc-ice" id="experience"><div class="wrap rc-block rc-duo">
     <div class="rc-years">${wave(2)}<b>${c.experience.value}</b><strong>${h.years}</strong></div>

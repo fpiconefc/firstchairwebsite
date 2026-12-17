@@ -129,6 +129,8 @@ function approval(input, c, s, lang) {
   const r = calculate("approval", input);
   const $ = (v) => money(v, lang);
   const pct = (v) => percent(v * 10000, lang);
+  // Two-decimal inputs can produce a four-decimal combined discount.
+  const effective = percent(r.effective, lang, 4);
   const steps = each(approvalRules.levels, ([level, limit], i) => {
     const state = i === r.step ? "is-current" : i < r.step ? "is-passed" : "";
     return `<li class="${state}" data-level="${level}"${i === r.step ? ' aria-current="step"' : ""}>
@@ -137,7 +139,7 @@ function approval(input, c, s, lang) {
   });
   return {
     html: `<div class="nu-metrics cq-metrics-3">
-      ${metric(c.effective, percent(r.effective, lang), false, 'data-value="effective"')}
+      ${metric(c.effective, effective, false, 'data-value="effective"')}
       ${metric(c.total, $(r.total), false, 'data-value="total"')}
       ${metric(c.required, c.levels[r.level], true, `data-value="level" data-level="${r.level}"`)}
     </div>
@@ -150,8 +152,8 @@ function approval(input, c, s, lang) {
       ${input.support === "premium" ? line(c.supportFee, c.detailSupport, $(r.support)) : ""}
       ${total(c.total, $(r.total))}
     </div>
-    ${note(fill(c.why, { effective: percent(r.effective, lang), level: c.levels[r.level] }))}`,
-    summary: `${c.effective}: ${percent(r.effective, lang)}. ${c.required}: ${c.levels[r.level]}.`,
+    ${note(fill(c.why, { effective, level: c.levels[r.level] }))}`,
+    summary: `${c.effective}: ${effective}. ${c.required}: ${c.levels[r.level]}.`,
   };
 }
 
@@ -160,9 +162,10 @@ function amendment(input, c, s, lang) {
   const $ = (v) => money(v, lang);
   const at = (month) => ((month / r.months) * 100).toFixed(2);
   const month = (n) => fill(c.month, { n });
+  const atRenewal = r.remaining === 0;
   const marks = [
     ["start", 0, month(1)],
-    ["change", r.amendmentMonth, month(r.amendmentMonth + 1)],
+    ...(atRenewal ? [] : [["change", r.amendmentMonth, month(r.amendmentMonth + 1)]]),
     ["end", r.months, month(r.months)],
   ];
   return {
@@ -172,18 +175,18 @@ function amendment(input, c, s, lang) {
       ${metric(c.updated, $(r.updated), true, 'data-value="updated"')}
       ${metric(c.renewal, $(r.renewal), false, 'data-value="renewal"')}
     </div>
-    <figure class="cq-timeline"><figcaption>${fill(c.timeline, { months: number(r.months, lang), remaining: number(r.remaining, lang) })}</figcaption>
+    <figure class="cq-timeline"><figcaption>${atRenewal ? c.atRenewal : fill(c.timeline, { months: number(r.months, lang), remaining: number(r.remaining, lang) })}</figcaption>
       <div class="cq-track" aria-hidden="true">
         <i class="cq-span-original" style="width:100%"></i>
-        <i class="cq-span-added" style="left:${at(r.amendmentMonth)}%;width:${(100 - at(r.amendmentMonth)).toFixed(2)}%"></i>
+        ${atRenewal ? "" : `<i class="cq-span-added" style="left:${at(r.amendmentMonth)}%;width:${(100 - at(r.amendmentMonth)).toFixed(2)}%"></i>`}
         ${each(marks, ([key, m]) => `<b class="cq-mark cq-mark-${key}" style="left:${at(m)}%"></b>`)}
         <b class="cq-mark cq-mark-renewal"></b>
       </div>
-      <ol class="cq-events">
+      <ol class="cq-events${atRenewal ? " cq-at-renewal" : ""}">
         ${each(marks, ([key, , label]) => `<li data-event="${key}"><small>${label}</small><strong>${c.events[key]}</strong></li>`)}
         <li data-event="renewal"><small>${c.next}</small><strong>${c.events.renewal}</strong></li>
       </ol>
-      <div class="nu-legend" aria-hidden="true"><span><i class="cq-key-original"></i>${fill(c.keyOriginal, { n: number(input.quantity, lang) })}</span><span><i class="cq-key-added"></i>${fill(c.keyAdded, { n: number(input.added, lang) })}</span></div>
+      <div class="nu-legend" aria-hidden="true"><span><i class="cq-key-original"></i>${fill(c.keyOriginal, { n: number(input.quantity, lang) })}</span>${atRenewal ? "" : `<span><i class="cq-key-added"></i>${fill(c.keyAdded, { n: number(input.added, lang) })}</span>`}</div>
     </figure>
     <div class="nu-invoice"><h4>${c.preview}</h4>
       ${line(c.original, fill(c.detailOriginal, { n: number(input.quantity, lang), price: $(Math.round(input.price * 100)), months: number(r.months, lang) }), $(r.original))}

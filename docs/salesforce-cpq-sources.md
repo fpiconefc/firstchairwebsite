@@ -8,6 +8,7 @@ Internal reference for `/en/solutions/salesforce-cpq/` and `/es/soluciones/sales
 
 | Source | Title | Read | Supports | Used in |
 | --- | --- | --- | --- | --- |
+| https://help.salesforce.com/s/articleView?id=release-notes.rn_revenue.htm&language=en_US&release=262&type=5 | Salesforce Summer ’26 Release Notes, Revenue Management | 2026-12-17 | Salesforce identifies Revenue Cloud as Agentforce Revenue Management and notes that both names may appear in documentation. | Product development |
 | https://www.salesforce.com/sales/cpq/end-of-life/ | Salesforce CPQ Not End of Life: What End of Sales Means (dated July 10, 2026) | 2026-12-17 | "End of sale, not end of life". Existing customers can keep using Salesforce CPQ, buy additional users, renew licenses and receive support and critical fixes. No forced migration. No end-of-life date announced. CPQ is in a maintenance phase with no new features, and investment has moved to Revenue Cloud Advanced, described as the successor. | Status section, FAQ 1–4, comparison row "Long-term platform evolution" |
 | https://help.salesforce.com/s/articleView?id=sales.cpq_master.htm&language=en_US | Salesforce CPQ (Help) | 2026-12-17 | The managed package stays available, there is no new feature development, support continues under the contract, and customers can add user licenses and renew. | Status cards, FAQ 3 |
 | https://www.salesforce.com/sales/cpq/ | Salesforce CPQ | 2026-12-17 | Consistent with the status page. | Status section |
@@ -31,7 +32,7 @@ No end-of-sale or end-of-support date is published on these pages. The page does
 
 ## Revenue Cloud and Nue.io
 
-The comparison uses the Revenue Cloud sources and the Nue facts already reviewed in `docs/nue-sources.md` (same date). Revenue Cloud and Revenue Cloud Advanced are the names used. "Agentforce Revenue Management" was not found on official pages during the review, so the page does not use it.
+The comparison uses the Revenue Cloud sources and the Nue facts already reviewed in `docs/nue-sources.md` (same date). Revenue Cloud and Revenue Cloud Advanced are the names used. The product status section also identifies Agentforce Revenue Management as the name used for Revenue Cloud in Salesforce release notes. This applies to Revenue Cloud, not to the Salesforce CPQ managed package.
 
 ## Illustrative content
 

@@ -111,6 +111,7 @@ export function status(q) {
         <p class="nu-answer cq-answer">${s.answer}</p>
         <p class="cq-reviewed">${fill(s.reviewed, { date: `<time datetime="2026-12-17">${s.date}</time>` })}</p>
         <p class="cq-official"><a ${linkAttrs("https://www.salesforce.com/sales/cpq/end-of-life/")}>${s.source} ${arrow}</a></p>
+        <p class="cq-official"><a ${linkAttrs("https://help.salesforce.com/s/articleView?id=release-notes.rn_revenue.htm&amp;language=en_US&amp;release=262&amp;type=5")}>${s.releaseNotes} ${arrow}</a></p>
       </div>
       <ol class="cq-status-cards">${each(
         s.cards,
@@ -470,6 +471,7 @@ export function inquiry(q) {
       <label class="nu-wide">${l.need}<select name="service" id="cq-service" required>
         <option value="">${l.choose}</option>${each(Object.entries(l.services), ([value, text]) => `<option value="${value}">${text}</option>`)}</select></label>
       <label class="nu-wide">${l.details}<textarea name="details" id="cq-details" rows="4" maxlength="1500"></textarea></label>
+      <label class="nu-wide" hidden>${q.health.summaryTitle}<textarea id="cq-assessment" name="assessment" rows="7" maxlength="800" disabled></textarea></label>
       <button class="pill" type="submit">${l.submit} ${arrow}</button><p class="rc-fine">${l.note}</p>
     </form>
   </div></section>`;

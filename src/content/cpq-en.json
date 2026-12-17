@@ -55,7 +55,7 @@
       ],
       [
         "Product development",
-        "Salesforce CPQ is in a maintenance phase without new features. Salesforce now invests in Revenue Cloud Advanced."
+        "Salesforce maintains the CPQ package without adding new features. The Summer ’26 release notes refer to Revenue Cloud as Agentforce Revenue Management."
       ],
       [
         "Future planning",
@@ -63,6 +63,7 @@
       ]
     ],
     "source": "Salesforce: CPQ product status",
+    "releaseNotes": "Salesforce Summer ’26 release notes",
     "reviewed": "Last reviewed: {date}",
     "date": "December 17, 2026"
   },
@@ -303,6 +304,7 @@
       "amendmentLine": "Prorated amendment",
       "updated": "Updated contract value",
       "renewal": "Projected annual renewal",
+      "atRenewal": "The contract ends now. Extra licenses start at renewal with no charge for the current term.",
       "timeline": "{months}-month contract · change with {remaining} months left",
       "month": "Month {n}",
       "next": "Next term",
@@ -517,7 +519,7 @@
     "disclaimer": "This self-assessment provides general guidance based on your answers. A technical assessment requires a review of your Salesforce CPQ environment.",
     "cta": "Request a CPQ Health Check",
     "summary": "Add my self-assessment to the contact form",
-    "summaryDone": "Added to the message field. You can edit or delete it before sending.",
+    "summaryDone": "Your results are in a separate field on the contact form. You can edit or clear them. Restarting removes the results and keeps your message.",
     "summaryTitle": "Self-assessment results",
     "live": "{status} for {category}."
   },

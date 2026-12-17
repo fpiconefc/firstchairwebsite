@@ -55,7 +55,7 @@
       ],
       [
         "Desarrollo del producto",
-        "Salesforce CPQ está en una fase de mantenimiento, sin funciones nuevas. Salesforce ahora invierte en Revenue Cloud Advanced."
+        "Salesforce mantiene el paquete Salesforce CPQ sin desarrollar nuevas funciones. En las notas de Summer ’26, Salesforce usa el nombre Agentforce Revenue Management para Revenue Cloud."
       ],
       [
         "Planificación",
@@ -63,6 +63,7 @@
       ]
     ],
     "source": "Salesforce: estado de CPQ (en inglés)",
+    "releaseNotes": "Notas de Salesforce de Summer ’26 (en inglés)",
     "reviewed": "Última revisión: {date}",
     "date": "17 de diciembre de 2026"
   },
@@ -126,7 +127,7 @@
     "rounding": "Los precios mantienen toda su precisión entre pasos. Los importes se redondean al centavo una sola vez por línea, hacia arriba desde la mitad, y los totales suman las líneas redondeadas.",
     "errors": {
       "required": "Ingresa un valor.",
-      "number": "Usa solo números, con punto decimal (por ejemplo, 0.12).",
+      "number": "Escribe el número sin separadores de miles. Para decimales, usa coma o punto (por ejemplo, 10,5).",
       "min": "El mínimo es {min}.",
       "max": "El máximo es {max}.",
       "integer": "Usa un número entero.",
@@ -303,6 +304,7 @@
       "amendmentLine": "Enmienda prorrateada",
       "updated": "Valor actualizado del contrato",
       "renewal": "Renovación anual proyectada",
+      "atRenewal": "El contrato termina ahora. Las licencias adicionales se incluyen en la renovación sin cargos por el plazo actual.",
       "timeline": "Contrato de {months} meses · cambio con {remaining} meses restantes",
       "month": "Mes {n}",
       "next": "Próximo plazo",
@@ -517,7 +519,7 @@
     "disclaimer": "Esta autoevaluación ofrece una orientación general basada en tus respuestas. Una evaluación técnica requiere revisar tu entorno de Salesforce CPQ.",
     "cta": "Solicita un CPQ Health Check",
     "summary": "Agregar mi autoevaluación al formulario de contacto",
-    "summaryDone": "Se agregó al campo del mensaje. Puedes editarla o borrarla antes de enviar.",
+    "summaryDone": "Los resultados están en un campo aparte del formulario. Puedes editarlos o borrarlos. Al reiniciar, se eliminan los resultados y se conserva tu mensaje.",
     "summaryTitle": "Resultados de la autoevaluación",
     "live": "{category}: {status}."
   },

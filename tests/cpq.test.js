@@ -328,3 +328,49 @@ test("every Salesforce CPQ link opens the localized page; CPQ Migration keeps it
     assert.match(home, /data-scenario="3"/);
   }
 });
+
+test("Spanish decimals support local keyboards without guessing thousands separators", () => {
+  for (const [scenario, key] of [["waterfall","list"], ["approval","additional"], ["amendment","price"]]) {
+    for (const value of ["10,5", "10.5"])
+      assert.equal(parseField(scenario, key, value, "es").value, 10.5);
+    for (const invalid of ["1,000", "1,0.5", "1,2,3"])
+      assert.ok(parseField(scenario, key, invalid, "es").error);
+    assert.ok(parseField(scenario, key, "10,5", "en").error);
+  }
+  assert.ok(parseField("waterfall", "quantity", "1,5", "es").error);
+});
+
+test("combined approval discount never rounds across the 30% threshold", () => {
+  const quote = { ...defaults("approval"), licenses: 100, additional: 17.65 };
+  assert.equal(approval(quote).level, "vp");
+  for (const lang of ["en", "es"]) {
+    const view = results("approval", quote, content(lang).simulator, lang);
+    const pct = lang === "en" ? "30.0025" : "30,0025";
+    assert.ok(view.summary.includes(pct));
+    assert.ok(view.html.includes(pct));
+  }
+});
+
+test("an expired contract has no in-term amendment marker or extra month", () => {
+  for (const lang of ["en", "es"]) {
+    for (const months of [1,12,24,60]) {
+      const quote = { ...defaults("amendment"), months, remaining: 0 };
+      const {html} = results("amendment", quote, content(lang).simulator, lang);
+      assert.equal(amendment(quote).amendment, 0);
+      assert.doesNotMatch(html, /data-event="change"|cq-span-added/);
+      assert.ok(html.includes(content(lang).simulator.amendment.atRenewal));
+      assert.ok(!html.includes((lang === "en" ? "Month " : "Mes ") + (months + 1) + "<"));
+    }
+  }
+});
+
+test("product terminology is sourced and both related pages link to CPQ in the main content", () => {
+  for (const lang of ["en", "es"]) {
+    assert.match(page(lang), /Agentforce Revenue Management/);
+    assert.match(page(lang), /release-notes\.rn_revenue\.htm/);
+    for (const route of [routes.nue, routes.revenueCloud]) {
+      const body = readFileSync("dist" + route[lang] + "index.html","utf8").split("<main")[1].split("</main>")[0];
+      assert.ok(body.includes(`href="${routes.salesforceCpq[lang]}" data-explore="2"`));
+    }
+  }
+});

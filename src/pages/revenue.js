@@ -96,7 +96,7 @@ ${opening(c, r, lang)}
 ${walkthrough(c, r)}
 ${billing(c, r)}
 ${architecture(c, r)}
-${consulting(c, r)}
+${consulting(c, r, lang)}
 ${questions(r)}
 ${inquiry(r)}
 </main>

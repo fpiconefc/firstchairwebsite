@@ -175,6 +175,9 @@ export async function checkCpq(page, base, widths, shots) {
     assert.equal(await $('[data-value="level"]').getAttribute("data-level"), "director");
     assert.equal(await $('.cq-path [aria-current="step"]').getAttribute("data-level"), "director");
     assert.equal(await digits('[data-results="approval"] [data-total]'), "5278500");
+    await $("#cq-approval-additional").fill(lang === "es" ? "17,65" : "17.65");
+    assert.equal(await digits('[data-results="approval"] [data-value="effective"]'), "300025");
+    assert.equal(await $('[data-value="level"]').getAttribute("data-level"), "vp");
     await $("#cq-approval-additional").fill("5");
     assert.equal(await $('[data-value="level"]').getAttribute("data-level"), "manager");
     await $("#cq-approval-licenses").fill("10");
@@ -186,6 +189,13 @@ export async function checkCpq(page, base, widths, shots) {
     // Amendments: a remaining term longer than the contract is explained, then fixed.
     await $('[data-tab="amendment"]').click();
     assert.equal(await digits('[data-value="updated"]'), "6750000");
+    await $("#cq-amendment-remaining").fill("0");
+    assert.equal(await digits('[data-value="updated"]'), "6000000");
+    assert.equal(await digits('[data-value="renewal"]'), "7500000");
+    assert.equal(await $('.cq-timeline [data-event="change"]').count(), 0);
+    assert.doesNotMatch(await $(".cq-timeline").innerText(), /Month 13|Mes 13/);
+    await $("#cq-amendment-remaining").fill("6");
+    assert.equal(await $('.cq-timeline [data-event="change"]').count(), 1);
     await $("#cq-amendment-remaining").fill("13");
     assert.equal(await $("#cq-amendment-remaining").getAttribute("aria-invalid"), "true");
     assert.equal(await digits('[data-value="updated"]'), "6750000");
@@ -235,7 +245,14 @@ export async function checkCpq(page, base, widths, shots) {
     assert.equal(await $("#cq-service").inputValue(), "health");
     await $("[data-health-summary]").click();
     assert.ok(await $("[data-summary-done]").isVisible());
-    assert.match(await $("#cq-details").inputValue(), /\n- /);
+    const assessment = $("#cq-assessment");
+    assert.ok(await assessment.isVisible());
+    assert.equal(await $("#cq-details").inputValue(), "");
+    const original = await assessment.inputValue();
+    assert.equal(original.split("\n").length, 6);
+    await assessment.fill(original + "\nEdited");
+    await $("[data-health-summary]").click();
+    assert.equal(await assessment.inputValue(), original + "\nEdited");
 
     // Contract lifecycle: five events, keyboard tabs, totals.
     assert.equal(await selected("[data-life]"), "0");
@@ -302,7 +319,7 @@ export async function checkCpq(page, base, widths, shots) {
 
     // Language switch keeps form values, simulator values, health results and the tab.
     await $('[data-tab="approval"]').click();
-    await $("#cq-approval-additional").fill("25");
+    await $("#cq-approval-additional").fill(lang === "es" ? "25,5" : "25.5");
     await $("#cq-name").scrollIntoViewIfNeeded();
     await $(".langs").click();
     const other = lang === "en" ? "es" : "en";
@@ -314,7 +331,10 @@ export async function checkCpq(page, base, widths, shots) {
     assert.equal(await $("#cq-details").inputValue(), "Test only");
     assert.equal(await $("#cq-service").inputValue(), "migration");
     assert.equal(await selected(), "approval");
-    assert.equal(await $("#cq-approval-additional").inputValue(), "25");
+    assert.equal(await $("#cq-approval-additional").inputValue(), other === "es" ? "25,5" : "25.5");
+    assert.equal(await $("#cq-approval-additional").getAttribute("aria-invalid"), null);
+    assert.equal(await assessment.inputValue(), original + "\nEdited");
+    assert.ok(await assessment.isVisible());
     assert.equal(await $('[data-value="level"]').getAttribute("data-level"), "director");
     assert.ok(await $("[data-health-results]").isVisible());
     assert.deepEqual(
@@ -327,9 +347,24 @@ export async function checkCpq(page, base, widths, shots) {
     await page.evaluate(() => document.querySelector(".cq-inquiry").setAttribute("action", "#mail"));
     await $(".cq-inquiry button[type=submit]").click();
     await page.waitForURL("**#mail*");
+    assert.equal(decodeURIComponent(page.url()).split("Edited").length, 2);
     await $("[data-health-restart]").click();
+    assert.ok(await assessment.isHidden());
+    assert.ok(await assessment.isDisabled());
+    assert.equal(await assessment.inputValue(), "");
+    assert.equal(await $("#cq-details").inputValue(), "Test only");
     assert.ok(await $('[data-question="0"]').isVisible());
     assert.equal(await $("[data-answer]:checked").count(), 0);
+
+    for (const key of keys) {
+      await $(`label:has(#cq-health-${key}-0)`).click();
+      await $("[data-health-next]").click();
+    }
+    assert.ok(await assessment.isHidden());
+    await $("[data-health-summary]").click();
+    assert.equal((await assessment.inputValue()).split("\n").length, 6);
+    assert.doesNotMatch(await assessment.inputValue(), /Edited|Priority review|Revisión prioritaria/);
+    assert.equal(await $("#cq-details").inputValue(), "Test only");
 
     // Analytics: every required event, tagged with the solution, free of personal data.
     const sent = await events();
@@ -374,6 +409,11 @@ export async function checkCpq(page, base, widths, shots) {
       await $('.siteFooter a[data-explore="2"]').click();
       await page.waitForURL("**" + cpq[lang]);
       assert.equal(await $("dialog[open]").count(), 0);
+    }
+    for (const from of [routes.revenueCloud[lang], routes.nue[lang]]) {
+      await page.goto(base + from);
+      await $('main a[data-explore="2"]').click();
+      await page.waitForURL("**" + cpq[lang]);
     }
     await page.goto(base + cpq[lang]);
     await $('#comparison a[data-explore="3"]').click();
