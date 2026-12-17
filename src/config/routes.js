@@ -9,6 +9,10 @@ export const external = {
   // from `youtube` so the Revenue Cloud video is never reused. While null, View Demo
   // on the Nue page scrolls to the interactive simulator.
   nueYoutube: null,
+  // FirstChair's own Salesforce CPQ video (HTTPS), once confirmed. Never a third-party
+  // or Salesforce-owned video. While null, View Demo on the Salesforce CPQ page
+  // scrolls to the interactive simulator.
+  cpqYoutube: null,
   careers: "https://www.firstchairservices.com/about-4",
   about: "https://www.firstchairservices.com/about-1",
   appExchange:
@@ -30,7 +34,7 @@ export const routes = {
     fallback: "#nue",
   },
   salesforceCpq: {
-    published: false,
+    published: true,
     en: "/en/solutions/salesforce-cpq/",
     es: "/es/soluciones/salesforce-cpq/",
     fallback: "#salesforce-cpq",

@@ -1,6 +1,7 @@
 import { checkCareers } from "./careers-browser.js";
 import { checkRevenue } from "./revenue-browser.js";
 import { checkNue } from "./nue-browser.js";
+import { checkCpq } from "./cpq-browser.js";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { mkdirSync } from "node:fs";
@@ -143,7 +144,14 @@ try {
       await page.keyboard.press("Escape");
       assert.ok(await panel.isHidden());
       if (width < 1024) await page.keyboard.press("Escape");
-      for (const index of [2, 3]) {
+      // Salesforce CPQ has its own page; CPQ Migration keeps its provisional modal.
+      assert.equal(
+        await cards.nth(2).getAttribute("href"),
+        lang === "en"
+          ? "/en/solutions/salesforce-cpq/"
+          : "/es/soluciones/salesforce-cpq/",
+      );
+      for (const index of [3]) {
         await cards.nth(index).click();
         const modal = page.locator("dialog[open]");
         assert.ok(
@@ -192,12 +200,13 @@ try {
 
   // A card is one click away from the destination, including its illustration.
   const cards = page.locator(".sol-card");
-  for (const [index, path] of ["revenue-cloud", "nue"].entries()) {
+  for (const [index, path] of ["revenue-cloud", "nue", "salesforce-cpq"].entries()) {
     await cards.nth(index).locator(".sol-art").click();
     await page.waitForURL(`**/en/solutions/${path}/`);
     await page.goBack();
   }
-  for (const index of [2, 3]) {
+  assert.equal(await page.locator('dialog [data-scenario="2"]').count(), 0);
+  for (const index of [3]) {
     await cards.nth(index).click();
     const dialog = page.locator("dialog");
     assert.equal(
@@ -226,7 +235,11 @@ try {
   await page.waitForURL("**/en/solutions/nue/");
   await page.locator("#solution-toggle").hover();
   await page.locator('#solution-menu [data-explore="2"]').click();
-  await page.waitForURL("**/en/#salesforce-cpq");
+  await page.waitForURL("**/en/solutions/salesforce-cpq/");
+  assert.equal(await page.locator("dialog[open]").count(), 0);
+  await page.locator("#solution-toggle").hover();
+  await page.locator('#solution-menu [data-explore="3"]').click();
+  await page.waitForURL("**/en/#cpq-migration");
   await page.locator("dialog[open]").waitFor();
   await page.keyboard.press("Escape");
   await page.goto(base + "/en/");
@@ -280,9 +293,9 @@ try {
   // Language switch keeps the form and calculator state.
   await page.goto(base);
   await page.locator(".form input").first().fill("FirstChair test");
-  await cards.nth(2).click();
-  const slider = page.locator("dialog [data-scenario='2'] input").first();
-  const amount = page.locator("dialog [data-scenario='2'] .calc b").last();
+  await cards.nth(3).click();
+  const slider = page.locator("dialog [data-scenario='3'] input").first();
+  const amount = page.locator("dialog [data-scenario='3'] .calc b").last();
   const before = await amount.innerText();
   await slider.fill("50");
   const after = await amount.innerText();
@@ -306,11 +319,11 @@ try {
     await page.locator(".form input").first().inputValue(),
     "FirstChair test",
   );
-  await cards.nth(2).click();
+  await cards.nth(3).click();
   assert.equal(await slider.inputValue(), "50");
   assert.equal(await amount.innerText(), after);
-  await page.locator("[data-scenario='2'] .demohead button").click();
-  assert.equal(await slider.inputValue(), "55");
+  await page.locator("[data-scenario='3'] .demohead button").click();
+  assert.equal(await slider.inputValue(), "40");
   assert.equal(await amount.innerText(), before);
   await page.keyboard.press("Escape");
   await page.locator(".ticks button").nth(5).click();
@@ -387,6 +400,7 @@ try {
   await checkRevenue(page, base, widths, shots);
   await checkCareers(page, base, widths, shots);
   await checkNue(page, base, widths, shots);
+  await checkCpq(page, base, widths, shots);
   assert.deepEqual(errors, []);
   console.log(
     `Browser checks passed at ${widths.length} widths and in both languages.`,
