@@ -10,7 +10,7 @@ const linkedin =
 const svg = (d, size = 20) =>
   `<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 
-export function header(copy, lang, page) {
+export function header(copy, lang, page, suffix = "") {
   const home = page ? `/${lang}/` : "";
   const spanish = lang === "es";
   const next = spanish ? "en" : "es";
@@ -21,20 +21,20 @@ export function header(copy, lang, page) {
   return `<header class="site">
   <div class="wrap bar">
    ${brand(home)}
-   <nav id="navigation" aria-label="${copy.mainNav}">${links}<a class="pill outline navCta" href="#contact">${copy.cta}</a></nav>
+   <nav id="navigation" aria-label="${copy.mainNav}">${links}<a class="pill outline navCta" href="${page === "careers" ? home : ""}#contact">${copy.cta}</a></nav>
    <div class="tools">
-    <a href="${page ? href(page, next) : `/${next}/`}" hreflang="${next}" lang="${next}" class="langs" aria-label="EN / ES — ${copy.language}">${visible}</a>
-    <a class="pill outline headCta" href="#contact">${copy.cta}</a>
+    <a href="${page ? href(page, next) + suffix : `/${next}/`}" hreflang="${next}" lang="${next}" class="langs" aria-label="EN / ES — ${copy.language}">${visible}</a>
+    <a class="pill outline headCta" href="${page === "careers" ? home : ""}#contact">${copy.cta}</a>
     <button class="menu" aria-label="${copy.menu}" aria-expanded="false" aria-controls="navigation">${icon(14)}</button>
    </div>
   </div>
  </header>`;
 }
 
-function footerLink(link, labels, lang, home) {
+function footerLink(link, labels, lang, home, page) {
   let target = link.route ? href(link.route, lang) : link.href;
   if (!target) return ""; // Unpublished page without a temporary destination.
-  if (home && target.startsWith("#") && !["#contact", "#questions"].includes(target)) {
+  if (home && target.startsWith("#") && target !== "#questions" && (target !== "#contact" || page === "careers")) {
     target = home + target;
   }
   const data =
@@ -54,7 +54,7 @@ export function footer(copy, lang, page) {
       (column) => `
    <div class="footCol">
     <h2 id="foot-${column.key}">${f.columns[column.key]}</h2>
-    <ul aria-labelledby="foot-${column.key}">${column.links.map((link) => footerLink(link, f.links, lang, home)).join("")}</ul>
+    <ul aria-labelledby="foot-${column.key}">${column.links.map((link) => footerLink(link, f.links, lang, home, page)).join("")}</ul>
    </div>`,
     )
     .join("");

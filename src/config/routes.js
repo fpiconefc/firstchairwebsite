@@ -38,7 +38,7 @@ export const routes = {
     fallback: "#cpq-migration",
   },
   careers: {
-    published: false,
+    published: true,
     en: "/en/careers/",
     es: "/es/empleos/",
     fallback: external.careers,

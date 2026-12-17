@@ -1,0 +1,143 @@
+{
+  "home": "Home",
+  "nav": "Careers",
+  "title": "Salesforce careers at FirstChair",
+  "tag": "Careers at FirstChair",
+  "headline": "Build your Salesforce",
+  "accent": "career with us.",
+  "intro": "Work with consultants, developers, architects and QA specialists across the Americas. Help teams connect the way they sell with the way they bill.",
+  "upload": "Upload your CV",
+  "explore": "Explore open positions",
+  "why": "Why FirstChair",
+  "growth": "A place to grow, wherever you are.",
+  "benefits": [
+    [
+      "Remote work",
+      "Work with teammates across the Americas from your own workspace."
+    ],
+    [
+      "Work-life balance",
+      "Plan shared hours with your team and protect time for focused work."
+    ],
+    [
+      "Salesforce certifications",
+      "Connect what you learn on a project with your next certification goal."
+    ],
+    [
+      "Career growth",
+      "Follow a feature from the first client conversation through release."
+    ],
+    [
+      "International projects",
+      "See how sales and finance teams in different markets handle pricing and renewals."
+    ],
+    [
+      "Continuous learning",
+      "Share a design, review code or test a new solution with a colleague."
+    ]
+  ],
+  "open": "Open positions",
+  "find": "Find your next role.",
+  "exampleRole": "Sample position",
+  "sample": "Design preview · These roles are examples. Applications are closed.",
+  "search": "Search by role or skill",
+  "example": "Try Apex, QA or Billing",
+  "teamLabel": "Team",
+  "reset": "Clear filters",
+  "area": "All teams",
+  "dev": "Development",
+  "consulting": "Consulting",
+  "qa": "QA",
+  "architecture": "Architecture",
+  "senior": "Senior",
+  "mid": "Mid-level",
+  "latam": "Latin America",
+  "americas": "Americas",
+  "remote": "Remote",
+  "full": "Full-time",
+  "count": "Results",
+  "empty": "No roles match these filters. Try another skill or clear the filters.",
+  "work": "What you’ll do",
+  "need": "What you’ll need",
+  "plus": "Nice to have",
+  "apply": "Apply for this position",
+  "back": "Back to positions",
+  "share": "Share role",
+  "copied": "Link copied",
+  "none": "Don’t see the right role?",
+  "general": "General application",
+  "process": "Hiring process",
+  "expect": "What happens after you apply?",
+  "stages": "The steps can vary by role. Here’s an example.",
+  "steps": [
+    ["Application", "Share your CV and the role you’re interested in."],
+    ["Initial call", "Talk about your experience and goals."],
+    ["Technical interview", "Walk through a problem related to your role."],
+    ["Team conversation", "Ask about projects and how the team works."],
+    [
+      "Offer and onboarding",
+      "If there’s a match, review the terms and next steps."
+    ]
+  ],
+  "form": "Your application",
+  "join": "Be part of our team.",
+  "disclaimer": "Preview only. This form checks your entries on your device. It won’t send or save your details or CV.",
+  "position": "Applying for",
+  "change": "Change position",
+  "first": "First name",
+  "last": "Last name",
+  "email": "Email",
+  "phone": "Phone with country code",
+  "country": "Country of residence",
+  "specialty": "Specialization",
+  "experience": "Years working with Salesforce",
+  "english": "English level",
+  "optional": "optional",
+  "linkedin": "LinkedIn profile",
+  "extra": "Anything else you’d like us to know?",
+  "choose": "Select",
+  "levels": ["Basic", "Intermediate", "Advanced", "Fluent"],
+  "years": ["Less than 1", "1–2", "3–5", "6–9", "10+"],
+  "drag": "Choose a file or drop it here",
+  "filehint": "PDF, DOC or DOCX · 5 MB max.",
+  "remove": "Remove",
+  "invalid": "Choose one PDF, DOC or DOCX file up to 5 MB.",
+  "review": "Check application",
+  "checked": "Fields checked. Nothing was submitted or saved.",
+  "faq": "Frequently asked questions",
+  "ask": "Before you apply",
+  "faqs": [
+    [
+      "Can I apply if I don’t see a matching role?",
+      "Choose General application and add the specialization you want to pursue. The preview lets you explore the form without submitting it."
+    ],
+    [
+      "Where can I work from?",
+      "Check the region listed for each remote role. Ask the hiring team about your country and expected overlap with client hours."
+    ],
+    [
+      "Do I need a Salesforce certification?",
+      "Check the required skills for your role. List any relevant certifications and explain how you used those skills on a project."
+    ],
+    [
+      "What level of English should I select?",
+      "Think about the work you can do in English, such as writing a test case or leading a client workshop. You can give an example in the last field."
+    ],
+    [
+      "What should I highlight on my CV?",
+      "Describe your role, the Salesforce products you used and a problem you solved. Leave out confidential client information."
+    ],
+    [
+      "What file formats can I use?",
+      "Choose one PDF, DOC or DOCX file up to 5 MB."
+    ],
+    [
+      "What if more than one position interests me?",
+      "Choose the closest match and mention the other roles in the optional note."
+    ],
+    [
+      "How long does the hiring process take?",
+      "Timing varies by project and role. Ask about the interview schedule and expected start date during the first call."
+    ]
+  ]
+}

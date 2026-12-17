@@ -1,3 +1,4 @@
+import {checkCareers} from "./careers-browser.js";
 import { checkRevenue } from "./revenue-browser.js";
 import assert from "node:assert/strict";
 import { once } from "node:events";
@@ -278,6 +279,7 @@ try {
   }
 
   await checkRevenue(page, base, widths, shots);
+  await checkCareers(page, base, widths, shots);
   assert.deepEqual(errors, []);
   console.log(
     `Browser checks passed at ${widths.length} widths and in both languages.`,

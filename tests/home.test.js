@@ -141,7 +141,7 @@ test("careers section replaces the About section", () => {
     const copy = content(lang).careers;
     const section = html.match(/<section id="careers"[\s\S]*?<\/section>/)[0];
     assert.ok(section.includes(copy.title));
-    assert.ok(section.includes(`href="${external.careers}"`));
+    assert.ok(section.includes(`href="${href("careers", lang)}"`));
     assert.ok(section.includes(">Missoula<") && section.includes(">Buenos Aires<"));
     assert.doesNotMatch(section, /href="#contact"/);
     assert.doesNotMatch(html, /id="about"/);

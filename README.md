@@ -30,7 +30,7 @@ The build generates `dist/`. English is available at `/` and `/en/`, and Spanish
 
 ## Routes and temporary destinations
 
-`src/config/routes.js` holds the final URL of every planned page and the destination used until it is published. Unpublished solution pages (`/en/solutions/…`, `/es/soluciones/…`) currently open the matching solution on the Home with an overview and a Talk to an Expert action. Careers and About use the current pages on firstchairservices.com. Blog uses the Resources section. Customer Stories and the legal pages have no destination yet, so they are not rendered. After building a page, set `published: true` for its route. Every link that uses the route updates, including all Explore Revenue Cloud links.
+`src/config/routes.js` holds the final URL of every planned page and the destination used until it is published. Unpublished solution pages (`/en/solutions/…`, `/es/soluciones/…`) currently open the matching solution on the Home with an overview and a Talk to an Expert action. Careers links to the bilingual design preview. About uses the current page on firstchairservices.com. Blog uses the Resources section. Customer Stories and the legal pages have no destination yet, so they are not rendered. After building a page, set `published: true` for its route. Every link that uses the route updates, including all Explore Revenue Cloud links.
 
 Header and footer menus are configured in `src/config/navigation.js`. Labels are in the content files. See `docs/sanity-resources.md` for the planned Sanity integration of Resources.
 
@@ -40,7 +40,7 @@ Header and footer menus are configured in `src/config/navigation.js`. Labels are
 - Set `SITE_URL` in `src/config/routes.js` to the final domain. Canonical, hreflang, Open Graph and JSON-LD URLs use it.
 - Add `robots.txt` and `sitemap.xml` with both languages and their hreflang alternates.
 - Decide whether `/` redirects to `/en/` or keeps serving English with the `/en/` canonical.
-- Publish the solution, careers, about, customer stories and legal pages, then update `routes.js`.
+- Publish the remaining solution, about, customer stories and legal pages, then update `routes.js`.
 - Add an Open Graph image, connect the contact form to a real endpoint and register the site in Google Search Console and Bing Webmaster Tools.
 - Measure Core Web Vitals on the final domain.
 
@@ -84,3 +84,9 @@ serves the English Home. When changing indexing, check **both** page templates.
 - Use `npm run validate` and `npm run test:browser`. Set `SCREENSHOTS` to an
   output directory for captures, or `BASE_URL` to an accessible deployment
   to check the same routes remotely.
+
+## Careers design preview
+
+Open `/en/careers/` or `/es/empleos/`. The build generates a shareable path for each illustrative role. The sample roles are in `src/content/positions.js`. Page copy and labels are in `src/content/careers-{en,es}.json`. Review the sample descriptions, benefits and interview steps before launch. The hero illustration is decorative.
+
+This preview has no application endpoint, persistent storage, analytics integration or CMS. Test with dummy data. The form checks fields and the selected file locally. The check button never submits anything. Before accepting applications, replace the sample roles with confirmed openings, approve the privacy notice and connect a private application service with server-side validation, restricted file access and retention controls. Keep candidate data separate from any future public vacancy content in Sanity.
