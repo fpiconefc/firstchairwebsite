@@ -30,13 +30,13 @@ The build generates `dist/`. English is available at `/` and `/en/`, and Spanish
 
 ## Routes and temporary destinations
 
-`src/config/routes.js` holds the final URL of every planned page and the destination used until it is published. Unpublished solution pages (`/en/solutions/…`, `/es/soluciones/…`) currently open the matching solution on the Home with an overview and a Talk to an Expert action. Careers links to the bilingual design preview. About uses the current page on firstchairservices.com. Blog uses the Resources section. Customer Stories and the legal pages have no destination yet, so they are not rendered. After building a page, set `published: true` for its route. Every link that uses the route updates, including all Explore Revenue Cloud links.
+`src/config/routes.js` holds the final URL of every planned page and the destination used until it is published. Revenue Cloud and Nue.io have their own pages. The other solution pages (`/en/solutions/…`, `/es/soluciones/…`) are unpublished and still open the matching solution on the Home with an overview and a Talk to an Expert action. Careers links to the bilingual design preview. About uses the current page on firstchairservices.com. Blog uses the Resources section. Customer Stories and the legal pages have no destination yet, so they are not rendered. After building a page, set `published: true` for its route. Every link that uses the route updates, including all Explore Revenue Cloud links.
 
 Header and footer menus are configured in `src/config/navigation.js`. Labels are in the content files. See `docs/sanity-resources.md` for the planned Sanity integration of Resources.
 
 ## Before public launch
 
-- Remove `noindex,nofollow` in `src/pages/home.js`.
+- Remove `noindex,nofollow` in `src/pages/home.js`, `src/pages/revenue.js`, `src/pages/careers.js` and `src/pages/nue.js`.
 - Set `SITE_URL` in `src/config/routes.js` to the final domain. Canonical, hreflang, Open Graph and JSON-LD URLs use it.
 - Add `robots.txt` and `sitemap.xml` with both languages and their hreflang alternates.
 - Decide whether `/` redirects to `/en/` or keeps serving English with the `/en/` canonical.
@@ -84,6 +84,37 @@ serves the English Home. When changing indexing, check **both** page templates.
 - Use `npm run validate` and `npm run test:browser`. Set `SCREENSHOTS` to an
   output directory for captures, or `BASE_URL` to an accessible deployment
   to check the same routes remotely.
+
+## Nue.io
+
+The build generates `/en/solutions/nue/` and `/es/soluciones/nue/` from
+`src/pages/nue.js`. Sections are in `src/components/nue.js` and the simulator
+markup in `src/components/nue-simulator.js`. The page reuses the Revenue Cloud
+styles in `revenue.css` and adds `nue.css`.
+
+- **Copy and translations**: `src/content/nue-en.json` and
+  `src/content/nue-es.json`. Keep both files in step: the tests compare their
+  structure with the rendered HTML and the FAQ JSON-LD. Product facts and their
+  sources are listed in `docs/nue-sources.md`. Review them before changing
+  claims about Nue or Revenue Cloud.
+- **View Demo**: set `external.nueYoutube` in `src/config/routes.js` to the
+  HTTPS URL of FirstChair's own Nue video or playlist, then rebuild. The link
+  opens in a new tab. While it is `null`, the button scrolls to the simulator.
+- **Simulator defaults and limits**: `fields` in `src/client/nue-math.js`.
+  Calculations are in that file (integer cents, one half-up rounding per charge
+  line) and the results markup in `src/client/nue-view.js`, shared by the build
+  and the browser. Labels, notes and assumptions are in `simulator` in the
+  content files. Update `tests/nue.test.js` when you change a default.
+- **Contact form**: the form at `#contact` opens an email draft to
+  info@firstchairservices.com with a Nue.io subject. The action and subject
+  are in `inquiry()` in `src/components/nue.js` and the draft is built in
+  `mountContact()` in `src/client/nue.js`. To use a real endpoint, change the
+  form's `action` and the submit handler. There is no API, CRM or storage, and
+  a draft is not a lead.
+- **Analytics**: events use the same `firstchair:analytics` CustomEvent and
+  dataLayer push with `solution: "nue"`. They never include names, emails,
+  companies, free text or entered amounts.
+- Use `npm run validate` and `npm run test:browser`.
 
 ## Careers design preview
 

@@ -1,0 +1,766 @@
+{
+  "meta": {
+    "title": "Implementación de Nue.io y facturación por uso | FirstChair",
+    "description": "FirstChair implementa Nue.io para cotizar en Salesforce, gestionar suscripciones y facturar por uso y créditos prepagos. Explora modelos y habla con nosotros.",
+    "service": "Servicios de implementación de Nue.io"
+  },
+  "hero": {
+    "home": "Inicio",
+    "crumb": "Nue.io",
+    "tag": "Servicios de implementación de Nue.io",
+    "title": "Implementación de Nue.io para modelos modernos de precios y facturación.",
+    "description": "FirstChair ayuda a empresas SaaS y de tecnología a implementar Nue.io para conectar las cotizaciones en Salesforce con suscripciones, precios por uso, créditos prepagos y facturación.",
+    "demo": "Ver demo",
+    "youtube": "Abre YouTube en una pestaña nueva",
+    "visual": {
+      "label": "Ejemplo: plan prepago mensual con excedente",
+      "plan": "Plan prepago mensual",
+      "included": "Créditos incluidos",
+      "consumed": "Créditos consumidos",
+      "remaining": "Créditos disponibles",
+      "additional": "Créditos adicionales",
+      "rate": "Tarifa de excedente",
+      "overage": "Cargo por excedente",
+      "total": "Total mensual",
+      "within": "Dentro del plan",
+      "over": "Excedente",
+      "note": "Ejemplo ilustrativo · USD antes de impuestos.",
+      "pause": "Pausar animación",
+      "play": "Reproducir animación"
+    },
+    "lead": "Implementación de Nue.io",
+    "emphasis": "para modelos modernos de precios y facturación.",
+    "crumbLabel": "Ruta de navegación"
+  },
+  "what": {
+    "tag": "Qué es Nue.io",
+    "title": "¿Qué es Nue.io y cómo funciona con Salesforce?",
+    "answer": "Nue.io es una plataforma de ingresos para precios, cotizaciones, suscripciones, consumo y facturación. Su CPQ es un paquete gestionado de Salesforce, así que se cotiza sobre registros estándar. La facturación, la tarificación del consumo y los créditos se procesan en la nube de Nue y se sincronizan con Salesforce. Empresas SaaS, de IA y de tecnología la usan para vender licencias, consumo y créditos juntos y facturar lo vendido.",
+    "docs": "Cómo funciona Nue dentro de Salesforce",
+    "flow": "De la cotización a la factura",
+    "stages": [
+      [
+        "CPQ",
+        "Configura paquetes y precios, y crea cotizaciones sobre registros de Salesforce."
+      ],
+      [
+        "Pedidos",
+        "La cotización aprobada se convierte en pedido y puede dividirse por entidad, grupo de facturación o fecha."
+      ],
+      [
+        "Suscripciones",
+        "La activación crea suscripciones que puedes modificar, alinear y renovar."
+      ],
+      [
+        "Consumo",
+        "El consumo, sin tarificar o ya tarificado, se valoriza a los precios del contrato y descuenta créditos."
+      ],
+      [
+        "Facturación",
+        "Los calendarios de facturación generan facturas y notas de crédito que se sincronizan con el ERP y los pagos."
+      ]
+    ],
+    "native": "En Salesforce",
+    "platform": "En la plataforma de Nue, sincronizado con Salesforce"
+  },
+  "challenges": {
+    "tag": "Los desafíos que resolvemos",
+    "title": "¿Tu facturación acompaña la forma en que vendes?",
+    "description": "Elige el problema que más te suene para ver el ejemplo correspondiente.",
+    "items": [
+      [
+        "Precios complejos",
+        "Tu modelo de precios cambia más rápido de lo que tus sistemas pueden soportar.",
+        "Prueba precios híbridos"
+      ],
+      [
+        "Sistemas desconectados",
+        "Ventas y Finanzas trabajan con versiones distintas del mismo acuerdo.",
+        "Ver la arquitectura"
+      ],
+      [
+        "Facturación manual",
+        "Tu equipo todavía calcula las facturas en hojas de cálculo.",
+        "Ver la facturación automatizada"
+      ],
+      [
+        "Consumo sin facturar",
+        "El consumo del producto no siempre se convierte en un cargo correcto.",
+        "Prueba la facturación por uso"
+      ],
+      [
+        "Cambios de suscripción",
+        "Las mejoras, reducciones y renovaciones requieren ajustes manuales.",
+        "Ver la gestión de suscripciones"
+      ],
+      [
+        "Gestión de créditos",
+        "Los saldos prepagos, los vencimientos y los excedentes son difíciles de controlar a escala.",
+        "Prueba los créditos prepagos"
+      ]
+    ]
+  },
+  "simulator": {
+    "tag": "Simulador interactivo de precios",
+    "title": "¿Cómo facturaría Nue.io a tus clientes?",
+    "description": "Explora distintos modelos de precios y observa cómo las suscripciones, el consumo y los créditos prepagos afectan las facturas de tus clientes.",
+    "disclaimer": "Importes ficticios en USD antes de impuestos. Ilustran modelos comerciales, no precios de licencias de Nue.",
+    "label": "Modelos de precios",
+    "heading": "Simulador de precios y facturación",
+    "settings": "Configuración",
+    "results": "Resultados",
+    "preview": "Vista previa de la factura",
+    "assumptions": "Supuestos",
+    "reset": "Restablecer",
+    "resetDone": "Valores restablecidos.",
+    "invalid": "Los resultados usan el último valor válido hasta que corrijas el campo.",
+    "errors": {
+      "required": "Ingresa un valor.",
+      "number": "Usa solo números, con punto decimal (por ejemplo, 0.12).",
+      "min": "El mínimo es {min}.",
+      "max": "El máximo es {max}.",
+      "integer": "Usa un número entero.",
+      "decimals": "Usa hasta {decimals} decimales."
+    },
+    "tabs": [
+      "Suscripción",
+      "Por uso",
+      "Créditos prepagos",
+      "Precios híbridos",
+      "Compromiso mínimo"
+    ],
+    "rounding": "Los importes se calculan en centavos. Cada línea se redondea una sola vez al centavo más cercano y los totales suman las líneas redondeadas.",
+    "subscription": {
+      "intro": "Una suscripción por usuario facturada por adelantado. Cambia el plazo o la frecuencia para ver cómo se factura el mismo contrato.",
+      "users": "Cantidad de usuarios",
+      "price": "Precio mensual por usuario (USD)",
+      "months": "Duración del contrato (meses)",
+      "frequency": "Frecuencia de facturación",
+      "frequencies": {
+        "monthly": "Mensual",
+        "quarterly": "Trimestral",
+        "annually": "Anual"
+      },
+      "discount": "Descuento (%)",
+      "monthly": "Importe recurrente mensual",
+      "annualized": "Importe recurrente anualizado",
+      "contract": "Valor del contrato",
+      "discountAmount": "Descuento en todo el contrato",
+      "first": "Primera factura",
+      "schedule": "Calendario de facturas",
+      "invoice": "Factura {n}",
+      "more": "+{n} más",
+      "note": "La primera factura cubre {months} mes(es) por adelantado. El contrato tiene {invoices} factura(s).",
+      "assumptions": "El descuento se aplica a todos los usuarios durante todo el plazo. Primero se redondea el importe mensual neto y los demás importes lo multiplican. La primera factura cubre un período de facturación, o el resto del contrato si es más corto. La última factura puede cubrir un período menor."
+    },
+    "usage": {
+      "intro": "Un servicio de IA incluye una cantidad mensual de solicitudes. Las solicitudes adicionales se facturan con la tarifa de excedente.",
+      "included": "Solicitudes incluidas por mes",
+      "actual": "Solicitudes reales del mes",
+      "rate": "Precio por solicitud adicional (USD)",
+      "base": "Cargo base mensual (USD, opcional)",
+      "includedOut": "Unidades incluidas",
+      "consumed": "Unidades consumidas",
+      "billable": "Unidades facturables",
+      "charges": "Cargos por uso",
+      "total": "Total mensual",
+      "within": "El consumo está dentro de las unidades incluidas. Solo se factura el cargo base y quedan {remaining} solicitudes incluidas sin usar.",
+      "over": "Las {billable} solicitudes que superan lo incluido se facturan con la tarifa de excedente, a mes vencido.",
+      "meterIncluded": "Incluido",
+      "meterOver": "Excedente facturable",
+      "assumptions": "El consumo se mide por mes calendario. Las solicitudes incluidas que no se usan no se acumulan. El excedente se tarifica al cierre del mes y se factura a mes vencido."
+    },
+    "credits": {
+      "intro": "El cliente compra 10.000 créditos al comienzo de cada mes. Mueve los controles de cada mes para cambiar el consumo y activa el rollover para comparar.",
+      "credits": "Créditos prepagos por mes",
+      "price": "Precio por crédito prepago (USD)",
+      "rate": "Tarifa de excedente por crédito (USD)",
+      "month": "Consumo del mes {n}",
+      "rollover": "Transferir los créditos no usados durante un mes",
+      "on": "Activado",
+      "off": "Desactivado",
+      "monthLabel": "Mes {n}",
+      "rows": {
+        "opening": "Saldo inicial · créditos transferidos",
+        "purchased": "Créditos nuevos comprados",
+        "available": "Créditos disponibles",
+        "consumed": "Créditos consumidos",
+        "remaining": "Créditos restantes",
+        "expired": "Créditos vencidos",
+        "rolledOver": "Transferidos al mes siguiente",
+        "overage": "Créditos excedentes",
+        "prepaid": "Importe prepago",
+        "overageCharges": "Cargos por excedente",
+        "total": "Total del mes"
+      },
+      "three": "Total de los tres meses",
+      "compare": "Impacto del rollover con este consumo",
+      "compareOff": "Rollover desactivado",
+      "compareOn": "Rollover activado",
+      "difference": "Diferencia",
+      "differenceNote": "La diferencia surge de las condiciones contractuales de este ejemplo. No es un ahorro garantizado por implementar Nue.",
+      "chart": "Créditos por mes",
+      "legendUsed": "Créditos usados",
+      "legendOverage": "Excedente (facturado)",
+      "legendExpired": "Vencidos",
+      "legendCarried": "Transferidos",
+      "chartSummary": "Mes {n}: {available} créditos disponibles, {consumed} consumidos, {overage} de excedente y {expired} vencidos.",
+      "timing": "Los créditos prepagos se facturan al comienzo de cada mes. El excedente se tarifica al cerrar el mes y se factura a mes vencido en la factura siguiente. Cada columna muestra los cargos del mes en que se usaron los créditos.",
+      "assumptions": "Los créditos que no se usan vencen al final del mes. Con rollover, los créditos nuevos no usados siguen disponibles un mes más, se consumen primero y luego vencen. Los créditos transferidos no vuelven a transferirse y los saldos nunca quedan por debajo de cero."
+    },
+    "hybrid": {
+      "intro": "Una plataforma de IA combina una suscripción base, licencias de usuario y consumo de API en una sola factura.",
+      "platform": "Cargo mensual de plataforma (USD)",
+      "users": "Cantidad de usuarios",
+      "price": "Precio por usuario (USD)",
+      "included": "Llamadas de API incluidas",
+      "actual": "Llamadas de API reales",
+      "rate": "Tarifa de excedente por llamada (USD)",
+      "platformOut": "Suscripción de plataforma",
+      "usersOut": "Cargos por usuario",
+      "usage": "Cargos por uso",
+      "total": "Total mensual",
+      "note": "Las {billable} llamadas de API que superan lo incluido generan la línea de uso.",
+      "within": "El consumo de API está dentro de lo incluido, por lo que este mes no hay cargo por uso.",
+      "assumptions": "Cada línea mantiene su propio modelo de ingresos: un cargo fijo de plataforma, un cargo por usuario y un uso facturado a mes vencido. Se muestran por separado para que Finanzas pueda rastrear cada importe."
+    },
+    "commit": {
+      "intro": "El cliente se compromete a un gasto mínimo mensual. Primero se tarifica el consumo y la diferencia se liquida al cierre del período.",
+      "commitment": "Compromiso mínimo mensual (USD)",
+      "actual": "Consumo real (unidades)",
+      "rate": "Tarifa por unidad (USD)",
+      "committed": "Gasto comprometido",
+      "rated": "Consumo tarificado",
+      "unused": "Compromiso no utilizado",
+      "excess": "Consumo por encima del compromiso",
+      "adjustment": "Ajuste por compromiso mínimo",
+      "total": "Total de cargos",
+      "marker": "Compromiso",
+      "below": "El consumo tarificado no alcanza el compromiso, así que el cliente paga el compromiso completo: el consumo más un ajuste de {adjustment}.",
+      "equal": "El consumo tarificado es igual al compromiso. No corresponde ningún ajuste.",
+      "above": "El consumo supera el compromiso, así que el cliente paga el importe tarificado. El compromiso no se cobra dos veces.",
+      "assumptions": "Es un compromiso mensual ilustrativo, sin rollover y liquidado al cierre del período. Nue también admite períodos de compromiso trimestrales o anuales, transferencia del compromiso no utilizado y compromisos que consumen suscripciones y uso al mismo tiempo."
+    },
+    "ctaTitle": "¿Tienes un modelo de precios más complejo?",
+    "ctaText": "Analicemos cómo Nue.io podría adaptarse a tu negocio.",
+    "cta": "Habla con un experto en Nue"
+  },
+  "capabilities": {
+    "tag": "Lo que implementamos",
+    "title": "De la configuración de productos al cobro.",
+    "description": "Abre un módulo para ver qué hace, qué problema resuelve y qué configura FirstChair.",
+    "does": "Qué hace",
+    "problem": "Problema de negocio",
+    "implement": "Qué implementa FirstChair",
+    "example": "Ejemplo",
+    "items": [
+      {
+        "title": "Product & Price Builder",
+        "summary": "Catálogo, paquetes y reglas de precios",
+        "does": "Define productos, paquetes, listas de precios y reglas una sola vez, para que cada cotización, renovación y factura use el mismo catálogo.",
+        "problem": "Los precios guardados en hojas de cálculo o campos personalizados terminan sin coincidir con lo que Finanzas espera facturar.",
+        "implement": "Estructura del catálogo, unidades de medida, listas de precios, etiquetas de precio y descuento para escalones y volumen, precios escalonados en el tiempo y relaciones entre productos.",
+        "example": "Un contrato de tres años crece de 100 a 250 licencias, con un precio por licencia menor cada año.",
+        "features": [
+          "Catálogos de productos",
+          "Paquetes",
+          "Listas de precios",
+          "Precios por escalones",
+          "Reglas de descuento",
+          "Precios escalonados (ramp)"
+        ]
+      },
+      {
+        "title": "CPQ & Quote Builder",
+        "summary": "Cotizaciones guiadas y aprobaciones en Salesforce",
+        "does": "Ofrece a los vendedores una cotización guiada en Salesforce que valida paquetes, aplica precios y genera el formulario de pedido.",
+        "problem": "Los vendedores arman las cotizaciones a mano y el equipo de deal desk revisa cada descuento.",
+        "implement": "Configuración de Quote Builder, filtros del selector de productos, reglas de aprobación, cotizaciones plantilla, formularios de pedido en PDF y sincronización de la cotización principal con la oportunidad.",
+        "example": "Un descuento que supera el umbral acordado pasa por el VP regional antes de generar el formulario de pedido.",
+        "features": [
+          "Configuración de productos",
+          "Cotizaciones",
+          "Aprobaciones",
+          "Gestión de descuentos",
+          "Formularios de pedido",
+          "Generación de cotizaciones"
+        ]
+      },
+      {
+        "title": "Lifecycle Manager",
+        "summary": "Cambios en suscripciones activas",
+        "does": "Gestiona los cambios en suscripciones activas, como más cantidad, mejoras de plan, renovaciones y cancelaciones, con precios prorrateados.",
+        "problem": "Cada modificación obliga a recalcular a mano y las renovaciones parten de una visión desactualizada de lo que tiene el cliente.",
+        "implement": "Reglas de órdenes de cambio, alineación de plazos (co-terming), configuración de renovaciones y aumentos, caminos de mejora y reemplazo, y vista previa de facturas antes de activar.",
+        "example": "Un cliente suma 20 licencias en el quinto mes. El cambio se alinea con el contrato y el cargo prorrateado aparece en la siguiente factura.",
+        "features": [
+          "Modificaciones",
+          "Ventas adicionales",
+          "Reducciones",
+          "Renovaciones",
+          "Cancelaciones",
+          "Alineación de plazos"
+        ]
+      },
+      {
+        "title": "Usage, Credits & Commits",
+        "summary": "Tarificación, bolsas de créditos y compromisos",
+        "does": "Valoriza el consumo a los precios del contrato y lo descuenta de bolsas de créditos prepagos o de un gasto comprometido.",
+        "problem": "El consumo está en los registros del producto y los contratos en el CRM, así que los excedentes y vencimientos se controlan a mano.",
+        "implement": "Productos de uso y etiquetas de precio, ingesta de consumo tarificado desde tu medidor, bolsas de créditos, políticas de rollover, períodos de compromiso y alertas de consumo.",
+        "example": "Un cliente de IA compra créditos por adelantado. Las solicitudes a dos modelos descuentan la misma bolsa con tarifas de crédito distintas.",
+        "features": [
+          "Consumo",
+          "Tarificación",
+          "Créditos prepagos",
+          "Bolsas de créditos",
+          "Rollover",
+          "Compromisos mínimos"
+        ],
+        "caveat": "El motor de Metering en tiempo real de Nue está en beta privada. Confirma su disponibilidad con Nue antes de diseñar en torno a él."
+      },
+      {
+        "title": "Billing & Invoicing",
+        "summary": "Calendarios, facturas y notas de crédito",
+        "does": "Convierte pedidos y suscripciones en calendarios de facturación y facturas, incluidos prorrateos y consumo.",
+        "problem": "Finanzas arma las facturas en hojas de cálculo y detecta los errores cuando el cliente ya las objetó.",
+        "implement": "Cuentas y grupos de facturación, calendarios y procesos de facturación, plantillas de factura, notas de crédito y vista previa de facturas para los cambios.",
+        "example": "Antes de activar una mejora de plan, el equipo de cuenta revisa cómo cambiará la próxima factura.",
+        "features": [
+          "Calendarios de facturación",
+          "Prorrateo",
+          "Vista previa de facturas",
+          "Facturación recurrente",
+          "Notas de crédito"
+        ]
+      },
+      {
+        "title": "Collections & Payments",
+        "summary": "Pagos, saldos y ajustes",
+        "does": "Aplica pagos a facturas, controla los saldos pendientes y admite reembolsos, reversiones, castigos y gestión de cobranza.",
+        "problem": "El equipo de cobranzas trabaja con reportes de antigüedad de deuda que no coinciden con lo facturado.",
+        "implement": "Reglas y aplicación de pagos, cobro mediante Stripe o NetSuite, gestión de cobranza, reembolsos y flujos de ajuste.",
+        "example": "Un pago con tarjeta en Stripe se sincroniza con Nue y cierra la factura. Una factura impaga entra en la secuencia de cobranza.",
+        "features": [
+          "Aplicación de pagos",
+          "Saldos pendientes",
+          "Integraciones de pago",
+          "Reembolsos y ajustes"
+        ]
+      }
+    ]
+  },
+  "industries": {
+    "tag": "¿Para quién es Nue.io?",
+    "title": "Pensado para empresas con modelos de ingresos que evolucionan.",
+    "model": "Modelo de ingresos",
+    "try": "Prueba este escenario",
+    "items": [
+      [
+        "Empresas SaaS",
+        "Suscripciones mensuales, licencias adicionales, mejoras de plan y renovaciones anuales.",
+        "Suscripción por usuario con adicionales alineados al contrato"
+      ],
+      [
+        "Empresas de IA",
+        "Consumo de tokens, llamadas de API, créditos prepagos de inferencia y cargos por uso.",
+        "Créditos prepagos con excedente",
+        "Asigna a cada modelo o funcionalidad su propia tarifa de créditos, descuéntala de un saldo compartido y muestra al cliente lo que le queda."
+      ],
+      [
+        "Cloud e infraestructura",
+        "Almacenamiento, recursos de cómputo y precios basados en consumo.",
+        "Por uso con una cantidad incluida"
+      ],
+      [
+        "Tecnología y servicios digitales",
+        "Servicios recurrentes combinados con cargos de implementación y consumo variable.",
+        "Híbrido: suscripción, usuarios y uso"
+      ]
+    ]
+  },
+  "integrations": {
+    "tag": "Operaciones de ingresos conectadas",
+    "title": "¿Cómo se conecta Nue.io con tus sistemas actuales?",
+    "description": "Selecciona un sistema para ver qué intercambia con Nue. No necesitas todas las conexiones: tu arquitectura depende de dónde se gestionan las facturas, los pagos y la contabilidad.",
+    "inputs": "Entradas comerciales",
+    "outputs": "Finanzas y operaciones",
+    "connects": "Qué conecta",
+    "data": "Datos que intercambia",
+    "why": "Por qué importa",
+    "configure": "Qué configura FirstChair",
+    "keep": "Conserva lo que ya funciona",
+    "keepText": "Nue puede recibir consumo ya tarificado desde un sistema de medición existente, sincronizarse con tu ERP actual y usar tu procesador de pagos. Cuando es técnicamente adecuado, mantenemos esos sistemas y diseñamos los traspasos.",
+    "standard": "Integración documentada de Nue",
+    "custom": "API o desarrollo a medida",
+    "customText": "Las conexiones que van más allá de las integraciones documentadas de Nue, como un data warehouse, un sistema de aprovisionamiento o una herramienta interna, usan las APIs, webhooks, métodos globales de Apex o Flows de Salesforce y se cotizan como desarrollo a medida.",
+    "systems": [
+      {
+        "key": "salesforce",
+        "name": "Salesforce CRM",
+        "group": "inputs",
+        "type": "standard",
+        "badge": "Paquete gestionado",
+        "connects": "Cuentas, oportunidades, productos y listas de precios en Salesforce, con las cotizaciones de Nue integradas en Salesforce.",
+        "data": "Las cotizaciones, los pedidos y los cambios de suscripción usan objetos estándar de Salesforce. Las facturas, notas de crédito, el consumo y el estado de los pagos se procesan en la plataforma de Nue y se sincronizan con Salesforce.",
+        "why": "Ventas sigue trabajando en Salesforce y Finanzas ve los mismos datos del contrato en la facturación.",
+        "configure": "Instalación del paquete, conjuntos de permisos, diseños de página, sincronización con oportunidades, aprobaciones y usuario de integración."
+      },
+      {
+        "key": "usage",
+        "name": "Datos de consumo del producto",
+        "group": "inputs",
+        "type": "standard",
+        "badge": "API de uso o carga",
+        "connects": "Tu producto, tu pipeline de datos o tu sistema de medición actual.",
+        "data": "Registros de consumo para que Nue los tarifique, o consumo ya tarificado desde un medidor como Metronome, por API o carga de archivos.",
+        "why": "El consumo se factura al precio del contrato y se descuenta de la bolsa de créditos o del compromiso correcto.",
+        "configure": "Productos de uso, mapeo de unidades, frecuencia de ingesta, manejo de errores y reportes de conciliación."
+      },
+      {
+        "key": "selfservice",
+        "name": "Canales de autoservicio",
+        "group": "inputs",
+        "type": "custom",
+        "badge": "APIs de Nue",
+        "connects": "Checkout web, registro en el producto o mejoras de plan dentro de la aplicación.",
+        "data": "Clientes, pedidos y cambios de suscripción creados mediante las APIs de autoservicio de Nue, con el mismo catálogo y precios que las ventas asistidas.",
+        "why": "Los clientes de autoservicio y los de venta asistida comparten un mismo registro de suscripción y un mismo proceso de facturación.",
+        "configure": "Diseño de APIs con tu equipo web, exposición del catálogo, links de pago y reglas de activación de pedidos."
+      },
+      {
+        "key": "netsuite",
+        "name": "NetSuite",
+        "group": "outputs",
+        "type": "standard",
+        "badge": "Conector bidireccional",
+        "connects": "Tu libro mayor y tu ERP, mediante el conector de Nue basado en Tray.io.",
+        "data": "Clientes, artículos, órdenes de venta, facturas, notas de crédito y pagos se sincronizan entre Nue y NetSuite, que sigue siendo el sistema contable de referencia.",
+        "why": "Contabilidad recibe las transacciones de facturación sin volver a cargarlas y con un vínculo rastreable a cada registro de Nue.",
+        "configure": "Mapeo de campos y cuentas contables, reglas para múltiples entidades, frecuencia de sincronización y reintentos."
+      },
+      {
+        "key": "stripe",
+        "name": "Stripe",
+        "group": "outputs",
+        "type": "standard",
+        "badge": "Conector prediseñado",
+        "connects": "Pagos con tarjeta y ACH sobre facturas emitidas en Nue, mediante Nue Collections on Stripe o Stripe Invoicing.",
+        "data": "Detalle y estado de los pagos y, si Stripe Invoicing gestiona las facturas para el cliente, también las facturas. Los datos de pago se sincronizan con Nue.",
+        "why": "Cada pago se aplica a la factura correcta y se concilia en un solo lugar.",
+        "configure": "Elección del flujo de cobro, mapeo de clientes y medios de pago, y pruebas de conciliación."
+      },
+      {
+        "key": "avalara",
+        "name": "Avalara",
+        "group": "outputs",
+        "type": "standard",
+        "badge": "Integración de impuestos",
+        "connects": "Cálculo de impuestos sobre ventas y, cuando corresponde, facturación electrónica.",
+        "data": "Direcciones y códigos fiscales de producto de cotizaciones, pedidos, facturas y notas de crédito. Avalara devuelve los importes de impuestos.",
+        "why": "Los impuestos se calculan de forma consistente en cada documento de facturación.",
+        "configure": "Configuración de la conexión, códigos fiscales en los productos, reglas de direcciones y pruebas por jurisdicción."
+      },
+      {
+        "key": "docusign",
+        "name": "DocuSign",
+        "group": "outputs",
+        "type": "standard",
+        "badge": "Firma electrónica",
+        "connects": "Firma electrónica de formularios de pedido.",
+        "data": "Formularios de pedido enviados a firma, con el estado de vuelta en la cotización. Nue ofrece una opción nativa y otra basada en DocuSign Gen for Salesforce, con licenciamiento distinto.",
+        "why": "Las condiciones firmadas quedan vinculadas a la cotización que se convierte en pedido.",
+        "configure": "Elección de la opción según tus licencias de DocuSign, plantillas y circuito de firmantes."
+      },
+      {
+        "key": "rightrev",
+        "name": "RightRev",
+        "group": "outputs",
+        "type": "standard",
+        "badge": "Reconocimiento de ingresos",
+        "connects": "Reconocimiento de ingresos según ASC 606.",
+        "data": "Transacciones de reservas y facturación enviadas desde Nue y mapeadas a los campos de RightRev.",
+        "why": "Los ingresos diferidos de créditos prepagos y compromisos se reconocen según tus políticas contables.",
+        "configure": "Mapeo de campos y pruebas de traspaso con tu equipo contable. Las políticas de reconocimiento quedan en manos de Finanzas."
+      }
+    ],
+    "core": "Precios · Cotización · Facturación · Cobro"
+  },
+  "comparison": {
+    "tag": "Compara tus opciones",
+    "title": "¿Te conviene Nue.io o Salesforce Revenue Cloud?",
+    "description": "FirstChair implementa ambas plataformas. Usa estos criterios para compararlas con tu arquitectura de Salesforce y tu modelo de ingresos. Las capacidades dependen de la edición, las licencias y la configuración, así que confirma los detalles con cada proveedor.",
+    "criterion": "Criterio",
+    "nue": "Nue.io",
+    "rc": "Salesforce Revenue Cloud",
+    "caption": "Comparación de Nue.io y Salesforce Revenue Cloud por criterio",
+    "rows": [
+      [
+        "Arquitectura en Salesforce",
+        "Las cotizaciones, aprobaciones y cambios de suscripción se ejecutan en Salesforce como paquete gestionado sobre objetos estándar. La facturación, la tarificación del uso y la analítica se ejecutan en la plataforma en la nube de Nue y se sincronizan con Salesforce.",
+        "Construido sobre la plataforma de Salesforce. Catálogo, precios, transacciones y registros de facturación residen en Salesforce, según los productos que licencies."
+      ],
+      [
+        "Configuración de productos",
+        "Price Builder: paquetes, relaciones entre productos, precios por múltiples atributos y etiquetas de precio.",
+        "Product Catalog Management y Product Configurator: productos basados en atributos, paquetes y reglas de configuración."
+      ],
+      [
+        "CPQ",
+        "Quote Builder en Salesforce, con aprobaciones, cotizaciones plantilla y formularios de pedido.",
+        "Cotizaciones y pedidos mediante Transaction Management, con precios de Salesforce Pricing y aprobaciones."
+      ],
+      [
+        "Gestión de suscripciones",
+        "Lifecycle Manager: ventas adicionales, reducciones, alineación de plazos, reemplazos, renovaciones y cancelaciones, con vista previa de facturas.",
+        "Modificaciones, renovaciones y cancelaciones basadas en activos."
+      ],
+      [
+        "Precios por uso",
+        "Usage Accelerator tarifica el consumo cargado o enviado por API, o recibe consumo ya tarificado. El Metering en tiempo real está en beta privada.",
+        "La venta por uso está incluida en las ediciones Growth y Advanced. La tarificación del uso forma parte de Revenue Cloud Billing, un producto separado."
+      ],
+      [
+        "Créditos y compromisos",
+        "Consumo de créditos, compromisos, créditos únicos, múltiples bolsas de créditos y políticas de rollover.",
+        "El digital wallet de Revenue Cloud Billing admite modelos prepagos, de moneda virtual y con rollover. Confirma el licenciamiento y el alcance con Salesforce."
+      ],
+      [
+        "Monetización híbrida",
+        "Suscripciones, cargos únicos y uso en una misma cotización, con la opción de consumir un compromiso compartido.",
+        "Se pueden vender productos recurrentes, únicos y por uso en una misma cotización."
+      ],
+      [
+        "Facturación",
+        "Calendarios de facturación, facturas, notas de crédito, cobranzas y gestión de mora en la plataforma de Nue.",
+        "Invoice Management se puede adquirir con la edición Advanced. Revenue Cloud Billing agrega tarificación del uso, facturación, pagos y cobranzas."
+      ],
+      [
+        "Integraciones",
+        "Integraciones documentadas con NetSuite, QuickBooks, Stripe, Avalara, DocuSign, RightRev y Metronome, además de APIs y webhooks.",
+        "APIs de Salesforce, herramientas de integración y partners de AppExchange. Las conexiones con el ERP suelen ser proyectos de integración."
+      ],
+      [
+        "Consideraciones de migración",
+        "Las reglas, plantillas y contratos activos de Salesforce CPQ deben mapearse a los objetos de precios y suscripciones de Nue.",
+        "Salesforce dejó de vender CPQ a nuevos clientes e indica que no hay migración obligatoria. Migrar igual requiere mapear y probar reglas, plantillas y contratos activos."
+      ],
+      [
+        "Alcance de la implementación",
+        "Depende de la complejidad del catálogo, quién factura, las fuentes de consumo y las integraciones.",
+        "Depende de los mismos factores, más las licencias y funcionalidades incluidas."
+      ]
+    ],
+    "nueFit": "Conviene evaluar Nue.io cuando",
+    "nueFitItems": [
+      "los créditos, compromisos o el consumo son centrales en tus precios",
+      "buscas integraciones ya construidas con herramientas de finanzas y pagos",
+      "prefieres facturar fuera de Salesforce, vinculado a las cotizaciones en Salesforce"
+    ],
+    "rcFit": "Conviene evaluar Revenue Cloud cuando",
+    "rcFitItems": [
+      "quieres cotizaciones, pedidos y facturación en la plataforma de Salesforce",
+      "tu organización estandariza licencias y herramientas de Salesforce",
+      "planeas usar otras capacidades de industria o de plataforma de Salesforce"
+    ],
+    "explore": "Conoce Revenue Cloud",
+    "talk": "Habla con un experto"
+  },
+  "services": {
+    "tag": "Cómo puede ayudarte FirstChair",
+    "title": "De la estrategia de ingresos a la implementación y el soporte.",
+    "problem": "Problema que resuelve",
+    "scope": "Alcance del servicio",
+    "deliverables": "Ejemplos de entregables",
+    "nearshore": "FirstChair trabaja con empresas de Estados Unidos mediante equipos nearshore en Latinoamérica, en husos horarios que coinciden con el horario laboral estadounidense. Podemos liderar el proyecto o trabajar junto a tu equipo y otros partners.",
+    "items": [
+      {
+        "key": "implementation",
+        "title": "Implementación de Nue.io",
+        "problem": "Elegiste Nue.io y necesitas que refleje cómo vendes y facturas en realidad.",
+        "scope": "Arquitectura, catálogo y precios, cotizaciones, suscripciones, facturación y ciclos de prueba con Ventas y Finanzas.",
+        "deliverables": [
+          "Diseño de la solución y decisiones sobre el modelo de datos",
+          "Catálogo, etiquetas de precio y plantillas de cotización configurados",
+          "Guiones de prueba de facturación con las facturas esperadas"
+        ],
+        "cta": "Conversemos sobre tu implementación"
+      },
+      {
+        "key": "migration",
+        "title": "Migración de Salesforce CPQ a Nue",
+        "problem": "Las reglas, contratos y suscripciones de Salesforce CPQ deben migrar sin afectar las renovaciones.",
+        "scope": "Evaluación de productos, reglas, contratos y suscripciones, migración de datos, pruebas en paralelo y estrategia de transición.",
+        "deliverables": [
+          "Inventario de CPQ mapeado a los objetos de Nue",
+          "Plan de migración y conciliación de suscripciones activas",
+          "Resultados de pruebas en paralelo y checklist de puesta en marcha"
+        ],
+        "cta": "Planifica tu migración"
+      },
+      {
+        "key": "integrations",
+        "title": "Integraciones y desarrollo a medida",
+        "problem": "Los datos de facturación tienen que llegar a tu ERP, a tu procesador de pagos y a tus herramientas internas sin volver a cargarlos.",
+        "scope": "ERP, plataformas de consumo, procesadores de pago y sistemas internos, con conectores, APIs, webhooks, Apex y Flows de Nue.",
+        "deliverables": [
+          "Diseño de integración con un sistema de referencia para cada objeto",
+          "Mapeos de campos y manual de manejo de errores",
+          "Componentes a medida donde los conectores no cubren un caso"
+        ],
+        "cta": "Conversemos sobre integraciones"
+      },
+      {
+        "key": "managed",
+        "title": "Servicios gestionados y staff augmentation",
+        "problem": "Después de la puesta en marcha siguen llegando productos, precios y cambios de facturación.",
+        "scope": "Soporte, optimización y evolución de la plataforma, o especialistas nearshore de FirstChair que se suman a tu equipo.",
+        "deliverables": [
+          "Un alcance de soporte y un ritmo de entregas acordados",
+          "Administradores, desarrolladores, arquitectos o QA en husos horarios compatibles",
+          "Pruebas de regresión para cambios de precios y facturación"
+        ],
+        "cta": "Conversemos sobre soporte continuo"
+      }
+    ]
+  },
+  "faq": {
+    "tag": "Preguntas frecuentes",
+    "title": "Preguntas comunes sobre la implementación y la facturación con Nue.io.",
+    "docs": "Documentación oficial",
+    "groups": [
+      "Nue.io, Salesforce y consumo",
+      "Modelos de precios e integraciones",
+      "Planificación de tu proyecto"
+    ],
+    "items": [
+      [
+        "¿Qué es Nue.io?",
+        "Nue.io es una plataforma de gestión del ciclo de ingresos que cubre precios, cotizaciones, cambios de suscripción, tarificación del consumo, facturación y cobranzas. Las empresas la usan para vender suscripciones, consumo y créditos prepagos desde un mismo catálogo y facturarlos con los mismos datos del contrato. Funciona con Salesforce mediante la aplicación Nue on Salesforce.",
+        "https://www.nue.io/platform/"
+      ],
+      [
+        "¿Nue.io es nativo de Salesforce?",
+        "El CPQ de Nue es un paquete gestionado de Salesforce que usa los objetos estándar de oportunidad, cotización, pedido, producto y lista de precios, así que las cotizaciones, aprobaciones y cambios de suscripción ocurren dentro de Salesforce. La facturación, la tarificación del uso y el procesamiento de gran volumen se ejecutan en la plataforma en la nube de Nue y se sincronizan con Salesforce. La documentación de instalación de Nue exige Sales Cloud Enterprise Edition, así que revisa tu edición desde el inicio.",
+        "https://www.nue.io/resources/articles/nue-cpq-salesforce-native/"
+      ],
+      [
+        "¿Cómo gestiona Nue.io la facturación por uso?",
+        "Nue tarifica el consumo según los precios definidos en su catálogo y lo factura con el calendario de la suscripción. Puedes enviar consumo sin tarificar para que Nue lo valorice, o consumo ya tarificado desde un medidor existente como Metronome. La tarificación está separada de la facturación, por lo que las facturas toman el consumo tarificado al cierre de cada período. El motor de Metering en tiempo real de Nue está en beta privada, así que confirma su disponibilidad con Nue.",
+        "https://www.nue.io/usage-and-credits/"
+      ],
+      [
+        "¿Cómo funcionan los créditos prepagos en Nue.io?",
+        "En el modelo de consumo de créditos, el cliente compra créditos o un saldo en dinero por adelantado y el consumo tarificado los descuenta. Cuando la bolsa se agota, el consumo adicional se factura como excedente a mes vencido. Nue admite múltiples bolsas de créditos y políticas de rollover, y los créditos pueden vencer con el plazo de la suscripción. Los créditos prepagos son ingresos diferidos hasta que se consumen.",
+        "https://rev.nue.io/credits-and-commits"
+      ],
+      [
+        "¿Qué diferencia hay entre créditos prepagos y compromisos mínimos?",
+        "Los créditos prepagos se pagan por adelantado y se consumen con el tiempo. Un compromiso mínimo es un acuerdo para gastar al menos un monto determinado por período. Si el consumo no lo alcanza, al cierre del período se factura el compromiso restante. En Nue, los compromisos usan una bolsa en dinero que puede cubrir suscripciones, servicios y consumo. Ambos modelos admiten reglas de rollover.",
+        "https://rev.nue.io/credits-and-commits"
+      ],
+      [
+        "¿Nue.io puede combinar suscripciones y precios por consumo?",
+        "Sí. Una misma cotización puede combinar un cargo recurrente de plataforma, licencias por usuario, servicios únicos y productos de uso, cada uno con su propio modelo de ingresos y momento de facturación. Las suscripciones y el consumo también pueden descontar un compromiso compartido. El trabajo de diseño consiste en definir cómo aparece cada cargo en la factura y en tu ERP.",
+        "https://www.nue.io/billing/"
+      ],
+      [
+        "¿Cómo maneja Nue.io las mejoras y reducciones de plan a mitad del contrato?",
+        "Lifecycle Manager crea órdenes de cambio sobre suscripciones activas. Puedes cambiar cantidades, mejorar, reducir o reemplazar productos, alinear nuevos ítems al plazo del contrato y ajustar precios. Nue prorratea cada cambio según su fecha efectiva y el plazo de la suscripción, y puedes ver el impacto en la factura antes de activarlo. Conviene acordar antes con Finanzas las reglas para reducciones y créditos.",
+        "https://www.nue.io/platform/"
+      ],
+      [
+        "¿Nue.io se integra con NetSuite y Stripe?",
+        "Sí. La integración de Nue con NetSuite sincroniza clientes, órdenes de venta, facturas, notas de crédito y pagos, y NetSuite sigue siendo el sistema contable de referencia. Con Stripe, los clientes pueden pagar con tarjeta o ACH las facturas emitidas en Nue, o Stripe Invoicing puede gestionar las facturas para el cliente, con los datos de pago sincronizados en Nue. Definir qué sistema gestiona facturas y pagos es parte del diseño.",
+        "https://www.nue.io/solutions/nue-for-netsuite/"
+      ],
+      [
+        "¿Puedo migrar de Salesforce CPQ a Nue.io?",
+        "Sí, pero conviene tratarlo como un proyecto de migración. Los productos y listas de precios pueden permanecer en registros de Salesforce. Las reglas de precios y de productos, las plantillas de cotización y los contratos activos de CPQ deben mapearse a los objetos de precios y suscripciones de Nue. Planifica cómo importar las suscripciones vigentes, prueba cotizaciones y renovaciones en paralelo y define una fecha de corte para las nuevas cotizaciones.",
+        "https://www.nue.io/platform/"
+      ],
+      [
+        "¿Qué diferencia hay entre Nue.io y Salesforce Revenue Cloud?",
+        "Ambas conectan las cotizaciones con pedidos, suscripciones y facturación para clientes de Salesforce. Revenue Cloud ejecuta catálogo, precios y transacciones en la plataforma de Salesforce, y la facturación avanzada llega con Revenue Cloud Billing, que se licencia por separado. Nue mantiene las cotizaciones en Salesforce como paquete gestionado y ejecuta la facturación, el consumo y los créditos en su propia plataforma, con integraciones documentadas para finanzas. La mejor opción depende de tus licencias, del sistema que factura y de tus modelos de precios.",
+        "https://www.salesforce.com/sales/revenue-lifecycle-management/"
+      ],
+      [
+        "¿Cuánto tarda una implementación de Nue.io?",
+        "Depende del alcance, por eso lo estimamos después de una etapa de descubrimiento. Los factores principales son la cantidad de productos y reglas de precios, una posible migración desde Salesforce CPQ, la cantidad de suscripciones activas a migrar, las fuentes de consumo, qué sistema factura y contabiliza, y los ciclos de prueba con Finanzas. Una cotización, un contrato y una factura de ejemplo nos ayudan a definir las fases.",
+        ""
+      ],
+      [
+        "¿Cuánto cuesta una implementación de Nue.io?",
+        "El costo depende de los mismos factores que el plazo, además de cuánto trabajo asuma tu equipo. Nue cotiza sus licencias por separado de los servicios de FirstChair. Estimamos por fase la configuración, la migración de datos, las integraciones, las pruebas y el soporte posterior al lanzamiento, después de una conversación de descubrimiento. No publicamos precios cerrados porque el alcance varía mucho.",
+        ""
+      ]
+    ],
+    "sources": [
+      [
+        "Plataforma de Nue",
+        "https://www.nue.io/platform/"
+      ],
+      [
+        "Uso y créditos",
+        "https://www.nue.io/usage-and-credits/"
+      ],
+      [
+        "Facturación de Nue",
+        "https://www.nue.io/billing/"
+      ],
+      [
+        "Integraciones de Nue",
+        "https://www.nue.io/integrations/"
+      ],
+      [
+        "Salesforce Revenue Cloud",
+        "https://www.salesforce.com/sales/revenue-lifecycle-management/"
+      ]
+    ]
+  },
+  "lead": {
+    "tag": "Habla con un experto en Nue",
+    "title": "Diseñemos tu modelo de ingresos.",
+    "description": "Cuéntanos cómo defines precios, vendes y facturas hoy. Nuestros consultores te ayudarán a evaluar cómo Nue.io podría adaptarse a tu negocio.",
+    "product": "Nue.io",
+    "first": "Nombre",
+    "last": "Apellido",
+    "email": "Correo corporativo",
+    "company": "Empresa",
+    "need": "¿En qué necesitas ayuda?",
+    "platform": "Plataforma actual de CPQ o facturación (opcional)",
+    "model": "Tu modelo de precios (opcional)",
+    "details": "Cuéntanos sobre tu proyecto (opcional)",
+    "choose": "Selecciona una opción",
+    "services": {
+      "implementation": "Implementación de Nue.io",
+      "migration": "Migración de Salesforce CPQ",
+      "integrations": "Integraciones y desarrollo a medida",
+      "managed": "Servicios gestionados",
+      "staff": "Staff augmentation",
+      "evaluation": "Evaluación de plataformas",
+      "other": "Otro / Todavía no lo sé"
+    },
+    "platforms": {
+      "sfcpq": "Salesforce CPQ",
+      "revenuecloud": "Salesforce Revenue Cloud",
+      "nue": "Nue.io",
+      "zuora": "Zuora",
+      "stripe": "Stripe Billing",
+      "other": "Otra",
+      "none": "Ninguna por ahora"
+    },
+    "models": {
+      "subscription": "Suscripción",
+      "usage": "Por uso",
+      "credits": "Créditos prepagos",
+      "hybrid": "Precios híbridos",
+      "commit": "Compromiso mínimo",
+      "multiple": "Varios modelos",
+      "unsure": "Todavía no lo sé"
+    },
+    "prepare": "Abrir borrador de correo",
+    "subject": "Consulta sobre Nue.io",
+    "note": "Se abrirá un borrador para info@firstchairservices.com en tu aplicación de correo. No se envía nada hasta que lo revises y lo envíes desde allí. También puedes escribirnos directamente."
+  }
+}

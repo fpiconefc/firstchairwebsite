@@ -1,0 +1,766 @@
+{
+  "meta": {
+    "title": "Nue.io Implementation & Usage-Based Billing | FirstChair",
+    "description": "FirstChair implements Nue.io for Salesforce quoting, subscriptions, usage-based billing and prepaid credits. Explore pricing models and talk to our consultants.",
+    "service": "Nue.io implementation services"
+  },
+  "hero": {
+    "home": "Home",
+    "crumb": "Nue.io",
+    "tag": "Nue.io implementation services",
+    "title": "Nue.io implementation for modern pricing and billing.",
+    "description": "FirstChair helps SaaS and technology companies implement Nue.io, connecting Salesforce quoting with subscriptions, usage-based pricing, prepaid credits and billing.",
+    "demo": "View Demo",
+    "youtube": "Opens YouTube in a new tab",
+    "visual": {
+      "label": "Example: monthly prepaid plan with overage",
+      "plan": "Monthly prepaid plan",
+      "included": "Included credits",
+      "consumed": "Credits consumed",
+      "remaining": "Credits remaining",
+      "additional": "Additional credits",
+      "rate": "Overage rate",
+      "overage": "Overage charges",
+      "total": "Total monthly charges",
+      "within": "Within plan",
+      "over": "Overage",
+      "note": "Illustrative example · USD before taxes.",
+      "pause": "Pause animation",
+      "play": "Play animation"
+    },
+    "lead": "Nue.io implementation",
+    "emphasis": "for modern pricing and billing.",
+    "crumbLabel": "Breadcrumb"
+  },
+  "what": {
+    "tag": "Nue.io explained",
+    "title": "What is Nue.io and how does it work with Salesforce?",
+    "answer": "Nue.io is a revenue lifecycle platform for pricing, quoting, subscriptions, usage and billing. Its CPQ is a managed package in Salesforce, so reps quote on standard Salesforce quote and order records. Billing, usage rating and credit balances run on Nue’s cloud platform and sync with Salesforce. SaaS, AI and technology companies use it to sell seats, consumption and prepaid credits from one contract, then bill exactly what was sold.",
+    "docs": "How Nue runs inside Salesforce",
+    "flow": "From quote to invoice",
+    "stages": [
+      [
+        "CPQ",
+        "Configure bundles and prices, then build quotes on Salesforce records."
+      ],
+      [
+        "Orders",
+        "An approved quote becomes an order, split by entity, billing group or date if needed."
+      ],
+      [
+        "Subscriptions",
+        "Activation creates subscriptions that you can amend, co-term and renew."
+      ],
+      [
+        "Usage",
+        "Raw or pre-rated usage is rated at contracted prices and drawn from credits."
+      ],
+      [
+        "Billing",
+        "Billing schedules produce invoices and credit memos, then sync to ERP and payments."
+      ]
+    ],
+    "native": "In Salesforce",
+    "platform": "On Nue’s platform, synced to Salesforce"
+  },
+  "challenges": {
+    "tag": "The challenges we solve",
+    "title": "Is your billing keeping up with the way you sell?",
+    "description": "Pick the problem that sounds most familiar to see the matching example.",
+    "items": [
+      [
+        "Complex pricing",
+        "Your pricing model changes faster than your systems can support it.",
+        "Try hybrid pricing"
+      ],
+      [
+        "Disconnected systems",
+        "Sales and Finance work from different versions of the same deal.",
+        "See the architecture"
+      ],
+      [
+        "Manual billing",
+        "Your team still calculates invoices in spreadsheets.",
+        "See billing automation"
+      ],
+      [
+        "Unbilled usage",
+        "Product consumption doesn’t always become an accurate charge.",
+        "Try usage-based billing"
+      ],
+      [
+        "Subscription changes",
+        "Upgrades, downgrades and renewals need manual adjustments.",
+        "See subscription management"
+      ],
+      [
+        "Credit management",
+        "Prepaid balances, expirations and overages are hard to track at scale.",
+        "Try prepaid credits"
+      ]
+    ]
+  },
+  "simulator": {
+    "tag": "Interactive pricing simulator",
+    "title": "How would Nue.io bill your customers?",
+    "description": "Explore different pricing models and see how subscriptions, consumption and prepaid credits affect customer invoices.",
+    "disclaimer": "Fictional amounts in USD before taxes. They illustrate commercial models, not Nue license prices.",
+    "label": "Pricing models",
+    "heading": "Pricing & billing simulator",
+    "settings": "Configuration",
+    "results": "Results",
+    "preview": "Billing preview",
+    "assumptions": "Assumptions",
+    "reset": "Reset",
+    "resetDone": "Values restored.",
+    "invalid": "Results use the last valid value until the field is corrected.",
+    "errors": {
+      "required": "Enter a value.",
+      "number": "Use numbers only, without symbols or commas.",
+      "min": "The minimum is {min}.",
+      "max": "The maximum is {max}.",
+      "integer": "Use a whole number.",
+      "decimals": "Use up to {decimals} decimals."
+    },
+    "tabs": [
+      "Subscription",
+      "Usage-based",
+      "Prepaid Credits",
+      "Hybrid Pricing",
+      "Minimum Commit"
+    ],
+    "rounding": "Amounts are calculated in cents. Each charge line is rounded once to the nearest cent, and totals add the rounded lines.",
+    "subscription": {
+      "intro": "A per-user subscription billed in advance. Change the term or frequency to see how the same contract is invoiced.",
+      "users": "Number of users",
+      "price": "Monthly price per user (USD)",
+      "months": "Contract duration (months)",
+      "frequency": "Billing frequency",
+      "frequencies": {
+        "monthly": "Monthly",
+        "quarterly": "Quarterly",
+        "annually": "Annually"
+      },
+      "discount": "Discount (%)",
+      "monthly": "Monthly recurring amount",
+      "annualized": "Annualized recurring amount",
+      "contract": "Contract value",
+      "discountAmount": "Discount over the contract",
+      "first": "First invoice",
+      "schedule": "Invoice schedule",
+      "invoice": "Invoice {n}",
+      "more": "+{n} more",
+      "note": "The first invoice covers {months} month(s) in advance. The contract has {invoices} invoice(s).",
+      "assumptions": "The discount applies to every user for the whole term. The net monthly amount is rounded first, and the other amounts multiply it. The first invoice covers one billing period, or the rest of the contract if that is shorter. The last invoice can cover a shorter period."
+    },
+    "usage": {
+      "intro": "An AI service includes a monthly allowance of requests. Requests above the allowance are billed at the overage rate.",
+      "included": "Included requests per month",
+      "actual": "Actual requests this month",
+      "rate": "Price per additional request (USD)",
+      "base": "Monthly base fee (USD, optional)",
+      "includedOut": "Included units",
+      "consumed": "Consumed units",
+      "billable": "Billable units",
+      "charges": "Usage charges",
+      "total": "Total monthly charges",
+      "within": "Consumption is within the included units. Only the base fee is billed, and {remaining} included requests go unused.",
+      "over": "{billable} requests above the allowance are billed at the overage rate, in arrears.",
+      "meterIncluded": "Included",
+      "meterOver": "Billable overage",
+      "assumptions": "Usage is measured per calendar month. Unused included requests do not carry over. Overage is rated at month end and billed in arrears."
+    },
+    "credits": {
+      "intro": "The customer buys 10,000 credits at the start of every month. Use the month sliders to change consumption and turn rollover on to compare.",
+      "credits": "Monthly prepaid credits",
+      "price": "Price per prepaid credit (USD)",
+      "rate": "Overage rate per credit (USD)",
+      "month": "Month {n} consumption",
+      "rollover": "Roll over unused credits for one month",
+      "on": "On",
+      "off": "Off",
+      "monthLabel": "Month {n}",
+      "rows": {
+        "opening": "Initial balance · carried credits",
+        "purchased": "Newly purchased credits",
+        "available": "Available credits",
+        "consumed": "Consumed credits",
+        "remaining": "Remaining credits",
+        "expired": "Expired credits",
+        "rolledOver": "Rolled over to next month",
+        "overage": "Overage credits",
+        "prepaid": "Prepaid amount",
+        "overageCharges": "Overage charges",
+        "total": "Total for the month"
+      },
+      "three": "Total for three months",
+      "compare": "Rollover impact with this consumption",
+      "compareOff": "Rollover off",
+      "compareOn": "Rollover on",
+      "difference": "Difference",
+      "differenceNote": "The difference comes from the contract terms in this example. It is not a guaranteed saving from implementing Nue.",
+      "chart": "Credits by month",
+      "legendUsed": "Credits used",
+      "legendOverage": "Overage (billed)",
+      "legendExpired": "Expired",
+      "legendCarried": "Carried in",
+      "chartSummary": "Month {n}: {available} credits available, {consumed} consumed, {overage} overage, {expired} expired.",
+      "timing": "Prepaid credits are invoiced at the start of each month. Overage is rated when the month closes and billed in arrears on the next invoice. Each column shows the charges for the month in which the credits were used.",
+      "assumptions": "Credits that are not used expire at month end. With rollover, unused new credits stay available for one more month, are consumed first and then expire. Rolled-over credits never roll over again, and balances never go below zero."
+    },
+    "hybrid": {
+      "intro": "An AI platform combines a base subscription, user licenses and API consumption on one invoice.",
+      "platform": "Monthly platform fee (USD)",
+      "users": "Number of users",
+      "price": "Price per user (USD)",
+      "included": "Included API calls",
+      "actual": "Actual API calls",
+      "rate": "Overage rate per API call (USD)",
+      "platformOut": "Platform subscription",
+      "usersOut": "User-based charges",
+      "usage": "Usage charges",
+      "total": "Total monthly charges",
+      "note": "{billable} API calls above the included amount create the usage line.",
+      "within": "API consumption is within the included amount, so there is no usage charge this month.",
+      "assumptions": "Each line keeps its own revenue model: a flat platform fee, a per-user charge and usage billed in arrears. They are shown separately so Finance can trace each amount."
+    },
+    "commit": {
+      "intro": "The customer commits to a minimum monthly spend. Usage is rated first, and the difference is settled at the end of the period.",
+      "commitment": "Minimum monthly commitment (USD)",
+      "actual": "Actual usage (units)",
+      "rate": "Rate per unit (USD)",
+      "committed": "Committed spend",
+      "rated": "Rated consumption",
+      "unused": "Unused commitment",
+      "excess": "Excess consumption amount",
+      "adjustment": "Minimum commitment adjustment",
+      "total": "Total charges",
+      "marker": "Commitment",
+      "below": "Rated usage is below the commitment, so the customer pays the full commitment: rated usage plus a {adjustment} adjustment.",
+      "equal": "Rated usage equals the commitment. No adjustment applies.",
+      "above": "Usage exceeds the commitment, so the customer pays the rated amount. The commitment is not charged twice.",
+      "assumptions": "This is an illustrative monthly commitment with no rollover, settled at period end. Nue also supports quarterly or annual commitment periods, rollover of unused commitment and commitments that burn down subscriptions and usage together."
+    },
+    "ctaTitle": "Have a more complex pricing model?",
+    "ctaText": "Let’s explore how Nue.io could support your business.",
+    "cta": "Talk to a Nue Expert"
+  },
+  "capabilities": {
+    "tag": "What we implement",
+    "title": "From product configuration to payment collection.",
+    "description": "Open a module to see what it does, the problem it solves and what FirstChair configures.",
+    "does": "What it does",
+    "problem": "Business problem",
+    "implement": "What FirstChair implements",
+    "example": "Example",
+    "items": [
+      {
+        "title": "Product & Price Builder",
+        "summary": "Catalog, bundles and pricing rules",
+        "does": "Defines products, bundles, price books and pricing rules once, so every quote, renewal and invoice uses the same catalog.",
+        "problem": "Prices kept in spreadsheets or custom fields drift from what Finance expects to bill.",
+        "implement": "Catalog structure, units of measure, price books, price and discount tags for tiers and volume, ramp schedules and product relationships.",
+        "example": "A three-year contract ramps from 100 to 250 seats, with a lower per-seat price each year.",
+        "features": [
+          "Product catalogs",
+          "Bundles",
+          "Price books",
+          "Tiered pricing",
+          "Discount rules",
+          "Ramp pricing"
+        ]
+      },
+      {
+        "title": "CPQ & Quote Builder",
+        "summary": "Guided quotes and approvals in Salesforce",
+        "does": "Gives reps a guided quote in Salesforce that validates bundles, applies prices and generates an order form.",
+        "problem": "Reps build quotes by hand, and the deal desk rechecks every discount.",
+        "implement": "Quote Builder setup, product selector filters, approval rules, template quotes, order form PDFs and primary quote sync to the opportunity.",
+        "example": "A discount above an agreed threshold goes to the regional VP before the order form can be generated.",
+        "features": [
+          "Product configuration",
+          "Quotes",
+          "Approvals",
+          "Discount management",
+          "Order forms",
+          "Quote generation"
+        ]
+      },
+      {
+        "title": "Lifecycle Manager",
+        "summary": "Changes to active subscriptions",
+        "does": "Manages changes to active subscriptions, such as added quantity, upgrades, renewals and cancellations, with prorated pricing.",
+        "problem": "Every amendment means a manual recalculation, and renewals start from an outdated view of what the customer owns.",
+        "implement": "Change order rules, co-terming, renewal and uplift settings, upgrade and swap paths, and invoice previews before activation.",
+        "example": "A customer adds 20 seats in month five. The change co-terms with the contract, and the prorated charge appears on the next invoice.",
+        "features": [
+          "Amendments",
+          "Upsells",
+          "Downgrades",
+          "Renewals",
+          "Cancellations",
+          "Co-terming"
+        ]
+      },
+      {
+        "title": "Usage, Credits & Commits",
+        "summary": "Rating, credit pools and commitments",
+        "does": "Rates consumption at contracted prices and draws it from prepaid credit pools or committed spend.",
+        "problem": "Consumption lives in product logs while contracts live in the CRM, so overages and expirations are tracked by hand.",
+        "implement": "Usage products and price tags, rated-usage ingestion from your meter, credit pools, rollover policies, commitment periods and consumption alerts.",
+        "example": "An AI customer prepays for credits. Requests to two models draw down the same pool at different credit rates.",
+        "features": [
+          "Consumption",
+          "Rating",
+          "Prepaid credits",
+          "Credit pools",
+          "Rollover",
+          "Minimum commitments"
+        ],
+        "caveat": "Nue’s real-time Metering engine is in private beta. Confirm availability with Nue before designing around it."
+      },
+      {
+        "title": "Billing & Invoicing",
+        "summary": "Schedules, invoices and credit memos",
+        "does": "Turns orders and subscriptions into billing schedules and invoices, including prorations and usage.",
+        "problem": "Finance builds invoices in spreadsheets and catches errors only after a customer disputes them.",
+        "implement": "Billing accounts and groups, billing schedules and runs, invoice templates, credit memos and invoice previews for changes.",
+        "example": "Before activating an upgrade, the account team previews how the next invoice will change.",
+        "features": [
+          "Billing schedules",
+          "Proration",
+          "Invoice previews",
+          "Recurring billing",
+          "Credit memos"
+        ]
+      },
+      {
+        "title": "Collections & Payments",
+        "summary": "Payments, balances and adjustments",
+        "does": "Applies payments to invoices, tracks open balances and supports refunds, reversals, write-offs and dunning.",
+        "problem": "Collections teams work from aging reports that don’t match what was billed.",
+        "implement": "Payment rules and applications, payment collection through Stripe or NetSuite, dunning, refunds and adjustment workflows.",
+        "example": "A card payment through Stripe syncs back to Nue and closes the invoice. An unpaid invoice enters the dunning sequence.",
+        "features": [
+          "Payment applications",
+          "Outstanding balances",
+          "Payment integrations",
+          "Refund and adjustment workflows"
+        ]
+      }
+    ]
+  },
+  "industries": {
+    "tag": "Who is Nue.io for?",
+    "title": "Built for businesses with evolving revenue models.",
+    "model": "Revenue model",
+    "try": "Try this scenario",
+    "items": [
+      [
+        "SaaS Companies",
+        "Monthly subscriptions, additional seats, upgrades and annual renewals.",
+        "Per-user subscription with co-termed add-ons"
+      ],
+      [
+        "AI Companies",
+        "Token consumption, API calls, prepaid inference credits and usage-based charges.",
+        "Prepaid credits with overage",
+        "Price each model or capability at its own credit rate, draw it from a shared balance and show customers what remains."
+      ],
+      [
+        "Cloud & Infrastructure",
+        "Storage, compute resources and consumption-based pricing.",
+        "Usage-based with an included allowance"
+      ],
+      [
+        "Technology & Digital Services",
+        "Recurring services combined with implementation fees and variable consumption.",
+        "Hybrid: subscription, users and usage"
+      ]
+    ]
+  },
+  "integrations": {
+    "tag": "Connected revenue operations",
+    "title": "How does Nue.io connect with your existing systems?",
+    "description": "Select a system to see what it exchanges with Nue. You don’t need every connection. Your architecture depends on where invoices, payments and accounting are mastered.",
+    "inputs": "Commercial inputs",
+    "outputs": "Finance and operations",
+    "connects": "What it connects",
+    "data": "Data exchanged",
+    "why": "Why it matters",
+    "configure": "What FirstChair configures",
+    "keep": "Keep what already works",
+    "keepText": "Nue can ingest pre-rated usage from an existing metering system, sync with your current ERP and use your payment processor. When it is technically appropriate, we keep those systems and design the handoffs.",
+    "standard": "Documented Nue integration",
+    "custom": "API or custom work",
+    "customText": "Connections beyond Nue’s documented integrations, such as a data warehouse, provisioning system or internal tool, use Nue’s APIs, webhooks, Apex global methods or Salesforce Flows and are scoped as custom development.",
+    "systems": [
+      {
+        "key": "salesforce",
+        "name": "Salesforce CRM",
+        "group": "inputs",
+        "type": "standard",
+        "badge": "Managed package",
+        "connects": "Accounts, opportunities, products and price books on Salesforce, with Nue’s quoting embedded in Salesforce.",
+        "data": "Quotes, orders and subscription changes use standard Salesforce objects. Invoices, credit memos, usage and payment status are processed on Nue’s platform and synced back to Salesforce.",
+        "why": "Sales keeps working in Salesforce, while Finance sees the same contract data in billing.",
+        "configure": "Package setup, permission sets, page layouts, opportunity sync, approvals and the integration user."
+      },
+      {
+        "key": "usage",
+        "name": "Product usage data",
+        "group": "inputs",
+        "type": "standard",
+        "badge": "Usage API or upload",
+        "connects": "Your product, data pipeline or existing metering system.",
+        "data": "Raw usage records for Nue to rate, or pre-rated usage from a meter such as Metronome, by API or file upload.",
+        "why": "Consumption is billed at the contracted price and drawn from the right credit pool or commitment.",
+        "configure": "Usage products, unit mapping, ingestion schedule, error handling and reconciliation reports."
+      },
+      {
+        "key": "selfservice",
+        "name": "Self-service channels",
+        "group": "inputs",
+        "type": "custom",
+        "badge": "Nue APIs",
+        "connects": "Web checkout, product sign-up or in-app upgrades.",
+        "data": "Customers, orders and subscription changes created through Nue’s self-service APIs, using the same catalog and prices as sales-led deals.",
+        "why": "Self-service and sales-assisted customers share one subscription record and one billing process.",
+        "configure": "API design with your web team, catalog exposure, payment links and order activation rules."
+      },
+      {
+        "key": "netsuite",
+        "name": "NetSuite",
+        "group": "outputs",
+        "type": "standard",
+        "badge": "Two-way connector",
+        "connects": "Your general ledger and ERP, through Nue’s connector built on Tray.io.",
+        "data": "Customers, items, sales orders, invoices, credit memos and payments sync between Nue and NetSuite, which stays the financial system of record.",
+        "why": "Accounting receives billing transactions without rekeying, with a traceable link to each Nue record.",
+        "configure": "Field and GL account mapping, multi-entity rules, sync schedules and retry handling."
+      },
+      {
+        "key": "stripe",
+        "name": "Stripe",
+        "group": "outputs",
+        "type": "standard",
+        "badge": "Prebuilt connector",
+        "connects": "Card and ACH payments on invoices issued through Nue, with Nue Collections on Stripe or Stripe Invoicing.",
+        "data": "Payment details and status, and invoices when Stripe Invoicing manages customer-facing invoices. Payment data syncs back to Nue.",
+        "why": "Payments are applied to the right invoice and reconciled in one place.",
+        "configure": "Choice of collection flow, customer and payment method mapping, and reconciliation tests."
+      },
+      {
+        "key": "avalara",
+        "name": "Avalara",
+        "group": "outputs",
+        "type": "standard",
+        "badge": "Tax integration",
+        "connects": "Sales tax calculation and, where required, e-invoicing.",
+        "data": "Addresses and product tax codes from quotes, orders, invoices and credit memos. Avalara returns the tax amounts.",
+        "why": "Tax is calculated consistently on every billing document.",
+        "configure": "Connection settings, tax codes on products, address rules and tests by jurisdiction."
+      },
+      {
+        "key": "docusign",
+        "name": "DocuSign",
+        "group": "outputs",
+        "type": "standard",
+        "badge": "E-signature",
+        "connects": "Electronic signature of order forms.",
+        "data": "Order form documents sent for signature, with status returned to the quote. Nue offers a native option and one based on DocuSign Gen for Salesforce, with different licensing.",
+        "why": "Signed terms are linked to the quote that becomes the order.",
+        "configure": "Choice of option based on your DocuSign licenses, templates and signer routing."
+      },
+      {
+        "key": "rightrev",
+        "name": "RightRev",
+        "group": "outputs",
+        "type": "standard",
+        "badge": "Revenue recognition",
+        "connects": "Revenue recognition under ASC 606.",
+        "data": "Booking and billing transactions sent from Nue and mapped to RightRev fields.",
+        "why": "Deferred revenue from prepaid credits and commitments is recognized according to your accounting policies.",
+        "configure": "Field mapping and handoff tests with your accounting team. Recognition policies stay with Finance."
+      }
+    ],
+    "core": "Price · Quote · Bill · Collect"
+  },
+  "comparison": {
+    "tag": "Compare your options",
+    "title": "Should you choose Nue.io or Salesforce Revenue Cloud?",
+    "description": "FirstChair implements both. Use these criteria to compare them against your Salesforce architecture and revenue model. Capabilities depend on edition, licenses and configuration, so confirm details with each vendor.",
+    "criterion": "Criterion",
+    "nue": "Nue.io",
+    "rc": "Salesforce Revenue Cloud",
+    "caption": "Nue.io and Salesforce Revenue Cloud compared by criterion",
+    "rows": [
+      [
+        "Salesforce architecture",
+        "Quoting, approvals and subscription changes run in Salesforce as a managed package on standard objects. Billing, usage rating and analytics run on Nue’s cloud platform and sync with Salesforce.",
+        "Built on the Salesforce platform. Catalog, pricing, transactions and billing records live in Salesforce, depending on the products you license."
+      ],
+      [
+        "Product configuration",
+        "Price Builder: bundles, product relationships, multi-attribute pricing and price tags.",
+        "Product Catalog Management and Product Configurator: attribute-based products, bundles and configuration rules."
+      ],
+      [
+        "CPQ",
+        "Quote Builder in Salesforce, with approvals, template quotes and order forms.",
+        "Quotes and orders through Transaction Management, priced by Salesforce Pricing, with approvals."
+      ],
+      [
+        "Subscription management",
+        "Lifecycle Manager: upsell, downsell, co-term, swap, renew and cancel, with invoice previews.",
+        "Asset-based amendments, renewals and cancellations."
+      ],
+      [
+        "Usage-based pricing",
+        "Usage Accelerator rates uploaded or API usage, or ingests pre-rated usage. Real-time Metering is in private beta.",
+        "Usage selling is included in the Growth and Advanced editions. Usage rating is part of Revenue Cloud Billing, a separate product."
+      ],
+      [
+        "Credits and commitments",
+        "Credit burndown, commits, one-time credits, multiple credit pools and rollover policies.",
+        "Revenue Cloud Billing’s digital wallet supports prepaid, virtual currency and rollover models. Confirm licensing and scope with Salesforce."
+      ],
+      [
+        "Hybrid monetization",
+        "Subscriptions, one-time charges and usage on one quote, optionally burning down a shared commitment.",
+        "Recurring, one-time and usage-based products can be sold on the same quote."
+      ],
+      [
+        "Billing",
+        "Billing schedules, invoices, credit memos, collections and dunning on Nue’s platform.",
+        "Invoice Management is available for purchase with the Advanced edition. Revenue Cloud Billing adds usage rating, invoicing, payments and collections."
+      ],
+      [
+        "Integrations",
+        "Documented integrations with NetSuite, QuickBooks, Stripe, Avalara, DocuSign, RightRev and Metronome, plus APIs and webhooks.",
+        "Salesforce APIs, integration tools and AppExchange partners. ERP connections are usually integration projects."
+      ],
+      [
+        "Migration considerations",
+        "Salesforce CPQ rules, templates and active contracts must be mapped to Nue’s pricing and subscription objects.",
+        "Salesforce has ended new CPQ sales and states there is no forced migration. Moving still requires mapping and testing rules, templates and active contracts."
+      ],
+      [
+        "Implementation scope",
+        "Driven by catalog complexity, billing ownership, usage sources and integrations.",
+        "Driven by the same factors, plus the licenses and features in scope."
+      ]
+    ],
+    "nueFit": "Nue.io may be worth evaluating when",
+    "nueFitItems": [
+      "credits, commitments or consumption are central to your pricing",
+      "you want prebuilt connectors to finance and payment tools",
+      "you prefer billing outside Salesforce, linked to Salesforce quoting"
+    ],
+    "rcFit": "Revenue Cloud may be worth evaluating when",
+    "rcFitItems": [
+      "you want quoting, orders and billing on the Salesforce platform",
+      "your organization standardizes on Salesforce licensing and tools",
+      "you plan to use other Salesforce industry or platform capabilities"
+    ],
+    "explore": "Explore Revenue Cloud",
+    "talk": "Talk to an Expert"
+  },
+  "services": {
+    "tag": "How FirstChair can help",
+    "title": "From revenue strategy to implementation and support.",
+    "problem": "Problem it solves",
+    "scope": "Service scope",
+    "deliverables": "Example deliverables",
+    "nearshore": "FirstChair works with US companies through nearshore teams in Latin America, in time zones that overlap with US business hours. We can lead the project or work alongside your team and other partners.",
+    "items": [
+      {
+        "key": "implementation",
+        "title": "Nue.io Implementation",
+        "problem": "You chose Nue.io and need it to reflect how you actually sell and bill.",
+        "scope": "Architecture, catalog and pricing, quoting, subscriptions, billing and test cycles with Sales and Finance.",
+        "deliverables": [
+          "Solution design and data model decisions",
+          "Configured catalog, price tags and quote templates",
+          "Billing test scripts with expected invoices"
+        ],
+        "cta": "Discuss an implementation"
+      },
+      {
+        "key": "migration",
+        "title": "Salesforce CPQ Migration to Nue",
+        "problem": "Salesforce CPQ rules, contracts and subscriptions must move without disrupting renewals.",
+        "scope": "Assessment of products, rules, contracts and subscriptions, data migration, parallel testing and a transition strategy.",
+        "deliverables": [
+          "CPQ inventory mapped to Nue objects",
+          "Migration and reconciliation plan for active subscriptions",
+          "Parallel test results and a cutover checklist"
+        ],
+        "cta": "Plan a migration"
+      },
+      {
+        "key": "integrations",
+        "title": "Integrations & Custom Development",
+        "problem": "Billing data has to reach your ERP, payment processor and internal tools without rekeying.",
+        "scope": "ERP, usage platforms, payment processors and internal systems, using Nue connectors, APIs, webhooks, Apex and Flows.",
+        "deliverables": [
+          "Integration design with a system of record for each object",
+          "Field mappings and an error-handling runbook",
+          "Custom components where connectors don’t cover a case"
+        ],
+        "cta": "Discuss integrations"
+      },
+      {
+        "key": "managed",
+        "title": "Managed Services & Staff Augmentation",
+        "problem": "After go-live, new products, prices and billing changes keep coming.",
+        "scope": "Support, optimization and platform evolution, or FirstChair nearshore specialists who join your team.",
+        "deliverables": [
+          "An agreed support scope and release cadence",
+          "Admins, developers, architects or QA in overlapping time zones",
+          "Regression tests for pricing and billing changes"
+        ],
+        "cta": "Discuss ongoing support"
+      }
+    ]
+  },
+  "faq": {
+    "tag": "Frequently asked questions",
+    "title": "Common questions about Nue.io implementation and billing.",
+    "docs": "Official documentation",
+    "groups": [
+      "Nue.io, Salesforce and usage",
+      "Pricing models and integrations",
+      "Planning your project"
+    ],
+    "items": [
+      [
+        "What is Nue.io?",
+        "Nue.io is a revenue lifecycle platform that covers pricing, quoting, subscription changes, usage rating, billing and collections. Companies use it to sell subscriptions, consumption and prepaid credits from one catalog, then bill them from the same contract data. It works with Salesforce through the Nue on Salesforce app.",
+        "https://www.nue.io/platform/"
+      ],
+      [
+        "Is Nue.io native to Salesforce?",
+        "Nue’s CPQ is a managed package in Salesforce that uses standard Opportunity, Quote, Order, Product and Price Book objects, so quoting, approvals and subscription changes happen inside Salesforce. Billing, usage rating and high-volume processing run on Nue’s cloud platform and sync with Salesforce. Nue’s setup documentation lists Sales Cloud Enterprise Edition as a requirement, so check your edition early.",
+        "https://www.nue.io/resources/articles/nue-cpq-salesforce-native/"
+      ],
+      [
+        "How does Nue.io handle usage-based billing?",
+        "Nue rates usage against the prices defined in its catalog and bills it on the subscription’s schedule. You can send raw usage for Nue to rate, or pre-rated usage from an existing meter such as Metronome. Rating is separate from billing, so invoices pick up rated usage at the end of each period. Nue’s real-time Metering engine is in private beta, so confirm availability with Nue.",
+        "https://www.nue.io/usage-and-credits/"
+      ],
+      [
+        "How do prepaid credits work in Nue.io?",
+        "With credit burndown, the customer buys credits or a cash balance in advance, and rated usage draws it down. When the pool runs out, additional usage is billed as overage in arrears. Nue supports multiple credit pools and rollover policies, and credits can expire with the subscription term. Prepaid credits stay deferred revenue until they are consumed.",
+        "https://rev.nue.io/credits-and-commits"
+      ],
+      [
+        "What is the difference between prepaid credits and minimum commitments?",
+        "Prepaid credits are paid upfront and consumed over time. A minimum commitment is an agreement to spend at least a set amount per period. If usage falls short, the customer is billed the remaining commitment when the period ends. In Nue, commitments draw from a cash pool that can cover subscriptions, services and usage. Both models can include rollover rules.",
+        "https://rev.nue.io/credits-and-commits"
+      ],
+      [
+        "Can Nue.io support subscription and consumption-based pricing together?",
+        "Yes. One quote can combine a recurring platform fee, per-user licenses, one-time services and usage products, each with its own revenue model and billing timing. Subscriptions and usage can also draw down a shared commitment. The design work is deciding how each charge appears on the invoice and in your ERP.",
+        "https://www.nue.io/billing/"
+      ],
+      [
+        "How does Nue.io handle mid-contract upgrades and downgrades?",
+        "Lifecycle Manager creates change orders on active subscriptions. You can change quantities, upgrade, downgrade or swap products, co-term new items and adjust prices. Nue prorates each change based on its effective date and the subscription term, and you can preview the invoice impact before activation. Agree the rules for downgrades and credits with Finance first.",
+        "https://www.nue.io/platform/"
+      ],
+      [
+        "Can Nue.io integrate with NetSuite and Stripe?",
+        "Yes. Nue’s NetSuite integration syncs customers, sales orders, invoices, credit memos and payments, and NetSuite stays the financial system of record. With Stripe, customers can pay invoices issued through Nue by card or ACH, or Stripe Invoicing can manage customer-facing invoices, with payment data synced back to Nue. Deciding which system owns invoices and payments is part of the design.",
+        "https://www.nue.io/solutions/nue-for-netsuite/"
+      ],
+      [
+        "Can I migrate from Salesforce CPQ to Nue.io?",
+        "Yes, but treat it as a migration project. Products and price books can stay on Salesforce records. CPQ price rules, product rules, quote templates and active contracts must be mapped to Nue’s pricing and subscription objects. Plan how to import live subscriptions, test quotes and renewals in parallel, and set a cutover date for new quotes.",
+        "https://www.nue.io/platform/"
+      ],
+      [
+        "What is the difference between Nue.io and Salesforce Revenue Cloud?",
+        "Both connect quoting with orders, subscriptions and billing for Salesforce customers. Revenue Cloud runs its catalog, pricing and transactions on the Salesforce platform, and advanced billing comes with Revenue Cloud Billing, licensed separately. Nue keeps quoting in Salesforce as a managed package and runs billing, usage and credits on its own platform with documented finance integrations. The better fit depends on your licenses, billing system of record and pricing models.",
+        "https://www.salesforce.com/sales/revenue-lifecycle-management/"
+      ],
+      [
+        "How long does a Nue.io implementation take?",
+        "It depends on scope, so we estimate it after discovery. The main factors are the number of products and pricing rules, a possible migration from Salesforce CPQ, the number of active subscriptions to move, usage data sources, billing and ERP ownership, and test cycles with Finance. A sample quote, contract and expected invoice help us define the phases.",
+        ""
+      ],
+      [
+        "How much does a Nue.io implementation cost?",
+        "Cost depends on the same factors as the timeline, plus how much work your team takes on. Nue quotes its licenses separately from FirstChair’s services. We estimate configuration, data migration, integrations, testing and post-launch support by phase after a discovery conversation. We don’t publish package prices because scope varies widely.",
+        ""
+      ]
+    ],
+    "sources": [
+      [
+        "Nue platform",
+        "https://www.nue.io/platform/"
+      ],
+      [
+        "Usage and credits",
+        "https://www.nue.io/usage-and-credits/"
+      ],
+      [
+        "Nue billing",
+        "https://www.nue.io/billing/"
+      ],
+      [
+        "Nue integrations",
+        "https://www.nue.io/integrations/"
+      ],
+      [
+        "Salesforce Revenue Cloud",
+        "https://www.salesforce.com/sales/revenue-lifecycle-management/"
+      ]
+    ]
+  },
+  "lead": {
+    "tag": "Talk to a Nue expert",
+    "title": "Let’s design your revenue model.",
+    "description": "Tell us how you price, sell and bill today. Our consultants will help you evaluate how Nue.io could support your business.",
+    "product": "Nue.io",
+    "first": "First name",
+    "last": "Last name",
+    "email": "Work email",
+    "company": "Company",
+    "need": "What do you need help with?",
+    "platform": "Current CPQ or billing platform (optional)",
+    "model": "Your pricing model (optional)",
+    "details": "Tell us about your project (optional)",
+    "choose": "Select an option",
+    "services": {
+      "implementation": "Nue.io Implementation",
+      "migration": "Salesforce CPQ Migration",
+      "integrations": "Integrations & Custom Development",
+      "managed": "Managed Services",
+      "staff": "Staff Augmentation",
+      "evaluation": "Platform Evaluation",
+      "other": "Other / Not sure yet"
+    },
+    "platforms": {
+      "sfcpq": "Salesforce CPQ",
+      "revenuecloud": "Salesforce Revenue Cloud",
+      "nue": "Nue.io",
+      "zuora": "Zuora",
+      "stripe": "Stripe Billing",
+      "other": "Other",
+      "none": "No current platform"
+    },
+    "models": {
+      "subscription": "Subscription",
+      "usage": "Usage-based",
+      "credits": "Prepaid Credits",
+      "hybrid": "Hybrid Pricing",
+      "commit": "Minimum Commit",
+      "multiple": "Multiple Models",
+      "unsure": "Not sure yet"
+    },
+    "prepare": "Open email draft",
+    "subject": "Nue.io inquiry",
+    "note": "This opens a draft to info@firstchairservices.com in your email app. Nothing is sent until you review and send it there. You can also write to us directly."
+  }
+}
