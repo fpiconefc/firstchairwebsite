@@ -1,5 +1,6 @@
 import {checkCareers} from "./careers-browser.js";
 import { checkRevenue } from "./revenue-browser.js";
+import { checkNue } from "./nue-browser.js";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { mkdirSync } from "node:fs";
@@ -129,10 +130,12 @@ try {
       ]),
       expected[index],
     );
-    // Explore opens the solution overview while its page is unpublished.
+    // Published solutions navigate to their page; the rest open the overview.
     await panel.locator(".ctaPair .primary").click();
-    if (index === 0) {
-      await page.waitForURL("**/en/solutions/revenue-cloud/");
+    const published = ["**/en/solutions/revenue-cloud/", "**/en/solutions/nue/"];
+    if (index < published.length) {
+      await page.waitForURL(published[index]);
+      assert.equal(await page.locator("dialog[open]").count(), 0);
       await page.goBack();
       continue;
     }
@@ -280,6 +283,7 @@ try {
 
   await checkRevenue(page, base, widths, shots);
   await checkCareers(page, base, widths, shots);
+  await checkNue(page, base, widths, shots);
   assert.deepEqual(errors, []);
   console.log(
     `Browser checks passed at ${widths.length} widths and in both languages.`,

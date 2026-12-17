@@ -5,6 +5,10 @@ export const SITE_URL = "https://firstchairwebsite.vercel.app";
 
 export const external = {
   youtube: null, // Official FirstChair channel or Revenue Cloud playlist, once confirmed
+  // FirstChair's own Nue.io video or playlist (HTTPS), once confirmed. Kept separate
+  // from `youtube` so the Revenue Cloud video is never reused. While null, View Demo
+  // on the Nue page scrolls to the interactive simulator.
+  nueYoutube: null,
   careers: "https://www.firstchairservices.com/about-4",
   about: "https://www.firstchairservices.com/about-1",
   appExchange:
@@ -20,7 +24,7 @@ export const routes = {
     fallback: "#revenue-cloud",
   },
   nue: {
-    published: false,
+    published: true,
     en: "/en/solutions/nue/",
     es: "/es/soluciones/nue/",
     fallback: "#nue",
