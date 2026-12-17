@@ -1,7 +1,7 @@
 import { hero } from "../components/hero.js";
 import { header, footer } from "../components/navigation.js";
 import { partners } from "../components/partners.js";
-import { solutions, processSection } from "../components/solutions.js";
+import { solutions, processSection, examples } from "../components/solutions.js";
 import { services, experience } from "../components/services.js";
 import { careers } from "../components/about.js";
 import { resources, faq } from "../components/resources.js";
@@ -82,7 +82,7 @@ export function home(copy, lang) {
   <a class="skip" href="#main">${copy.skip}</a>
   ${header(copy, lang)}
   ${hero(copy, lang)}
-  ${partners(copy.partners)}
+  ${partners(copy.partners, lang)}
   <main id="main" tabindex="-1">
    ${solutions(copy, lang)}
    ${processSection(copy)}
@@ -94,7 +94,7 @@ export function home(copy, lang) {
    ${contact(copy)}
   </main>
   ${footer(copy, lang)}
-  ${dialog(copy)}
+  ${dialog(copy, examples(copy))}
  </div>
 </body>
 </html>`;

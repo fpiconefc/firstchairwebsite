@@ -1,14 +1,49 @@
-import { icon } from "./icons.js";
-import { headerLinks, footerColumns, legalLinks } from "../config/navigation.js";
+import { icon, arrow } from "./icons.js";
+import {
+  headerLinks,
+  footerColumns,
+  legalLinks,
+} from "../config/navigation.js";
 import { external, href, linkAttrs } from "../config/routes.js";
 
 const brand = (home) =>
-  `<a href="${home || '#home'}" class="brand"><img alt="" src="/images/firstchair.png" width="240" height="160">FirstChair</a>`;
+  `<a href="${home || "#home"}" class="brand"><img alt="" src="/images/firstchair.png" width="240" height="160">FirstChair</a>`;
 const mail = "M3 5h18v14H3zM3 6l9 7 9-7";
 const linkedin =
   "M4 4h16v16H4zM8 10.5V16M8 7.5v.01M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0V16";
 const svg = (d, size = 20) =>
   `<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+
+function solutionMenu(copy, lang, home) {
+  const s = copy.solutions;
+  const items = footerColumns.find(({ key }) => key === "solutions").links;
+  const symbols = [
+    '<img src="/images/partners/salesforce.svg" alt="">',
+    '<img src="/images/partners/nue.svg" alt="">',
+    icon(0),
+    icon(7),
+    icon(16),
+    icon(17),
+    icon(18),
+  ];
+  const entries = items.map((link, i) => {
+    const { target, data } = destination(link, lang, home);
+    return `<a href="${target}"${data}><span class="nav-symbol">${symbols[i]}</span>
+      <span><strong>${copy.footer.links[link.key]}</strong><span>${s.hints[i]}</span></span>${arrow}</a>`;
+  });
+  return `<div class="sol-nav">
+    <button type="button" aria-expanded="false" aria-controls="solution-menu" id="solution-toggle">${copy.navigation.solutions}${svg("M6 9l6 6 6-6", 16)}</button>
+    <div id="solution-menu" hidden>
+      <div class="sol-columns">
+        <div><small>Quote-to-Cash</small>${entries.slice(0, 4).join("")}</div>
+        <div><small>${s.more}</small>${entries.slice(4).join("")}
+          <a class="nav-all" href="${home}#solutions">${s.all} ${arrow}</a>
+        </div>
+      </div>
+      <div class="sol-nav-help">${s.help}<a href="${home}#contact">${copy.cta} ${arrow}</a></div>
+    </div>
+  </div>`;
+}
 
 export function header(copy, lang, page, suffix = "") {
   const home = page ? `/${lang}/` : "";
@@ -16,7 +51,11 @@ export function header(copy, lang, page, suffix = "") {
   const next = spanish ? "en" : "es";
   const visible = spanish ? "EN / <b>ES</b>" : "<b>EN</b> / ES";
   const links = headerLinks
-    .map(({ key, href: target }) => `<a href="${home}${target}">${copy.navigation[key]}</a>`)
+    .map(({ key, href: target }) =>
+      key === "solutions"
+        ? solutionMenu(copy, lang, home)
+        : `<a href="${home}${target}">${copy.navigation[key]}</a>`,
+    )
     .join("");
   return `<header class="site">
   <div class="wrap bar">
@@ -31,10 +70,15 @@ export function header(copy, lang, page, suffix = "") {
  </header>`;
 }
 
-function footerLink(link, labels, lang, home, page) {
+function destination(link, lang, home, page) {
   let target = link.route ? href(link.route, lang) : link.href;
-  if (!target) return ""; // Unpublished page without a temporary destination.
-  if (home && target.startsWith("#") && target !== "#questions" && (target !== "#contact" || page === "careers")) {
+  if (!target) return {};
+  if (
+    home &&
+    target.startsWith("#") &&
+    target !== "#questions" &&
+    (target !== "#contact" || page === "careers")
+  ) {
     target = home + target;
   }
   const data =
@@ -43,6 +87,11 @@ function footerLink(link, labels, lang, home, page) {
       : link.opens
         ? " data-opens"
         : "";
+  return { target, data };
+}
+function footerLink(link, labels, lang, home, page) {
+  const { target, data } = destination(link, lang, home, page);
+  if (!target) return "";
   return `<li><a ${linkAttrs(target)}${data}>${labels[link.key]}</a></li>`;
 }
 

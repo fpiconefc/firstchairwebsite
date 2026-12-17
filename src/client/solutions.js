@@ -37,35 +37,26 @@ function renderReceipt(step, input) {
 export function createState() {
   return {
     values: scenarios.map((s) => [...s.defaults]),
-    platform: 0,
     step: 2,
   };
 }
 export function mountSolutions(state) {
-  const panels = [...document.querySelectorAll(".feature")];
-  const linked = panels.findIndex((panel) => "#" + panel.id === location.hash);
-  if (linked >= 0) state.platform = linked;
-  const select = buttonGroup(".tabs", state.platform, (index) => {
-    state.platform = index;
-    panels.forEach((panel, i) => (panel.hidden = i !== index));
-  });
-  // Explore links keep their final URL in routes.js. Until a solution page is
-  // published they point to the solution's panel: open it with an overview.
-  document.querySelectorAll("a[data-explore]").forEach((link) => {
+  const panels = [...document.querySelectorAll("[data-scenario]")];
+  // Published solutions are plain links. CPQ and Migration keep their live
+  // calculators until their own pages replace these fallback destinations.
+  for (const link of document.querySelectorAll('a[data-explore][href^="#"]')) {
+    const card = document.querySelector(link.hash);
+    const panel = panels.find(
+      (el) => el.dataset.scenario === link.dataset.explore,
+    );
+    if (!card || !panel) continue;
     link.onclick = (event) => {
-      if (!link.getAttribute("href").startsWith("#")) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
       event.preventDefault();
-      const index = Number(link.dataset.explore);
-      const panel = panels[index];
-      select(index);
-      panel.scrollIntoView({ block: "start" });
-      showDialog(
-        panel.querySelector("h3").textContent,
-        panel.querySelector(".overview").content.textContent,
-        panel.querySelector(".ctaPair [data-product]"),
-      );
+      showDialog(card.querySelector("h3").textContent, "", panel);
     };
-  });
+  }
   const info = document.querySelector(".info");
   const showStep = buttonGroup(".rail", state.step, (index, button) => {
     state.step = index;
@@ -80,7 +71,8 @@ export function mountSolutions(state) {
   document.querySelectorAll(".stepControls button").forEach((button, i) => {
     button.onclick = () => showStep((state.step + (i ? 1 : 7)) % 8);
   });
-  panels.forEach((panel, index) => {
+  panels.forEach((panel) => {
+    const index = Number(panel.dataset.scenario);
     const sliders = [...panel.querySelectorAll("input")];
     const outputs = panel.querySelectorAll("output");
     const picker = panel.querySelector("select");

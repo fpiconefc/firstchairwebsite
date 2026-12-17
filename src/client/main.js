@@ -19,7 +19,7 @@ function mount() {
   );
   mountContact();
   mountHeader(signal);
-  // Footer links to services and other solutions open the matching detail dialog.
+  // Header and footer links to services and other solutions open the matching detail dialog.
   for (const link of document.querySelectorAll("a[data-opens]"))
     link.onclick = (event) => {
       const target = document.querySelector(link.hash);
@@ -61,8 +61,9 @@ async function changeLanguage(event) {
     ])
       document.querySelector(selector).content =
         page.querySelector(selector).content;
-    document.querySelector("link[rel=canonical]").href =
-      page.querySelector("link[rel=canonical]").href;
+    document.querySelector("link[rel=canonical]").href = page.querySelector(
+      "link[rel=canonical]",
+    ).href;
     document.querySelector("script[type='application/ld+json']").textContent =
       page.querySelector("script[type='application/ld+json']").textContent;
     history.replaceState(null, "", url);
@@ -76,3 +77,13 @@ async function changeLanguage(event) {
   }
 }
 mount();
+
+// Follow deep links from the navigation on another page, once per arrival.
+// Avoid re-opening the dialog when the language changes.
+if (location.hash) {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('.minor button, .sol-card[href^="#"], .svc')) {
+    target.focus({ preventScroll: true });
+    target.click();
+  }
+}

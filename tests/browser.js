@@ -1,4 +1,4 @@
-import {checkCareers} from "./careers-browser.js";
+import { checkCareers } from "./careers-browser.js";
 import { checkRevenue } from "./revenue-browser.js";
 import { checkNue } from "./nue-browser.js";
 import assert from "node:assert/strict";
@@ -10,7 +10,8 @@ import { serve } from "../scripts/dev.js";
 // Set BASE_URL to run the same checks against a deployment, and SCREENSHOTS to a folder to keep captures.
 const server = process.env.BASE_URL ? null : serve(0);
 if (server) await once(server, "listening");
-const base = process.env.BASE_URL?.replace(/\/$/, "") ??
+const base =
+  process.env.BASE_URL?.replace(/\/$/, "") ??
   `http://127.0.0.1:${server.address().port}`;
 const shots = process.env.SCREENSHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
@@ -49,9 +50,9 @@ try {
       assert.equal(await page.locator("html").getAttribute("lang"), lang);
       assert.equal(await page.locator(".brandbar img").count(), 5);
       assert.deepEqual(
-        await page.locator(".brandbar img").evaluateAll((imgs) =>
-          imgs.map((img) => img.alt),
-        ),
+        await page
+          .locator(".brandbar img")
+          .evaluateAll((imgs) => imgs.map((img) => img.alt)),
         ["Logik.io", "Nue.io", "Salesforce", "OpenAI", "Anthropic"],
       );
       assert.equal(await page.locator("[data-zone], #clocks").count(), 0);
@@ -63,23 +64,96 @@ try {
       );
       // Text inside buttons and CTAs must not be clipped.
       const clipped = await page.evaluate(() =>
-        [...document.querySelectorAll(".ctaPair a, .site a, .siteFooter a, .join a")]
-          .filter((el) => el.offsetParent && el.scrollWidth > el.clientWidth + 1)
+        [
+          ...document.querySelectorAll(
+            ".sol-body span, .sol-help a, .site a, .siteFooter a, .join a",
+          ),
+        ]
+          .filter(
+            (el) => el.offsetParent && el.scrollWidth > el.clientWidth + 1,
+          )
           .map((el) => el.textContent.trim()),
       );
       assert.deepEqual(clipped, [], `clipped CTA at ${width}px (${lang})`);
       const header = page.locator(".site");
       if (width >= 1024) {
-        assert.equal(await page.locator("#navigation > a:visible").count(), 3);
+        assert.equal(
+          await page
+            .locator("#solution-toggle:visible, #navigation > a:visible")
+            .count(),
+          3,
+        );
         const [nav, bar] = await Promise.all([
           page.locator("#navigation").boundingBox(),
           page.locator(".bar").boundingBox(),
         ]);
         const offset = nav.x + nav.width / 2 - (bar.x + bar.width / 2);
-        assert.ok(Math.abs(offset) <= 1, `nav off center by ${offset}px at ${width}`);
+        assert.ok(
+          Math.abs(offset) <= 1,
+          `nav off center by ${offset}px at ${width}`,
+        );
       } else {
         assert.ok(await page.locator(".menu").isVisible());
         assert.ok(await page.locator("#navigation").isHidden());
+      }
+      const cards = page.locator(".sol-card");
+      const positions = await cards.evaluateAll((nodes) =>
+        nodes.map((card) => {
+          const rect = card.getBoundingClientRect();
+          return [
+            rect.x,
+            rect.y,
+            card.querySelector(".sol-body span").getBoundingClientRect().y,
+            rect.width,
+          ];
+        }),
+      );
+      assert.equal(positions.length, 4);
+      assert.ok(positions.every((p) => p[3] > 0));
+      assert.equal(
+        new Set(positions.map((p) => p[0])).size,
+        width >= 1024 ? 4 : width >= 640 ? 2 : 1,
+      );
+      if (width >= 1024)
+        assert.equal(
+          new Set(positions.map((p) => p[2])).size,
+          1,
+          `CTAs misaligned at ${width}px (${lang})`,
+        );
+      const trigger = page.locator("#solution-toggle");
+      const panel = page.locator("#solution-menu");
+      if (width < 1024) await page.locator(".menu").click();
+      await trigger.press("ArrowDown");
+      assert.equal(await trigger.getAttribute("aria-expanded"), "true");
+      assert.ok(
+        await panel
+          .locator("a")
+          .first()
+          .evaluate((el) => el === document.activeElement),
+      );
+      const bounds = await panel.boundingBox();
+      assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width);
+      assert.ok(
+        await panel.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      );
+      assert.equal(
+        await panel.locator('a[data-explore="1"]').getAttribute("href"),
+        await cards.nth(1).getAttribute("href"),
+      );
+      await page.keyboard.press("Escape");
+      assert.ok(await panel.isHidden());
+      if (width < 1024) await page.keyboard.press("Escape");
+      for (const index of [2, 3]) {
+        await cards.nth(index).click();
+        const modal = page.locator("dialog[open]");
+        assert.ok(
+          await modal.locator(`[data-scenario="${index}"]`).isVisible(),
+        );
+        assert.ok(
+          await modal.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+          `Modal overflow ${index} ${lang} ${width}`,
+        );
+        await page.keyboard.press("Escape");
       }
       // The header stays pinned to the top down to the footer.
       for (const target of ["#experience", "#careers", "footer"]) {
@@ -89,11 +163,16 @@ try {
       }
       await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
       assert.equal(Math.round((await header.boundingBox()).y), 0);
-      assert.ok(await header.evaluate((el) => el.classList.contains("scrolled")));
+      assert.ok(
+        await header.evaluate((el) => el.classList.contains("scrolled")),
+      );
       if (shots && [390, 1440].includes(width)) {
         await page.evaluate(() => scrollTo(0, 0));
         await page.screenshot({ path: `${shots}/${lang}-${width}-top.png` });
-        await page.screenshot({ path: `${shots}/${lang}-${width}-full.png`, fullPage: true });
+        await page.screenshot({
+          path: `${shots}/${lang}-${width}-full.png`,
+          fullPage: true,
+        });
       }
     }
   }
@@ -103,55 +182,54 @@ try {
   // Anchors are not hidden behind the sticky header.
   await page.locator('#navigation a[href="#services"]').click();
   await page.waitForFunction(
-    () => Math.abs(document.querySelector("#services").getBoundingClientRect().top - 100) < 4,
+    () =>
+      Math.abs(
+        document.querySelector("#services").getBoundingClientRect().top - 100,
+      ) < 4,
   );
   assert.equal(await page.evaluate(() => window.__intervals), 0);
   assert.equal(await page.locator(".story .num").innerText(), "3+years");
 
-  // Each solution offers Explore and Talk to an Expert.
-  const tabs = page.locator(".tabs button");
-  const expected = [
-    [1, 1],
-    [2, 1],
-    [3, 1],
-    [3, 5],
-  ];
-  for (let index = 0; index < 4; index++) {
-    await tabs.nth(index).click();
-    const panel = page.locator(".feature:visible");
-    assert.equal(await panel.count(), 1);
-    assert.equal(await tabs.nth(index).getAttribute("aria-pressed"), "true");
-    assert.equal(await panel.locator(".ctaPair a").count(), 2);
-    await panel.locator(".ctaPair .pill").click();
-    assert.deepEqual(
-      await page.evaluate(() => [
-        document.querySelector("#product").selectedIndex,
-        document.querySelector("#service").selectedIndex,
-      ]),
-      expected[index],
-    );
-    // Published solutions navigate to their page; the rest open the overview.
-    await panel.locator(".ctaPair .primary").click();
-    const published = ["**/en/solutions/revenue-cloud/", "**/en/solutions/nue/"];
-    if (index < published.length) {
-      await page.waitForURL(published[index]);
-      assert.equal(await page.locator("dialog[open]").count(), 0);
-      await page.goBack();
-      continue;
-    }
+  // A card is one click away from the destination, including its illustration.
+  const cards = page.locator(".sol-card");
+  for (const [index, path] of ["revenue-cloud", "nue"].entries()) {
+    await cards.nth(index).locator(".sol-art").click();
+    await page.waitForURL(`**/en/solutions/${path}/`);
+    await page.goBack();
+  }
+  for (const index of [2, 3]) {
+    await cards.nth(index).click();
     const dialog = page.locator("dialog");
-    assert.ok(await dialog.isVisible());
     assert.equal(
       await dialog.locator("h2").innerText(),
-      await panel.locator("h3").innerText(),
+      await cards.nth(index).locator("h3").innerText(),
     );
-    await page.locator("#service").evaluate((select) => (select.selectedIndex = 0));
     await dialog.locator("a").click();
-    assert.equal(
-      await page.locator("#service").evaluate((select) => select.selectedIndex),
-      expected[index][1],
+    assert.deepEqual(
+      await page.evaluate(() =>
+        ["product", "service"].map(
+          (id) => document.getElementById(id).selectedIndex,
+        ),
+      ),
+      [3, index === 2 ? 1 : 5],
     );
   }
+  await page.locator("#solution-toggle").click();
+  await page.locator("#solution-menu .nav-all").click();
+  assert.equal(new URL(page.url()).hash, "#solutions");
+  assert.ok(await page.locator("#solution-menu").isHidden());
+  await page.locator("#solution-toggle").click();
+  await page.locator(".sol-intro").click();
+  assert.ok(await page.locator("#solution-menu").isHidden());
+  // Direct links work across pages and from the partner logo.
+  await page.locator(".brandbar .nue").click();
+  await page.waitForURL("**/en/solutions/nue/");
+  await page.locator("#solution-toggle").hover();
+  await page.locator('#solution-menu [data-explore="2"]').click();
+  await page.waitForURL("**/en/#salesforce-cpq");
+  await page.locator("dialog[open]").waitFor();
+  await page.keyboard.press("Escape");
+  await page.goto(base + "/en/");
 
   // All Explore Revenue Cloud CTAs share the localized product page.
   const revenueCloud = page.locator('a[data-explore="0"]');
@@ -160,7 +238,6 @@ try {
   );
   assert.ok(destinations.length >= 4);
   assert.equal(new Set(destinations).size, 1);
-  await tabs.nth(2).click();
   await page.locator('.siteFooter a[data-explore="0"]').click();
   await page.waitForURL("**/en/solutions/revenue-cloud/");
   await page.goBack();
@@ -176,7 +253,12 @@ try {
   assert.match(await page.locator("dialog h2").innerText(), /Sales Cloud/);
   await page.keyboard.press("Escape");
   const careers = await page.locator("#careers a").getAttribute("href");
-  assert.equal(await page.locator(".siteFooter a", { hasText: "Careers" }).getAttribute("href"), careers);
+  assert.equal(
+    await page
+      .locator(".siteFooter a", { hasText: "Careers" })
+      .getAttribute("href"),
+    careers,
+  );
   assert.equal(
     await page.locator("[data-year]").innerText(),
     String(new Date().getFullYear()),
@@ -189,40 +271,48 @@ try {
       await page.locator("dialog h2").innerText(),
       await page.locator(".guide h3").nth(index).innerText(),
     );
-    assert.ok((await page.locator("dialog p").innerText()).length > 80);
+    assert.ok(
+      (await page.locator("dialog article > p").innerText()).length > 80,
+    );
     await page.keyboard.press("Escape");
   }
 
   // Language switch keeps the form and calculator state.
   await page.goto(base);
   await page.locator(".form input").first().fill("FirstChair test");
-  await tabs.first().click();
-  const slider = page.locator(".feature:visible input").first();
+  await cards.nth(2).click();
+  const slider = page.locator("dialog [data-scenario='2'] input").first();
+  const amount = page.locator("dialog [data-scenario='2'] .calc b").last();
+  const before = await amount.innerText();
   await slider.fill("50");
-  assert.match(
-    await page.locator(".feature:visible .calc").innerText(),
-    /\$6,300\.00/,
-  );
+  const after = await amount.innerText();
+  assert.notEqual(before, after);
+  await page.keyboard.press("Escape");
   await page.locator(".langs").click();
   await page.waitForURL("**/es/");
   assert.equal(await page.locator("html").getAttribute("lang"), "es");
   assert.match(await page.title(), /Consultoría/);
   assert.equal(
     await page.locator("link[rel=canonical]").getAttribute("href"),
-    await page.evaluate(() => document.querySelector("link[rel=canonical]").href),
+    await page.evaluate(
+      () => document.querySelector("link[rel=canonical]").href,
+    ),
   );
-  assert.match(await page.locator("link[rel=canonical]").getAttribute("href"), /\/es\/$/);
+  assert.match(
+    await page.locator("link[rel=canonical]").getAttribute("href"),
+    /\/es\/$/,
+  );
   assert.equal(
     await page.locator(".form input").first().inputValue(),
     "FirstChair test",
   );
-  assert.equal(await page.locator(".feature:visible input").first().inputValue(), "50");
-  assert.match(
-    await page.locator(".feature:visible .calc").innerText(),
-    /\$6,300\.00/,
-  );
-  await page.locator(".feature:visible .demohead button").click();
-  assert.equal(await page.locator(".feature:visible input").first().inputValue(), "25");
+  await cards.nth(2).click();
+  assert.equal(await slider.inputValue(), "50");
+  assert.equal(await amount.innerText(), after);
+  await page.locator("[data-scenario='2'] .demohead button").click();
+  assert.equal(await slider.inputValue(), "55");
+  assert.equal(await amount.innerText(), before);
+  await page.keyboard.press("Escape");
   await page.locator(".ticks button").nth(5).click();
   assert.match(await page.locator(".info").innerText(), /\$3,600\.00/);
   await page.locator(".svc").nth(2).click();
@@ -232,7 +322,10 @@ try {
     3,
   );
   await page.locator("[data-preview]").click();
-  assert.match(await page.locator("dialog p").innerText(), /FirstChair test/);
+  assert.match(
+    await page.locator("dialog article > p").innerText(),
+    /FirstChair test/,
+  );
   await page.keyboard.press("Escape");
 
   // Mobile menu: three links plus the contact CTA, keyboard and Escape support.
@@ -241,13 +334,23 @@ try {
   await menu.focus();
   await page.keyboard.press("Enter");
   assert.equal(await menu.getAttribute("aria-expanded"), "true");
-  assert.equal(await page.locator("#navigation a:visible").count(), 4);
+  assert.equal(
+    await page
+      .locator("#solution-toggle:visible, #navigation > a:visible")
+      .count(),
+    4,
+  );
   await page.keyboard.press("Escape");
   assert.equal(await menu.getAttribute("aria-expanded"), "false");
   assert.ok(await menu.evaluate((el) => el === document.activeElement));
   await menu.click();
   await page.locator('#navigation a[href="#resources"]').click();
   assert.equal(await menu.getAttribute("aria-expanded"), "false");
+
+  await menu.click();
+  await page.locator("#solution-toggle").click();
+  await page.locator('#solution-menu [data-explore="1"]').click();
+  await page.waitForURL("**/es/soluciones/nue/");
 
   // Keyboard focus is visible on header links.
   await page.setViewportSize({ width: 1280, height: 900 });
