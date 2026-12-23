@@ -78,7 +78,7 @@ export function solutions({ solutions: copy, cta }, lang) {
    <a class="pill" href="#contact">${cta} ${arrow}</a></div>
  </div></section>`;
 }
-export function processSection({ process, previous, next }) {
+export function processSection({ process, previous, next, solutions }, lang) {
   const current = 2;
   const { total } = order(scenarios[0].defaults);
   const rail = process.steps
@@ -102,5 +102,6 @@ export function processSection({ process, previous, next }) {
     <div class="stepControls"><button aria-label="${previous}">${icon(15)}</button><button aria-label="${next}">${arrow}</button></div>
    </div>
   </div>
+  <a class="qtc-home" href="${href("quoteToCash", lang)}">${solutions.overviewLink} ${arrow}</a>
  </div></section>`;
 }

@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "title": "Salesforce Quote-to-Cash Consulting | FirstChair",
+    "description": "Connect sales, billing and finance in Salesforce. Assess your quote-to-cash process, estimate manual work and plan your next steps with FirstChair."
+  },
+  "hero": {
+    "home": "Home",
+    "crumb": "Quote-to-Cash",
+    "crumbLabel": "Breadcrumb",
+    "tag": "Salesforce consulting services",
+    "title": "Salesforce",
+    "accent": "Quote-to-Cash",
+    "end": "Consulting",
+    "description": "Keep the price your customer signed all the way to the invoice. FirstChair connects sales, operations and finance across Salesforce, billing and your ERP.",
+    "start": "Assess your process",
+    "example": "One sale · USD",
+    "steps": [
+      ["Sales", "Quote approved"],
+      ["Operations", "Order confirmed"],
+      ["Finance", "Payment received"]
+    ],
+    "match": "Agreed price preserved",
+    "story": "See where the price can change",
+    "note": "Illustrative transaction"
+  },
+  "teams": {
+    "tag": "Quote-to-Cash explained",
+    "title": "Where does your team lose time?",
+    "description": "Quote-to-cash covers the work from configuring a sale and agreeing on a price to fulfilling the order, issuing the invoice and collecting payment. The same terms also guide changes and renewals.",
+    "problem": "What slows you down",
+    "fix": "What we would test first",
+    "items": [
+      [
+        "Sales",
+        "Reps wait for discount approvals",
+        "A rep sends a spreadsheet for approval. When quantities change, nobody knows which price the manager signed off on.",
+        "Change the quantity on an approved quote. Confirm which discounts carry over and which require a new approval."
+      ],
+      [
+        "Revenue Operations",
+        "A new plan needs three price lists",
+        "Sales, online checkout and billing use different product codes. A launch requires three separate updates.",
+        "Quote the same bundle through two channels. Check product IDs, eligible options and effective dates against one approved catalog."
+      ],
+      [
+        "Finance",
+        "The first invoice needs a credit memo",
+        "The accepted discount disappears when the order reaches the ERP. Finance learns about it when the customer calls.",
+        "Trace the signed line through the order and invoice. Compare the net amount and service dates before issuing the bill."
+      ],
+      [
+        "IT",
+        "A retry creates a second order",
+        "After a timeout, the connector resends a sale. Both orders reach fulfillment and the team has to cancel one manually.",
+        "Replay a test order with the same reference. Verify that the receiving system recognizes it and records a single transaction."
+      ]
+    ]
+  },
+  "flow": {
+    "tag": "Before and after",
+    "title": "Can a discount survive the trip to billing?",
+    "description": "A customer signs for 100 licenses at $240 each, with a 10% discount. Follow the same sale through two workflows and see where the invoice changes.",
+    "labels": ["Before · Manual", "After · Connected"],
+    "nodes": [
+      [
+        "Quote",
+        "Sales sends an approved spreadsheet.",
+        "Salesforce stores the approved net price."
+      ],
+      [
+        "Contract",
+        "A signed PDF sits in an inbox.",
+        "The agreement links to the approved quote."
+      ],
+      [
+        "ERP order",
+        "A clerk copies the list price without the discount.",
+        "The ERP receives the order line with its discount."
+      ],
+      [
+        "Invoice",
+        "Billing uses the higher order total.",
+        "Finance checks the invoice against the contract."
+      ]
+    ],
+    "delta": "Invoice variance",
+    "captions": [
+      "The customer is overcharged. Finance must correct the invoice before collection.",
+      "The invoice matches the signed amount. The payment can be applied to the same order."
+    ],
+    "note": "Illustrative example in USD, before tax. Both workflows assume one annual invoice.",
+    "calc": "Estimate your manual workload"
+  },
+  "quiz": {
+    "tag": "Quote-to-Cash maturity assessment",
+    "title": "What should you improve first?",
+    "description": "Answer eight questions about a typical sale. See which steps depend on manual work and get a short list of actions for your team. No email required.",
+    "logic": "How we set priorities",
+    "note": "Each answer describes a manual, partially connected or automated step. We list up to three manual steps first, then partially connected ones, in process order. This is a self-assessment, not a benchmark or an audit.",
+    "question": "Question",
+    "back": "Back",
+    "next": "Next",
+    "finish": "View priorities",
+    "restart": "Start over",
+    "edit": "Review answers",
+    "levels": ["Manual", "Partially connected", "Automated"],
+    "result": "Your process by stage",
+    "actions": "Recommended next steps",
+    "advanced": "Your team reports automation at every step. Test an exception, such as a backdated change, across sales and billing to check that the controls hold.",
+    "include": "Add these priorities to my inquiry",
+    "items": [
+      [
+        "Configuration",
+        "How do reps choose compatible products?",
+        "They check spreadsheets.",
+        "A catalog helps, but they check exceptions by hand.",
+        "The configurator enforces compatibility.",
+        "Test a bundle with an incompatible option and add a rule to prevent the sale."
+      ],
+      [
+        "Pricing",
+        "Where does the final quote price come from?",
+        "Reps calculate it manually.",
+        "A system calculates a base rate. Reps adjust it.",
+        "Rules apply the customer’s negotiated rates.",
+        "Compare a negotiated rate across two channels and choose one source for prices."
+      ],
+      [
+        "Approvals",
+        "How do you approve exceptions?",
+        "By email or chat.",
+        "A workflow starts the request. We follow up manually.",
+        "Rules route the request and record the decision.",
+        "Route discounts above an agreed threshold to a named approver and track turnaround."
+      ],
+      [
+        "Contracts",
+        "How do quote terms reach the contract?",
+        "We copy and paste terms.",
+        "Templates fill in some fields.",
+        "Approved lines and dates populate the agreement.",
+        "Generate a sample contract from an approved quote and verify renewal terms."
+      ],
+      [
+        "ERP integration",
+        "How does a signed deal become an order?",
+        "Someone retypes it in the ERP.",
+        "We import a file and fix errors.",
+        "An integration sends it and flags failed transfers.",
+        "Map one order line to the ERP and test how failed transfers are retried."
+      ],
+      [
+        "Billing",
+        "How do you generate invoices?",
+        "Finance creates each one manually.",
+        "A system drafts them. We recalculate adjustments.",
+        "Billing follows the approved schedule and terms.",
+        "Reconcile the first invoice with the contract before sending it."
+      ],
+      [
+        "Collections",
+        "How do you match payments with invoices?",
+        "We check bank records manually.",
+        "A file matches some payments.",
+        "The system applies payments and flags differences.",
+        "Test a partial payment and assign responsibility for the remaining balance."
+      ],
+      [
+        "Renewals",
+        "What triggers a renewal?",
+        "A calendar reminder or spreadsheet.",
+        "The CRM alerts us. We rebuild the quote.",
+        "The system drafts a renewal with current terms.",
+        "Create a renewal from the active contract and verify that amendments carry forward."
+      ]
+    ]
+  },
+  "calc": {
+    "tag": "Operational efficiency calculator",
+    "title": "How much time could your team reclaim?",
+    "description": "Use your own volumes and hands-on minutes. Count each task once and exclude time spent waiting for a reply.",
+    "fields": [
+      "Quotes per month",
+      "Minutes per quote",
+      "Invoices per month",
+      "Minutes per invoice",
+      "Cost per hour (USD)",
+      "Work automated"
+    ],
+    "reset": "Reset example",
+    "metrics": [
+      "Manual hours per month",
+      "Manual hours per year",
+      "Annual cost of manual work",
+      "Hours freed per year"
+    ],
+    "value": "Annual value of time freed",
+    "left": "Hours remaining per year",
+    "method": "See the calculation",
+    "formula": "Monthly hours = (quotes × minutes per quote + invoices × minutes per invoice) ÷ 60. Annual hours = monthly hours × 12. Multiply annual hours by the automation percentage, then by hourly cost. Only displayed figures are rounded.",
+    "note": "This estimates the value of available staff time. Actual cash savings depend on how you use that time and on software, implementation and support costs.",
+    "error": "Check the highlighted fields. Use whole transaction counts and up to two decimals for minutes and cost.",
+    "talk": "Discuss the estimate",
+    "free": "Time freed"
+  },
+  "paths": {
+    "tag": "Technology choices",
+    "title": "Which part of your process needs to change?",
+    "description": "Start with the problem you found. You may be able to fix one step in your existing system before considering a larger project.",
+    "items": [
+      [
+        "Salesforce Revenue Cloud",
+        "Connect product configuration, pricing, contracts and orders on Salesforce. Confirm the scope of Revenue Cloud Billing separately.",
+        "Explore Revenue Cloud"
+      ],
+      [
+        "Nue.io",
+        "Test a subscription that combines prepaid credits and metered usage. Check what happens when the customer changes plans mid-cycle.",
+        "Explore Nue.io"
+      ],
+      [
+        "Salesforce CPQ",
+        "Review approval delays, pricing rules and renewals in an existing Salesforce CPQ implementation.",
+        "Review Salesforce CPQ"
+      ],
+      [
+        "CPQ Migration",
+        "Compare staying on CPQ with moving to Revenue Cloud or Nue.io. Check existing contract values before switching.",
+        "Plan a migration"
+      ]
+    ]
+  },
+  "systems": {
+    "tag": "Architecture and integrations",
+    "title": "Which system owns each step?",
+    "description": "Your ERP can keep issuing invoices. First define where each record lives, what triggers a transfer and who resolves an exception. Here’s one possible setup.",
+    "headers": ["System", "Record or action", "Control to test"],
+    "rows": [
+      [
+        "Salesforce CRM",
+        "Sales accepts the opportunity and customer details.",
+        "Use one account ID across systems."
+      ],
+      [
+        "CPQ & e-signature",
+        "An approved quote generates the agreement for signature.",
+        "Keep the signed version and effective date."
+      ],
+      [
+        "Billing & tax",
+        "The order supplies quantities and prices. The tax service returns applicable tax.",
+        "Compare the subtotal and tax separately."
+      ],
+      [
+        "ERP & accounting",
+        "Finance posts the invoice and sends the accounting schedule for revenue recognition.",
+        "Reconcile invoice IDs and accounting periods."
+      ],
+      [
+        "Payments & portal",
+        "The payment provider reports settlement. The customer portal shows the updated balance.",
+        "Apply a partial payment once, even after a retry."
+      ]
+    ]
+  },
+  "method": {
+    "tag": "FirstChair delivery",
+    "title": "From one sample deal to a working process",
+    "description": "Our nearshore team works with your sales, operations, IT and finance leads. Together we define which steps to automate and where a person should still approve an exception.",
+    "items": [
+      [
+        "Discover",
+        "Walk through one anonymized quote, contract and invoice. Mark each repeated task and estimate the time involved.",
+        "Current process map"
+      ],
+      [
+        "Design",
+        "Choose a system and an owner for each record. Agree on the expected amount, dates and approval path.",
+        "Target architecture"
+      ],
+      [
+        "Configure",
+        "Build a pilot in a test environment with one product family and a pricing exception.",
+        "Working pilot"
+      ],
+      [
+        "Integrate and test",
+        "Send the order to billing, retry a failed request and reconcile the first invoice with Finance.",
+        "Test and reconciliation report"
+      ],
+      [
+        "Launch and refine",
+        "Train owners, monitor exceptions and compare turnaround time with the starting point.",
+        "Support and improvement plan"
+      ]
+    ],
+    "scope": "Scope the data migration, third-party licenses and changes to the ERP separately before committing to a rollout."
+  },
+  "proof": {
+    "tag": "Why FirstChair",
+    "title": "Sales and Finance test the same deal",
+    "text": "FirstChair has provided implementation teams for companies adopting Salesforce Revenue Cloud for more than three years. Our consultants work with sales and finance teams to configure pricing, test quotes and check that invoices reflect agreed terms.",
+    "link": "Find FirstChair on AppExchange",
+    "years": "years supporting Revenue Cloud implementations"
+  },
+  "faq": {
+    "tag": "Frequently asked questions",
+    "title": "Planning a Quote-to-Cash project",
+    "docs": "Official references",
+    "sources": [
+      "Salesforce · Quote-to-Cash",
+      "Salesforce · CPQ and Revenue Cloud",
+      "Nue.io · Billing and usage"
+    ],
+    "items": [
+      [
+        "What is the difference between CPQ and quote-to-cash?",
+        "CPQ covers product configuration, pricing and quoting. Quote-to-cash also covers the agreement, order, delivery, invoice and payment. For subscriptions, changes and renewals reuse those terms."
+      ],
+      [
+        "Where does order-to-cash fit?",
+        "Order-to-cash starts with an order. Quote-to-cash starts earlier, when a seller selects products, negotiates prices and requests approval."
+      ],
+      [
+        "Can we keep our current ERP?",
+        "Often, yes. Check which system calculates taxes, issues invoices and records payments. Then test the data exchange with an order, a correction and a payment."
+      ],
+      [
+        "Do we have to replace Salesforce CPQ?",
+        "No. Existing customers can continue using Salesforce CPQ under their agreements. If a single approval or integration causes the problem, test that change before evaluating migration."
+      ],
+      [
+        "How can we measure improvement?",
+        "Track approval time, manual minutes per transaction and the share of invoices corrected after issue. Compare similar products and billing periods before and after rollout."
+      ],
+      [
+        "What determines project cost and timeline?",
+        "The main factors are pricing complexity, the number of connected systems, contract history, migration scope and testing. Start with one product line and document exceptions before estimating a full rollout."
+      ]
+    ]
+  },
+  "lead": {
+    "tag": "Talk to an expert",
+    "title": "Which step would you fix first?",
+    "description": "Tell us where a deal slows down or where the numbers stop matching. We’ll help you choose a process to review with Sales and Finance. Leave out customer names and confidential terms.",
+    "subject": "FirstChair | Quote-to-Cash consulting",
+    "product": "Salesforce Quote-to-Cash Consulting",
+    "name": "Full name",
+    "email": "Business email",
+    "company": "Company",
+    "need": "What do you need?",
+    "choose": "Select an option",
+    "details": "Additional details (optional)",
+    "services": {
+      "review": "Process assessment",
+      "automation": "Automation and workload estimate",
+      "integration": "ERP and billing integration",
+      "platform": "Platform selection",
+      "team": "Implementation support"
+    },
+    "submit": "Open email draft",
+    "note": "Review and send the draft in your email app. This page does not send or store your inquiry.",
+    "summary": "Priorities (editable)"
+  }
+}

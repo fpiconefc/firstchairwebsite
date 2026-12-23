@@ -21,6 +21,12 @@ export const external = {
 };
 
 export const routes = {
+  quoteToCash: {
+    published: true,
+    en: "/en/solutions/quote-to-cash/",
+    es: "/es/soluciones/quote-to-cash/",
+    fallback: "#process",
+  },
   revenueCloud: {
     published: true,
     en: "/en/solutions/revenue-cloud/",

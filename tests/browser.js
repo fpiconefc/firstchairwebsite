@@ -1,3 +1,4 @@
+import { checkQtc } from "./qtc-browser.js";
 import { checkMigration } from "./migration-browser.js";
 import { checkCareers } from "./careers-browser.js";
 import { checkRevenue } from "./revenue-browser.js";
@@ -402,6 +403,7 @@ try {
   await checkNue(page, base, widths, shots);
   await checkCpq(page, base, widths, shots);
   await checkMigration(page, base, widths, shots);
+  await checkQtc(page, base, widths, shots);
   assert.deepEqual(errors, []);
   console.log(
     `Browser checks passed at ${widths.length} widths and in both languages.`,

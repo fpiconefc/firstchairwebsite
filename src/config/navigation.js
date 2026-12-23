@@ -21,6 +21,7 @@ export const footerColumns = [
   {
     key: "solutions",
     links: [
+      { key: "quoteToCash", route: "quoteToCash" },
       { key: "revenueCloud", route: "revenueCloud", explore: 0 },
       { key: "nue", route: "nue", explore: 1 },
       { key: "salesforceCpq", route: "salesforceCpq", explore: 2 },

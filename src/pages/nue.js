@@ -1,3 +1,4 @@
+import { processLink } from "../components/process-link.js";
 import { header, footer } from "../components/navigation.js";
 import {
   opening,
@@ -112,6 +113,7 @@ ${industries(n)}
 ${integrations(n)}
 ${comparison(c, n, lang)}
 ${services(n)}
+${processLink(c, lang, "nue")}
 ${questions(n)}
 ${inquiry(n)}
 </main>
