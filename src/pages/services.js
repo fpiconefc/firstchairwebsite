@@ -1,3 +1,4 @@
+import { staffContent, staffCopy } from "../components/staff.js";
 import { header, footer } from "../components/navigation.js";
 import {
   opening,
@@ -19,8 +20,10 @@ const escape = (s) =>
   s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 const json = (data) => JSON.stringify(data).replaceAll("<", "\\u003c");
 
-export function servicesPage(c, s, lang) {
-  const url = (key) => SITE_URL + routes.services[key];
+export function servicesPage(c, services, lang, staff) {
+  const page = staff ? "staffAugmentation" : "services";
+  const s = staff ? staffCopy(services,staff) : services;
+  const url = (key) => SITE_URL + routes[page][key];
   const canonical = url(lang),
     title = escape(s.meta.title),
     description = escape(s.meta.description);
@@ -57,7 +60,7 @@ export function servicesPage(c, s, lang) {
         isPartOf: { "@id": website },
         breadcrumb: { "@id": canonical + "#breadcrumb" },
         mainEntity: { "@id": canonical + "#service" },
-        dateModified: "2026-12-22",
+        dateModified: "2026-12-23",
       },
       {
         "@type": "Service",
@@ -68,7 +71,7 @@ export function servicesPage(c, s, lang) {
         url: canonical,
         description: s.meta.description,
         inLanguage: c.meta.locale,
-        hasOfferCatalog: {
+        hasOfferCatalog: staff ? undefined : {
           "@type": "OfferCatalog",
           name: s.models.title,
           itemListElement: MODELS.map((m) => ({
@@ -93,15 +96,25 @@ export function servicesPage(c, s, lang) {
           {
             "@type": "ListItem",
             position: 2,
+            name: services.hero.crumb,
+            item: SITE_URL + routes.services[lang],
+          },
+          ...(staff ? [{
+            "@type": "ListItem",
+            position: 3,
             name: s.hero.crumb,
             item: canonical,
-          },
+          }] : []),
         ],
       },
     ],
   };
   // Only the strings the browser needs to build results and summaries.
-  const copy = {
+  const copy = staff ? {
+    locale: c.meta.locale, names, team:s.team, lead:s.lead,
+    staff: {find:s.find,explore:s.explore}
+  } : {
+    staffUrl: routes.staffAugmentation[lang],
     locale: c.meta.locale,
     names,
     ideal: Object.fromEntries(MODELS.map((m) => [m, s.models.items[m].ideal])),
@@ -137,24 +150,25 @@ export function servicesPage(c, s, lang) {
 <link rel="stylesheet" href="/assets/revenue.css">
 <link rel="stylesheet" href="/assets/nue.css">
 <link rel="stylesheet" href="/assets/services.css">
+${staff ? '<link rel="stylesheet" href="/assets/staff.css">' : ""}
 <script type="application/ld+json">${json(schema)}</script>
 <script type="module" src="/assets/services.js"></script>
 </head><body>
 <div id="root"><a class="skip" href="#main">${c.skip}</a>
-${header(c, lang, "services")}
-<main class="rc nu sv" id="main" tabindex="-1">
-${opening(c, s, lang, names)}
-${models(c, s, names)}
-${finder(s, names)}
+${header(c, lang, page)}
+<main class="rc nu sv${staff ? " sa" : ""}" id="main" tabindex="-1">
+${staff ? staffContent(c,s,lang,names) : `${opening(c, s, lang, names)}
+${models(c, s, names, lang)}
+${finder(s, names, lang)}
 ${comparison(s, names)}
 ${teamBuilder(s, names)}
 ${nearshore(s)}
-${experience(c, s, lang)}
+${experience(c, s, lang)}`}
 ${evidence(c, s, lang)}
 ${questions(s)}
 ${contact(s, names)}
 </main>
-${footer(c, lang, "services")}
+${footer(c, lang, page)}
 <script type="application/json" id="sv-copy">${json(copy)}</script>
 </div></body></html>`;
 }

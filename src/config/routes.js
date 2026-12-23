@@ -51,6 +51,12 @@ export const routes = {
     es: "/es/soluciones/migracion-salesforce-cpq/",
     fallback: "#cpq-migration",
   },
+  staffAugmentation: {
+    published: true,
+    en: "/en/services/staff-augmentation/",
+    es: "/es/servicios/staff-augmentation/",
+    fallback: "#staff-augmentation",
+  },
   services: {
     published: true,
     en: "/en/services/",

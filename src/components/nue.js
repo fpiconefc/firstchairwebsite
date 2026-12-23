@@ -280,7 +280,7 @@ export function services(n, lang) {
     </article>`,
     )}</div>
     <p class="nu-nearshore">${icon(10)}<span>${v.nearshore}</span></p>
-    ${servicesLink(lang)}
+    ${servicesLink(lang, "nue")}
   </div></section>`;
 }
 

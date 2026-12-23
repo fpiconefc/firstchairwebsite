@@ -231,7 +231,8 @@ export function teamSummary(team, options, t, names, locale) {
     if (!r.count) return;
     const dedication =
       r.dedication === "tbd" ? t.tbd : `${r.dedication}%`;
-    lines.push(`- ${r.count} × ${t.roles[i]} (${dedication})`);
+    const extra = [r.level ? t.levels[r.level] : "", r.focus && r.focus !== "tbd" ? t.technologies[r.focus] : ""].filter(Boolean);
+    lines.push(`- ${r.count} × ${t.roles[i]} (${[dedication, ...extra].join(" · ")})`);
   });
   lines.push(
     `${t.people}: ${totals.people}` +

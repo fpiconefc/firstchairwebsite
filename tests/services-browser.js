@@ -345,9 +345,12 @@ export async function checkServices(page, base, widths, shots) {
     const lang = path.startsWith("/es/") ? "es" : "en";
     if (width < 1024) await $(".menu").click();
     await $("#services-toggle").click();
-    await $(`#services-menu a[href="${routes.services[lang]}${hash}"]`).click();
-    await page.waitForURL(`**${routes.services[lang]}${hash}`);
-    await belowHeader(hash.slice(1));
+    const staff = hash === "#staff-augmentation";
+    const destination = staff ? routes.staffAugmentation[lang] : routes.services[lang] + hash;
+    await $(`#services-menu a[href="${destination}"]`).click();
+    await page.waitForURL(`**${destination}`);
+    if (staff) assert.ok(await $(".sa .sv-hero").isVisible());
+    else await belowHeader(hash.slice(1));
     assert.equal(await $(".menu").getAttribute("aria-expanded"), "false");
   }
   await page.setViewportSize({ width: 1280, height: 900 });

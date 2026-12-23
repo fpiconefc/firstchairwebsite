@@ -1,3 +1,4 @@
+import { checkStaff } from "./staff-browser.js";
 import { checkQtc } from "./qtc-browser.js";
 import { checkMigration } from "./migration-browser.js";
 import { checkCareers } from "./careers-browser.js";
@@ -262,15 +263,15 @@ try {
   await page.waitForURL("**/en/solutions/revenue-cloud/");
   await page.goBack();
 
-  // Footer service links open the model's section on the Services page; old
+  // Staff Augmentation opens its dedicated page. Old
   // Home deep links still open the Home dialog. Cloud links open their detail.
   await page
-    .locator('.siteFooter a[href="/en/services/#staff-augmentation"]')
+    .locator('.siteFooter a[href="/en/services/staff-augmentation/"]')
     .click();
-  await page.waitForURL("**/en/services/#staff-augmentation");
+  await page.waitForURL("**/en/services/staff-augmentation/");
   await page.waitForFunction(
     () =>
-      document.querySelector("#staff-augmentation").getBoundingClientRect()
+      document.querySelector(".sa .sv-hero").getBoundingClientRect()
         .top >= document.querySelector(".site").getBoundingClientRect().bottom,
   );
   await page.goto(`${base}/en/#staff-augmentation`);
@@ -346,11 +347,11 @@ try {
   await page.keyboard.press("Escape");
   await page.locator(".ticks button").nth(5).click();
   assert.match(await page.locator(".info").innerText(), /\$3,600\.00/);
-  await page.locator(".svc").nth(2).click();
+  await page.locator(".svc").nth(1).click();
   await page.locator("dialog a").click();
   assert.equal(
     await page.locator("#service").evaluate((select) => select.selectedIndex),
-    3,
+    2,
   );
   await page.locator("[data-preview]").click();
   assert.match(
@@ -422,6 +423,7 @@ try {
   await checkMigration(page, base, widths, shots);
   await checkQtc(page, base, widths, shots);
   await checkServices(page, base, widths, shots);
+  await checkStaff(page, base, widths, shots);
   assert.deepEqual(errors, []);
   console.log(
     `Browser checks passed at ${widths.length} widths and in both languages.`,

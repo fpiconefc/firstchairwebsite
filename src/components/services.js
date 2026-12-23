@@ -7,11 +7,11 @@ export function services(copy, lang) {
   const cards = copy.items
     .map(
       (item, i) => `
-  <button class="svc" id="${serviceIds[i]}" data-service="${i + 1}">
+  <${i === 2 ? `a href="${href("staffAugmentation", lang)}"` : "button"} class="svc" id="${serviceIds[i]}" data-service="${i + 1}">
    ${sculpt(i)}<h3>${item.name}</h3><p>${item.summary}</p>
    <span class="link">${copy.details}${arrow}</span>
    <template>${item.detail}</template>
-  </button>`,
+  </${i === 2 ? "a" : "button"}>`,
     )
     .join("");
   return `<section id="services" class="skyPanel"><div class="wrap pad">

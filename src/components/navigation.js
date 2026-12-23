@@ -64,7 +64,7 @@ function servicesMenu(copy, lang) {
   const modelIcons = [icon(0), icon(2), icon(19), icon(20)];
   const toolIcons = [icon(21), icon(17), icon(11)];
   const entries = models.map((link, i) =>
-    entry(index + link.hash, "", modelIcons[i], copy.footer.links[link.key], m.hints[i]),
+    entry(destination(link, lang, "").target, "", modelIcons[i], copy.footer.links[link.key], m.hints[i]),
   );
   const tools = serviceTools.map(
     (tool, i) =>

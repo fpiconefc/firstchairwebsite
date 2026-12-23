@@ -1,6 +1,6 @@
 import { mountHeader } from "./header.js";
 import { mountHero } from "./hero.js";
-import { mountContact } from "./contact.js";
+import { mountContact, showDialog } from "./contact.js";
 import { createState, mountSolutions } from "./solutions.js";
 
 const state = createState();
@@ -25,8 +25,7 @@ function mount() {
       const target = document.querySelector(link.hash);
       if (!target) return;
       event.preventDefault();
-      target.click();
-    };
+      target.click();    };
   document.querySelector("[data-year]").textContent = new Date().getFullYear();
   document.querySelector(".langs").onclick = changeLanguage;
 }
@@ -84,6 +83,8 @@ if (location.hash) {
   const target = document.getElementById(location.hash.slice(1));
   if (target?.matches('.minor button, .sol-card[href^="#"], .svc')) {
     target.focus({ preventScroll: true });
-    target.click();
+    if (target.matches("a.svc")) {
+      showDialog(target.querySelector("h3").textContent, target.querySelector("template").content.textContent, target);
+    } else target.click();
   }
 }

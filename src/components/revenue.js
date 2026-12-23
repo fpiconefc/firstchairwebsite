@@ -200,7 +200,7 @@ export function consulting(c, r, lang) {
     )}</div>
     <a class="rc-text" href="${href("cpqMigration", lang)}" data-explore="3">${lang === "es" ? "Planifica tu migración de Salesforce CPQ" : "Plan your Salesforce CPQ migration"} ${arrow}</a>
     <a class="rc-text" href="${href("salesforceCpq", lang)}" data-explore="2">${h.cpqLink} ${arrow}</a>
-    ${servicesLink(lang)}
+    ${servicesLink(lang, "revenueCloud")}
   </section>
   <section class="rc-ice" id="experience"><div class="wrap rc-block rc-duo">
     <div class="rc-years">${wave(2)}<b>${c.experience.value}</b><strong>${h.years}</strong></div>
