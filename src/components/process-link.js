@@ -27,10 +27,17 @@ export function processLink(c, lang, page) {
 
 // Contextual link from a solution page's commercial section to the
 // engagement model comparison on the Services page.
-export function servicesLink(lang) {
+export function servicesLink(lang, platform) {
+  const action = {
+    revenueCloud: ["Request Revenue Cloud specialists", "Solicita especialistas en Revenue Cloud"],
+    nue: ["Request Nue.io consultants", "Solicita consultores de Nue.io"],
+    salesforceCpq: ["Request Salesforce CPQ specialists", "Solicita especialistas en Salesforce CPQ"],
+    cpqMigration: ["Extend your migration team", "Amplía tu equipo de migración"],
+    quoteToCash: ["Build your Quote-to-Cash team", "Arma tu equipo de Quote-to-Cash"],
+  }[platform][lang === "es" ? 1 : 0];
   const label =
     lang === "es"
       ? "Compara las modalidades de trabajo con FirstChair"
       : "Compare FirstChair engagement models";
-  return `<a class="rc-text" href="${href("services", lang)}#comparison" data-services-link>${label} ${arrow}</a>`;
+  return `<a class="rc-text" href="${href("services", lang)}#comparison" data-services-link>${label} ${arrow}</a><div><a class="rc-text" href="${href("staffAugmentation", lang)}#focus-${platform}">${action} ${arrow}</a></div>`;
 }

@@ -8,7 +8,6 @@ import {
   MODELS,
   ANCHORS,
   QUESTIONS,
-  ROLES,
   EXAMPLE_TEAM,
   MAX_PEOPLE,
   DEFAULT_COMPARE,
@@ -39,7 +38,7 @@ let lifecycle, lang, copy, message, modelField;
 const sent = new Set();
 
 function track(event, fields = {}) {
-  const detail = { event, page: "services", language: lang, ...fields };
+  const detail = { event, page: copy.staff ? "staff-augmentation" : "services", language: lang, ...fields };
   window.dispatchEvent(new CustomEvent("firstchair:analytics", { detail }));
   window.dataLayer?.push(detail);
 }
@@ -87,7 +86,7 @@ function mountFinder() {
   form.hidden = false;
   const link = (m) => {
     const a = document.createElement("a");
-    a.href = "#" + ANCHORS[m];
+    a.href = m === "staffAugmentation" ? copy.staffUrl : "#" + ANCHORS[m];
     a.textContent = copy.names[m];
     return a;
   };
@@ -132,6 +131,8 @@ function mountFinder() {
     alt.replaceChildren(link(r.alternative), " — " + copy.ideal[r.alternative]);
     one("[data-change]", result).textContent = f.changes[r.alternative];
     add.textContent = state.blocks.finder ? f.update : f.add;
+    const roles = one("[data-staff-roles]", result);
+    roles.hidden = !(clear && r.primary === "staffAugmentation");
     return r;
   }
   function show(focus) {
@@ -249,13 +250,14 @@ function mountComparison() {
 }
 
 // ---- Team Builder ------------------------------------------------------------------
-const counts = () => ROLES.map((_, i) => one(`#sv-count-${i}`));
-const dedications = () => ROLES.map((_, i) => one(`#sv-ded-${i}`));
+const counts = () => copy.team.roles.map((_, i) => one(`#sv-count-${i}`));
+const dedications = () => copy.team.roles.map((_, i) => one(`#sv-ded-${i}`));
 function readTeam() {
   const parsed = counts().map((input) => parseCount(input.value));
   const team = parsed.map((p, i) => ({
     count: p.value ?? 0,
     dedication: dedications()[i].value,
+    ...(copy.staff ? {level: Number(one("#sa-level-"+i).value),focus: one("#sa-focus-"+i).value} : {}),
   }));
   return { parsed, team, valid: parsed.every((p) => !p.error) };
 }
@@ -269,7 +271,7 @@ function teamText() {
   if (!valid || !teamTotals(team).people) return "";
   return teamSummary(team, teamOptions(), copy.team, copy.names, copy.locale);
 }
-function mountTeam() {
+function mountTeam(extension) {
   const t = copy.team,
     box = one(".sv-team"),
     form = one("#sv-team"),
@@ -289,6 +291,7 @@ function mountTeam() {
       one('[data-step="-1"]', row).disabled = !p.error && p.value === 0;
       one('[data-step="1"]', row).disabled = !p.error && p.value >= MAX_PEOPLE;
     });
+    extension?.rows(team, parsed);
     const totals = teamTotals(team);
     one("[data-people]", summary).textContent = totals.people;
     one("[data-fte]", summary).textContent =
@@ -344,22 +347,26 @@ function mountTeam() {
     state.touched = true;
     render();
     // Keep focus on a usable control when a button reaches its limit.
-    if (step.disabled) input.focus();
+    if (step.disabled && input.offsetParent) input.focus();
   });
   one("[data-example]", form).addEventListener("click", () => {
-    counts().forEach((input, i) => (input.value = EXAMPLE_TEAM[i]));
-    dedications().forEach((select) => (select.value = "100"));
+    if (extension) extension.example();
+    else {
+      counts().forEach((input, i) => (input.value = EXAMPLE_TEAM[i]));
+      dedications().forEach((select) => (select.value = "100"));
+    }
     state.touched = true;
     status.textContent = "";
     render();
   });
   one("[data-reset]", form).addEventListener("click", () => {
     form.reset();
+    extension?.reset();
     status.textContent = "";
     render();
   });
   one("[data-edit]", summary).addEventListener("click", () =>
-    counts()[0].focus(),
+    (extension ? extension.edit() : counts()[0].focus()),
   );
   request.addEventListener("click", () => {
     const { team, valid, parsed } = readTeam();
@@ -373,14 +380,19 @@ function mountTeam() {
       return;
     }
     const options = teamOptions();
-    addBlock("team", teamText());
+    if (extension) {
+      if (!extension.transfer(team, options, teamText())) return;
+      once("contact_form_started");
+      state.blocks.team = teamText();
+    } else addBlock("team", teamText());
     // Keep a model only when the visitor chose one; never infer it.
     if (options.model) modelField.value = options.model;
-    if (options.technology !== "tbd")
+    if (!extension && options.technology !== "tbd")
       one("#sv-technology").value = options.technology;
     request.textContent = t.update;
     status.textContent = t.added;
     track("services_summary_added", { source: "team" });
+    if (extension) extension.contact();
   });
   render();
 }
@@ -444,11 +456,12 @@ function mountContact() {
       return;
     }
     invalid.hidden = true;
-    track("email_draft_requested", { source: "services" });
+    track("email_draft_requested", { source: copy.staff ? "staff-augmentation" : "services" });
     location.href = `${form.getAttribute("action")}?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(compose(form))}`;
   });
 }
 
+let staffTools;
 function mount() {
   lifecycle?.abort();
   lifecycle = new AbortController();
@@ -463,10 +476,18 @@ function mount() {
     (e) => switchLanguage(e, lifecycle.signal, mount),
     { signal: lifecycle.signal },
   );
-  translateBlocks();
-  mountFinder();
-  mountComparison();
-  mountTeam();
+  if (copy.staff) {
+    const extension = staffTools({copy, state, track, signal: lifecycle.signal});
+    mountTeam(extension);
+  } else {
+    translateBlocks();
+    mountFinder();
+    mountComparison();
+    mountTeam();
+  }
   mountContact();
+}
+if (document.querySelector(".sa")) {
+  ({staffTools} = await import("./staff.js"));
 }
 mount();

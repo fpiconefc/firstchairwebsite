@@ -33,7 +33,7 @@ export const footerColumns = [
   },
   {
     key: "services",
-    // Index first, then each model's section on the Services page. Old Home
+    // Index first, then the dedicated page or the model's section. Old Home
     // deep links (/en/#staff-augmentation) still open the Home dialogs.
     links: [
       { key: "servicesIndex", route: "services" },
@@ -45,8 +45,7 @@ export const footerColumns = [
       },
       {
         key: "staffAugmentation",
-        route: "services",
-        hash: "#staff-augmentation",
+        route: "staffAugmentation",
       },
       { key: "managedServices", route: "services", hash: "#managed-services" },
     ],

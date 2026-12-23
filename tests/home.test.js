@@ -104,7 +104,7 @@ test("header has two dropdowns and one link, centered, with no removed pages", (
     const targets = [...services.matchAll(/<a[^>]* href="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(targets, [
       index,
-      ...["implementation", "project-augmentation", "staff-augmentation", "managed-services"].map((id) => index + "#" + id),
+      ...["implementation", "project-augmentation", "staff-augmentation", "managed-services"].map((id) => id==="staff-augmentation" ? href("staffAugmentation",lang) : index + "#" + id),
       ...["finder", "comparison", "team-builder"].map((id) => index + "#" + id),
       index + "#contact",
     ]);
@@ -193,7 +193,7 @@ test("footer renders configured links and hides unpublished pages", () => {
     assert.deepEqual(
       [...services.matchAll(/<a ([^>]*)>/g)].map((m) => m[1]),
       ["", "#implementation", "#project-augmentation", "#staff-augmentation", "#managed-services"].map(
-        (hash) => `href="${index}${hash}"`,
+        (hash) => `href="${hash==="#staff-augmentation"?href("staffAugmentation",lang):index+hash}"`,
       ),
     );
     for (const key of ["privacy", "terms", "accessibility"])

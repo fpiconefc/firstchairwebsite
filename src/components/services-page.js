@@ -7,20 +7,19 @@ import {
   MODELS,
   ANCHORS,
   QUESTIONS,
-  ROLES,
   DEDICATIONS,
   fill,
 } from "../client/services-model.js";
 
 const each = (items, render) => items.map(render).join("");
-const head = (s, id) =>
+export const head = (s, id) =>
   `<div class="nu-section-head"><div class="tag">${s.tag}</div><h2${id ? ` id="${id}"` : ""}>${s.title}</h2>${s.description ? `<p>${s.description}</p>` : ""}</div>`;
 const modelIcons = [0, 2, 19, 20];
 const symbol = (model) => icon(modelIcons[MODELS.indexOf(model)]);
 export const modelNames = (c) =>
   Object.fromEntries(MODELS.map((m) => [m, c.footer.links[m]]));
 
-const waves = `<svg class="sv-waves" viewBox="0 0 850 640" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">${Array.from({ length: 22 }, (_, i) => `<path d="M0 ${430 + i * 9} C260 ${620 + i * 4} 520 ${10 + i * 20} 880 ${150 + i * 7}"/>`).join("")}</svg>`;
+export const waves = `<svg class="sv-waves" viewBox="0 0 850 640" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">${Array.from({ length: 22 }, (_, i) => `<path d="M0 ${430 + i * 9} C260 ${620 + i * 4} 520 ${10 + i * 20} 880 ${150 + i * 7}"/>`).join("")}</svg>`;
 
 export function opening(c, s, lang, names) {
   const h = s.hero,
@@ -46,7 +45,7 @@ export function opening(c, s, lang, names) {
  </div></section>`;
 }
 
-export function models(c, s, names) {
+export function models(c, s, names, lang) {
   const m = s.models,
     l = m.labels;
   const cards = each(MODELS, (key) => {
@@ -62,6 +61,7 @@ export function models(c, s, names) {
   </div>
   <div class="sv-example"><h4>${l.example}</h4><p>${x.example}</p></div>
   <a class="pill" href="#contact" data-model="${key}">${fill(l.ask, { model: names[key] })} ${arrow}</a>
+  ${key === "staffAugmentation" ? `<div><a class="rc-text" href="${href(key, lang)}">${lang === "es" ? "Explora los perfiles Salesforce" : "Explore Salesforce roles"} ${arrow}</a></div>` : ""}
  </article>`;
   });
   return `<section id="models" class="wrap rc-block">${head(m)}
@@ -69,7 +69,7 @@ export function models(c, s, names) {
  <div class="sv-models">${cards}</div></section>`;
 }
 
-export function finder(s, names) {
+export function finder(s, names, lang) {
   const f = s.finder;
   const guide = `<table class="sv-guide"><caption class="nu-sr">${f.guideTitle}</caption>
  <thead><tr>${each(f.guideHead, (t) => `<th scope="col">${t}</th>`)}</tr></thead>
@@ -101,6 +101,7 @@ export function finder(s, names) {
   </div>
   <div data-tie hidden><h4>${f.tieQuestion}</h4><p data-tiebreak></p></div>
   <div class="sv-actions">
+   <a data-staff-roles hidden class="rc-text" href="${href("staffAugmentation", lang)}">${lang === "es" ? "Explora perfiles" : "Explore roles"} ${arrow}</a>
    <a href="#comparison" class="rc-outline" data-compare>${icon(17)} ${f.compare}</a>
    <button type="button" class="pill" data-add>${f.add}</button>
   </div>
@@ -141,8 +142,8 @@ export function teamBuilder(s, names) {
   const select = (id, label, options, value) =>
     `<label>${label}<select id="${id}">${each(Object.entries(options), ([v, text]) => `<option value="${v}"${v === value ? " selected" : ""}>${text}</option>`)}</select></label>`;
   const roles = each(
-    ROLES,
-    (_, i) => `<div class="sv-role">
+    t.roles,
+    (_, i) => `<div class="sv-role" data-index="${i}">
    <div class="sv-role-name"><strong id="sv-role-${i}">${t.roles[i]}</strong><small>${t.hints[i]}</small></div>
    <div class="sv-qty" role="group" aria-labelledby="sv-role-${i}">
     <button type="button" data-step="-1" aria-label="${fill(t.less, { role: t.roles[i] })}" aria-controls="sv-count-${i}">−</button>
@@ -150,22 +151,26 @@ export function teamBuilder(s, names) {
     <button type="button" data-step="1" aria-label="${fill(t.more, { role: t.roles[i] })}" aria-controls="sv-count-${i}">+</button>
    </div>
    <label class="sv-ded"><span class="nu-sr">${t.dedication} · ${t.roles[i]}</span><select id="sv-ded-${i}">${each(DEDICATIONS, (d) => `<option value="${d}"${d === "100" ? " selected" : ""}>${d === "tbd" ? t.tbd : d + "%"}</option>`)}</select></label>
+   ${s.roles ? `<div class="sa-config">
+   ${select("sa-level-"+i,t.level,t.levels,"0")}
+   ${select("sa-focus-"+i,t.focus,t.technologies,"tbd")}</div>`:""}
    <p class="sv-error" id="sv-count-error-${i}" hidden></p>
   </div>`,
   );
   return `<section id="team-builder"><div class="wrap rc-block">${head(t)}
- <noscript><p class="sv-note">${t.noscript}</p><ul class="sv-role-list">${each(ROLES, (_, i) => `<li><strong>${t.roles[i]}</strong> — ${t.hints[i]}</li>`)}</ul><a class="rc-text" href="#contact">${t.general} ${arrow}</a></noscript>
+ <noscript><p class="sv-note">${t.noscript}</p><ul class="sv-role-list">${each(t.roles, (_, i) => `<li><strong>${t.roles[i]}</strong> — ${t.hints[i]}</li>`)}</ul><a class="rc-text" href="#contact">${t.general} ${arrow}</a></noscript>
  <div class="sv-team" hidden>
  <form id="sv-team" novalidate>
   <div class="sv-team-tools"><button type="button" class="rc-outline" data-example>${icon(19)} ${t.example}</button><button type="button" class="rc-text" data-reset>${icon(7)} ${t.reset}</button><p>${t.exampleHint}</p></div>
   <fieldset class="sv-roles"><legend>${t.profiles}</legend>
    <div class="sv-roles-head" aria-hidden="true"><span></span><span>${t.quantity}</span><span>${t.dedication}</span></div>
    ${roles}
+   ${s.roles ? `<label class="sa-insert"><span>${t.show}</span><select id="sa-insert"><option value="">${t.choose}</option>${each(t.roles,(role,i)=>`<option value="${i}">${role}</option>`)}</select></label>`:""}
   </fieldset>
   <fieldset class="sv-team-options"><legend>${t.options}</legend>
    ${select("sv-team-technology", t.technology, t.technologies, "tbd")}
    ${select("sv-team-duration", t.duration, t.durations, "tbd")}
-   ${select("sv-team-model", t.model, { "": t.decide, ...names }, "")}
+   ${s.roles ? '<input type="hidden" id="sv-team-model" value="staffAugmentation">' : select("sv-team-model", t.model, { "": t.decide, ...names }, "")}
   </fieldset>
  </form>
  <aside class="sv-team-summary" aria-labelledby="sv-team-title">
@@ -238,8 +243,14 @@ export function contact(s, names) {
   <label class="nu-wide">${l.name}<input name="name" id="sv-name" autocomplete="name" required maxlength="120" pattern=".*\\S.*"></label>
   <label class="nu-wide">${l.email}<input name="email" id="sv-email" type="email" autocomplete="email" required maxlength="160"></label>
   <label class="nu-wide">${l.company}<input name="company" id="sv-company" autocomplete="organization" required maxlength="100" pattern=".*\\S.*"></label>
-  <label class="nu-wide">${l.model}<select name="model" id="sv-model"><option value="help">${l.help}</option>${each(MODELS, (m) => `<option value="${m}">${names[m]}</option>`)}</select></label>
+  ${s.roles ? `<input id="sv-model" type="hidden" value="staffAugmentation">
+  <label class="nu-wide">${l.role}<select id="sa-profile" name="role"><option value="">${t.tbd}</option>${each(t.roles,(r,i)=>`<option value="${i}">${r}</option>`)}<option value="multi">${l.multi}</option></select></label>
+  <label>${t.level}<select id="sa-rank" name="level">${each(t.levels,(r,i)=>`<option value="${i}">${r}</option>`)}</select></label>
+  <label>${l.amount}<input id="sa-people" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="${t.tbd}"></label>
+  <label class="nu-wide">${t.duration}<select id="sa-duration" name="duration">${each(Object.entries(t.durations),([v,r])=>`<option value="${v}">${r}</option>`)}</select></label>` :
+  `<label class="nu-wide">${l.model}<select name="model" id="sv-model"><option value="help">${l.help}</option>${each(MODELS, (m) => `<option value="${m}">${names[m]}</option>`)}</select></label>`}
   <label class="nu-wide">${l.technology}<select name="technology" id="sv-technology">${each(Object.entries(t.technologies), ([v, text]) => `<option value="${v}">${text}</option>`)}</select></label>
+  ${s.roles ? `<label class="nu-wide" hidden id="sa-block">${l.config}<textarea id="sa-summary" name="team" rows="6"></textarea></label><button class="rc-text" type="button" id="sa-remove" hidden>${l.clear}</button>` : ""}
   <label class="nu-wide">${l.message}<textarea name="message" id="sv-message" rows="8" maxlength="3000" aria-describedby="sv-message-hint"></textarea></label>
   <small id="sv-message-hint">${l.messageHint}</small>
   <p class="sv-error" role="alert" data-invalid hidden>${l.invalid}</p>

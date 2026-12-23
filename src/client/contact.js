@@ -36,7 +36,7 @@ export function mountContact() {
   document
     .querySelectorAll("a[data-product]")
     .forEach((link) => (link.onclick = () => choose(link)));
-  document.querySelectorAll(".svc,.minor button,.guide").forEach((button) => {
+  document.querySelectorAll("button.svc,.minor button,.guide").forEach((button) => {
     button.onclick = () =>
       showDialog(
         (button.querySelector("h3") ?? button).textContent.trim(),

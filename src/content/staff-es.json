@@ -1,0 +1,398 @@
+{
+  "meta": {
+    "title": "Staff Augmentation Salesforce nearshore · FirstChair",
+    "description": "Incorpora desarrolladores, arquitectos y consultores Salesforce de Latinoamérica. Explora los perfiles y solicita especialistas para tu equipo.",
+    "serviceType": "Staff augmentation de Salesforce"
+  },
+  "hero": {
+    "crumb": "Staff Augmentation",
+    "tag": "Staff augmentation de Salesforce",
+    "title": "Desarrolladores y consultores Salesforce nearshore",
+    "accent": "Salesforce",
+    "description": "Suma especialistas Salesforce de Latinoamérica a tus sprints. Tu equipo define las prioridades, gestiona el backlog y decide qué pasa a producción.",
+    "start": "Explora perfiles Salesforce",
+    "teams": [
+      "Tu equipo",
+      "FirstChair"
+    ],
+    "example": "Sprint de ejemplo",
+    "sample": [
+      "Product Owner",
+      "Project Manager",
+      "Líder de negocio"
+    ],
+    "shared": [
+      "Un backlog",
+      "Revisiones conjuntas",
+      "Tus entregas"
+    ],
+    "go": "Encuentra tu perfil",
+    "task": "Elige un especialista para ver su aporte.",
+    "tasks": [
+      "Desarrolla la integración que envía el pedido aprobado al ERP.",
+      "Define qué sistema controla cada campo del pedido.",
+      "Configura cómo llega al pedido el precio negociado."
+    ]
+  },
+  "fit": {
+    "tag": "Cuándo ampliar tu equipo",
+    "title": "¿Dónde necesita apoyo tu equipo?",
+    "description": "Con staff augmentation, FirstChair aporta especialistas que trabajan bajo tu dirección. Tú asignas tareas, revisas los cambios y respondes por el resultado del proyecto.",
+    "items": [
+      [
+        "Tareas acumuladas",
+        "Suma un desarrollador para resolver tareas de integración bajo la dirección de tu líder."
+      ],
+      [
+        "Conocimiento específico",
+        "Incorpora un consultor para modelar suscripciones o revisar reglas de descuento."
+      ],
+      [
+        "Una entrega cercana",
+        "Asigna a un especialista en QA las pruebas de cotización, pedido y factura antes del lanzamiento."
+      ],
+      [
+        "Refuerzo temporal",
+        "Refuerza al equipo durante el lanzamiento de un producto nuevo."
+      ]
+    ],
+    "other": "¿Prefieres delegar una entrega completa?",
+    "link": "Conoce Project Augmentation"
+  },
+  "explore": {
+    "tag": "Explorador de perfiles",
+    "title": "¿Qué perfil encaja con tu proyecto?",
+    "description": "Explora responsabilidades y ejemplos de entregables. Puedes consultar por estos perfiles. La disponibilidad se confirma en cada caso.",
+    "select": "Elige un perfil",
+    "skills": "Conocimientos clave",
+    "output": "Ejemplos de entregables",
+    "with": "Colabora con",
+    "add": "Agregar a mi equipo",
+    "ask": "Solicitar este perfil",
+    "help": "Ayúdame a elegir",
+    "view": "Ver mi equipo",
+    "added": "Se agregó a tu equipo",
+    "max": "Revisa la cantidad en tu equipo antes de agregar más."
+  },
+  "tech": {
+    "tag": "Especialización técnica",
+    "title": "Perfiles para tu entorno Salesforce",
+    "items": [
+      [
+        "Salesforce Revenue Cloud",
+        "Configura catálogos, precios y el paso de la cotización al pedido y la facturación."
+      ],
+      [
+        "Nue.io",
+        "Contrasta suscripciones, créditos prepagados y consumo con la primera factura."
+      ],
+      [
+        "Salesforce CPQ",
+        "Mantén reglas de producto, descuentos, modificaciones y renovaciones."
+      ],
+      [
+        "Salesforce Platform",
+        "Desarrolla en Apex, Lightning Web Components y Flow. Conecta APIs externas."
+      ],
+      [
+        "Sales Cloud",
+        "Mejora etapas de oportunidades, pronósticos y datos para cotizar."
+      ],
+      [
+        "Experience Cloud",
+        "Diseña accesos y recorridos de autoservicio para clientes y partners."
+      ],
+      [
+        "Agentforce",
+        "Define acciones del agente, permisos y derivaciones a una persona."
+      ]
+    ],
+    "migration": "¿Estás planificando una migración de CPQ?",
+    "process": "Conoce Quote-to-Cash"
+  },
+  "steps": {
+    "tag": "Cómo funciona",
+    "title": "De la solicitud al próximo sprint",
+    "description": "Usa este plan de incorporación para acordar el alcance y las expectativas con FirstChair.",
+    "items": [
+      [
+        "Define la necesidad",
+        "Comparte una tarea, la plataforma y las decisiones que delegarías en el especialista."
+      ],
+      [
+        "Revisa perfiles",
+        "Contrasta experiencia en proyectos, idiomas y disponibilidad con tus necesidades."
+      ],
+      [
+        "Conoce al especialista",
+        "Conversen sobre una tarea típica, cómo la resolvería y cómo revisarían el trabajo."
+      ],
+      [
+        "Prepara los accesos",
+        "Acuerden entornos, permisos mínimos, revisiones y una primera tarea con criterios de aceptación."
+      ],
+      [
+        "Evalúa y ajusta",
+        "Revisen los avances. Evalúen cambios de dedicación o de perfil según evolucione el trabajo."
+      ]
+    ]
+  },
+  "near": {
+    "tag": "Por qué nearshore",
+    "title": "Organiza una jornada compartida",
+    "map": "Colaboración en las Américas",
+    "items": [
+      [
+        "Horario de trabajo",
+        "Acuerda horarios comunes para reuniones, revisiones y entregas antes de elegir un perfil."
+      ],
+      [
+        "Comunicación",
+        "Define el idioma de trabajo y el canal para resolver consultas urgentes."
+      ],
+      [
+        "Capacidad",
+        "Revisa la dedicación según la carga de trabajo, el acuerdo y la disponibilidad."
+      ],
+      [
+        "Entregas",
+        "Mantén tus herramientas, revisiones de código y aprobaciones."
+      ]
+    ]
+  },
+  "faq": {
+    "tag": "Preguntas frecuentes",
+    "title": "Cómo incorporar especialistas Salesforce",
+    "items": [
+      [
+        "¿Qué es el staff augmentation de Salesforce?",
+        "Un especialista externo se suma a tu equipo durante un período y con una dedicación acordados. Tu líder asigna las tareas y revisa el trabajo con tu proceso habitual."
+      ],
+      [
+        "¿Quién dirige a los especialistas?",
+        "Tu líder define las prioridades diarias, los criterios de aceptación y las entregas. Acuerda con FirstChair quién gestiona el seguimiento y los problemas."
+      ],
+      [
+        "¿Qué perfiles puedo solicitar?",
+        "Puedes indicar necesidades de desarrollo, administración, arquitectura, análisis, consultoría, pruebas o gestión de proyectos. Incluye una tarea de ejemplo."
+      ],
+      [
+        "¿Puedo solicitar un especialista en Revenue Cloud o CPQ?",
+        "Sí. Indica el producto y si buscas experiencia en configuración, precios, integraciones o migración. Los dos productos tienen requisitos de implementación distintos."
+      ],
+      [
+        "¿Qué determina el costo?",
+        "El costo depende de la experiencia, la especialización, la dedicación y la duración. Una tarea de ejemplo y el horario esperado ayudan a preparar una propuesta."
+      ],
+      [
+        "¿Puedo incorporar un desarrollador a tiempo parcial?",
+        "Puedes solicitar dedicación parcial. Confirma la disponibilidad y las horas de reuniones y revisiones antes de acordar una fecha de inicio."
+      ],
+      [
+        "¿Qué pasa si el perfil no encaja?",
+        "Comparte ejemplos con tu contacto en FirstChair y revisen las expectativas. Acuerden ajustes o un proceso de reemplazo según las condiciones del servicio."
+      ],
+      [
+        "¿En qué se diferencia de Project Augmentation?",
+        "Con Staff Augmentation gestionas las tareas del especialista. Con Project Augmentation delegas una entrega definida a FirstChair y acuerdas criterios de aceptación."
+      ],
+      [
+        "¿Pueden trabajar con nuestro partner de implementación?",
+        "Sí. Acuerden quién asigna el trabajo, revisa cambios y aprueba entregas. Las consultoras también pueden solicitar especialistas para sus propios equipos."
+      ]
+    ]
+  },
+  "lead": {
+    "tag": "Solicita perfiles",
+    "title": "¿A quién necesitas en tu equipo?",
+    "description": "Cuéntanos qué trabajo tienes por delante y qué conocimientos necesitas. Revisaremos tu solicitud para conversar sobre perfiles, horarios y disponibilidad.",
+    "subject": "FirstChair · Salesforce staff augmentation",
+    "role": "Perfil Salesforce",
+    "amount": "Especialistas",
+    "multi": "Varios perfiles",
+    "message": "Requisitos adicionales",
+    "messageHint": "Agrega una tarea, horarios o cualquier otro detalle.",
+    "config": "Solicitud de equipo (editable)",
+    "replace": "¿Quieres reemplazar el resumen editado por esta nueva solicitud?",
+    "clear": "Quitar resumen del equipo",
+    "request": "Solicitar perfiles Salesforce"
+  },
+  "roles": [
+    [
+      "Solution Architect",
+      "Define cómo se comparten los datos y dónde aplicar cada regla.",
+      "Modelo de datos · APIs · Seguridad",
+      "Diagrama de sistemas y registro de decisiones sobre precios.",
+      "TI · RevOps · Desarrollo"
+    ],
+    [
+      "Business Analyst",
+      "Convierte requisitos comerciales y financieros en tareas verificables.",
+      "Relevamiento · Procesos · Historias de usuario",
+      "Mapa del proceso y criterios de aceptación de un ajuste de crédito.",
+      "Ventas · Finanzas · QA"
+    ],
+    [
+      "Salesforce Developer",
+      "Desarrolla lógica a medida y conecta Salesforce con otros sistemas.",
+      "Apex · LWC · APIs",
+      "Integración de pedidos con reintentos y pruebas automatizadas.",
+      "Arquitectura · Consultoría · QA"
+    ],
+    [
+      "Implementation Consultant",
+      "Lleva las decisiones de negocio a la configuración de la plataforma.",
+      "Flow · Permisos · UAT",
+      "Flujo de aprobación y guía de uso para el equipo comercial.",
+      "Análisis de negocio · Administración · QA"
+    ],
+    [
+      "QA Engineer",
+      "Verifica los cambios a lo largo del proceso de venta y facturación.",
+      "Regresión · Pruebas de API · UAT",
+      "Matriz de pruebas de cotizaciones y facturas con evidencia e incidencias.",
+      "Desarrollo · Análisis de negocio"
+    ],
+    [
+      "Project Manager",
+      "Coordina dependencias, alcance y preparación de entregas.",
+      "Planificación · Riesgos · Coordinación",
+      "Plan de entrega con responsables, dependencias y decisiones pendientes.",
+      "Patrocinadores · Líderes de proyecto"
+    ],
+    [
+      "Salesforce Administrator",
+      "Gestiona accesos, calidad de datos y automatización diaria.",
+      "Flow · Conjuntos de permisos · Informes",
+      "Matriz de permisos y flujo de asignación de leads.",
+      "Operaciones comerciales · TI"
+    ],
+    [
+      "Revenue Cloud Consultant",
+      "Configura productos, precios y el paso de la cotización al pedido.",
+      "Catálogo · Precios · Pedidos · Facturación",
+      "Paquete de productos configurado y prueba del precio negociado en el pedido.",
+      "RevOps · Arquitectura · Finanzas"
+    ],
+    [
+      "Salesforce CPQ Consultant",
+      "Mantiene la lógica de cotización en implementaciones de Salesforce CPQ.",
+      "Reglas de producto · Descuentos · Renovaciones",
+      "Regla de descuento corregida y pruebas de modificación y renovación.",
+      "Deal desk · Ventas · QA"
+    ],
+    [
+      "Nue.io Consultant",
+      "Modela suscripciones y prueba cómo impacta el consumo en la factura.",
+      "Suscripciones · Consumo · Créditos",
+      "Escenario de consumo con el efecto de un cambio de plan sobre los créditos.",
+      "Producto · RevOps · Finanzas"
+    ]
+  ],
+  "find": {
+    "tag": "Buscador de perfiles",
+    "title": "¿Qué especialista necesitas?",
+    "description": "Responde cinco preguntas sobre las tareas y tu equipo actual. Recibe una recomendación sin ingresar tu correo.",
+    "how": "Cómo elegimos los perfiles",
+    "logic": "La tarea tiene más peso. La tecnología y la etapa ajustan la selección. Las capacidades actuales favorecen un perfil complementario. La autonomía orienta el nivel de experiencia. Valida las opciones con una tarea real.",
+    "questions": [
+      [
+        "¿Qué necesitas hacer?",
+        [
+          "Diseñar una solución",
+          "Desarrollar código o integraciones",
+          "Configurar productos y precios",
+          "Mejorar procesos de negocio",
+          "Probar una entrega",
+          "Dirigir un proyecto",
+          "Gestionar permisos y automatizaciones",
+          "Aún por definir"
+        ]
+      ],
+      [
+        "¿Qué tecnología usas?",
+        [
+          "Revenue Cloud",
+          "Salesforce CPQ",
+          "Nue.io",
+          "Sales Cloud",
+          "Experience Cloud",
+          "Salesforce Platform",
+          "Varias plataformas",
+          "Por definir"
+        ]
+      ],
+      [
+        "¿En qué etapa estás?",
+        [
+          "Relevamiento",
+          "Diseño",
+          "Configuración y desarrollo",
+          "Pruebas y despliegue",
+          "Después del lanzamiento",
+          "Por definir"
+        ]
+      ],
+      [
+        "¿Qué autonomía necesitas?",
+        [
+          "Ejecutar tareas definidas con supervisión",
+          "Resolver tareas de forma autónoma",
+          "Guiar a otros integrantes",
+          "Ayúdame a decidir"
+        ]
+      ],
+      [
+        "¿Qué perfiles ya tienes? Marca todos los que correspondan.",
+        [
+          "Ninguno o por definir"
+        ]
+      ]
+    ],
+    "step": "Pregunta",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "finish": "Ver recomendación",
+    "review": "Revisar respuestas",
+    "reset": "Reiniciar",
+    "top": "Perfil recomendado",
+    "tie": "Dos perfiles para evaluar",
+    "other": "Perfil complementario",
+    "level": "Nivel sugerido",
+    "reason": "Según tus respuestas",
+    "none": "Empieza con una tarea de ejemplo",
+    "unsure": "Todavía falta información para elegir un perfil. Describe una tarea y quién debería revisarla.",
+    "covered": "Ya tienes este perfil. Evalúa si necesitas más capacidad.",
+    "distinguish": "Elige según el primer entregable que necesitas."
+  },
+  "team": {
+    "title": "Arma el equipo que necesita tu proyecto",
+    "level": "Nivel de experiencia",
+    "levels": [
+      "Por definir",
+      "Junior",
+      "Intermedio",
+      "Senior"
+    ],
+    "focus": "Especialización",
+    "exampleHint": "Ejemplo de seis personas y cinco equivalentes a tiempo completo. Puedes ajustar cada perfil.",
+    "show": "Agregar otro perfil",
+    "start": "Elige el primer perfil",
+    "choose": "Elige un perfil",
+    "general": "Habla con un experto",
+    "request": "Solicita este equipo",
+    "added": "Equipo agregado a tu consulta.",
+    "technologies": {
+      "sales": "Sales Cloud",
+      "experience": "Experience Cloud",
+      "platform": "Salesforce Platform",
+      "agentforce": "Agentforce",
+      "multi": "Varias plataformas"
+    }
+  },
+  "evidence": {
+    "tag": "Nuestra experiencia",
+    "title": "Equipos Salesforce en las Américas",
+    "note": "Los ejemplos ilustran posibles tareas. La cifra de experiencia corresponde a FirstChair en distintos proyectos."
+  }
+}

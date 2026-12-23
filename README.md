@@ -191,3 +191,11 @@ The rules are pure functions in `src/client/services-model.js`:
 - **Team Builder.** People is the head count; FTE is the sum of people × dedication ÷ 100, shown only when every selected profile has a dedication. Quantities are whole numbers from 0 to 10.
 
 Tool summaries reach the contact message only when the visitor asks. A repeated request replaces the previous block if it is unchanged and otherwise adds only missing lines. Switching languages keeps answers, comparison, team and form fields in memory and translates unedited summaries. The form opens an email draft to info@firstchairservices.com or copies the message. Nothing is sent or stored, and analytics events carry no entered values. The examples are illustrative; the page shows no prices, availability or contract terms.
+
+## Salesforce Staff Augmentation
+
+The dedicated pages live at `/en/services/staff-augmentation/` and `/es/servicios/staff-augmentation/`. Keep `src/content/staff-en.json` and `src/content/staff-es.json` in sync. The Services index still compares engagement models. Its staff section and matching Finder result lead to the dedicated page. Links from solution pages can suggest a technology via a fixed anchor, and visitors can change that choice.
+
+The explorer describes ten profiles. The five-question Role Finder scores the work, technology and project phase, considers the current team and uses autonomy to suggest a level. See `src/client/staff-model.js` for the rules and the sample team. The shared Services Team Builder adds seniority and specialization on this page. The example represents six people and five FTE. Profiles and deliverables illustrate requests, with availability to be confirmed separately.
+
+Switching languages keeps in-progress selections and manual edits in memory. The contact form prepares a draft or copies a message. No request is submitted to a CRM. Keep indexing disabled until site launch. Run `npm run validate` and `npm run test:browser` to check both languages, interactive flows and navigation.

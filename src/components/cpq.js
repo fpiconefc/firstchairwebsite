@@ -433,7 +433,7 @@ export function services(q, lang) {
       </li>`,
     )}</ol>
     <p class="nu-nearshore cq-nearshore">${s.nearshore}</p>
-    ${servicesLink(lang)}
+    ${servicesLink(lang, "salesforceCpq")}
   </section>`;
 }
 

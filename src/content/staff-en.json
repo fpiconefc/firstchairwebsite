@@ -1,0 +1,398 @@
+{
+  "meta": {
+    "title": "Salesforce Staff Augmentation · Nearshore Talent · FirstChair",
+    "description": "Extend your team with Salesforce developers, architects and Revenue Cloud consultants from Latin America. Explore roles and request a specialist profile.",
+    "serviceType": "Salesforce staff augmentation"
+  },
+  "hero": {
+    "crumb": "Staff Augmentation",
+    "tag": "Salesforce staff augmentation",
+    "title": "Nearshore Salesforce Developers and Consultants",
+    "accent": "Salesforce",
+    "description": "Bring Salesforce specialists from Latin America into your sprints. You set the priorities, own the backlog and decide what ships.",
+    "start": "Explore Salesforce roles",
+    "teams": [
+      "Your team",
+      "FirstChair"
+    ],
+    "example": "Example sprint",
+    "sample": [
+      "Product Owner",
+      "Project Manager",
+      "Business Lead"
+    ],
+    "shared": [
+      "One backlog",
+      "Shared reviews",
+      "Your release process"
+    ],
+    "go": "Find my role",
+    "task": "Select a specialist to see their contribution.",
+    "tasks": [
+      "Build the sync that sends an approved order to the ERP.",
+      "Define which system owns each order field.",
+      "Configure how the negotiated price reaches the order."
+    ]
+  },
+  "fit": {
+    "tag": "When to add capacity",
+    "title": "Where does your team need help?",
+    "description": "In staff augmentation, FirstChair provides specialists who work under your direction. You assign work, review changes and own the project outcome.",
+    "items": [
+      [
+        "Growing backlog",
+        "Add a developer to work through integration tickets while your lead sets priorities."
+      ],
+      [
+        "Specialized skills",
+        "Bring in a consultant to model subscriptions or review discount rules."
+      ],
+      [
+        "A release deadline",
+        "Give a QA engineer your test plan to check quotes, orders and invoices before launch."
+      ],
+      [
+        "Temporary coverage",
+        "Cover a defined period of extra work while your team rolls out a new product."
+      ]
+    ],
+    "other": "Prefer to delegate an entire deliverable?",
+    "link": "See Project Augmentation"
+  },
+  "explore": {
+    "tag": "Salesforce role explorer",
+    "title": "Which specialist fits the work?",
+    "description": "Explore responsibilities and sample deliverables. These profiles describe work you can request. Availability is confirmed separately.",
+    "select": "Choose a role",
+    "skills": "Key skills",
+    "output": "Example deliverables",
+    "with": "Works with",
+    "add": "Add to my team",
+    "ask": "Request this profile",
+    "help": "Help me choose",
+    "view": "View my team",
+    "added": "Added to your team",
+    "max": "Check the quantity in your team before adding more."
+  },
+  "tech": {
+    "tag": "Technology expertise",
+    "title": "Match the work to your Salesforce stack",
+    "items": [
+      [
+        "Salesforce Revenue Cloud",
+        "Configure catalogs, price rules and the handoff from quotes to orders and billing."
+      ],
+      [
+        "Nue.io",
+        "Test subscriptions, prepaid credits and usage against the first invoice."
+      ],
+      [
+        "Salesforce CPQ",
+        "Maintain product rules, discount schedules, amendments and renewals."
+      ],
+      [
+        "Salesforce Platform",
+        "Build in Apex, Lightning Web Components and Flow. Connect external APIs."
+      ],
+      [
+        "Sales Cloud",
+        "Improve opportunity stages, forecasting and the inputs used in quoting."
+      ],
+      [
+        "Experience Cloud",
+        "Design access and self-service journeys for customers and partners."
+      ],
+      [
+        "Agentforce",
+        "Define agent actions, permissions and handoffs to a person."
+      ]
+    ],
+    "migration": "Planning a CPQ migration?",
+    "process": "Explore Quote-to-Cash"
+  },
+  "steps": {
+    "tag": "How it works",
+    "title": "From a profile request to your next sprint",
+    "description": "Use this onboarding plan to agree on scope and expectations with FirstChair.",
+    "items": [
+      [
+        "Define the need",
+        "Bring a backlog item, your platform and the decisions you want the specialist to make."
+      ],
+      [
+        "Review profiles",
+        "Compare relevant project experience, language requirements and availability with your team’s needs."
+      ],
+      [
+        "Meet the specialist",
+        "Discuss a representative task, how the person would approach it and how you would review the work."
+      ],
+      [
+        "Set up access",
+        "Agree on environments, minimum permissions, review steps and a first ticket with acceptance criteria."
+      ],
+      [
+        "Review and adjust",
+        "Check progress together. Discuss changes in allocation or a different profile as the work evolves."
+      ]
+    ]
+  },
+  "near": {
+    "tag": "Why nearshore",
+    "title": "Plan a shared working day",
+    "map": "Collaboration across the Americas",
+    "items": [
+      [
+        "Working hours",
+        "Agree on overlap for standups, reviews and releases before choosing a profile."
+      ],
+      [
+        "Communication",
+        "Set the working language and the channel for questions that need a quick response."
+      ],
+      [
+        "Capacity",
+        "Revisit allocation as the workload changes, subject to agreement and availability."
+      ],
+      [
+        "Delivery",
+        "Use your issue tracker, code reviews and release approvals."
+      ]
+    ]
+  },
+  "faq": {
+    "tag": "Frequently asked questions",
+    "title": "Hiring Salesforce specialists",
+    "items": [
+      [
+        "What is Salesforce staff augmentation?",
+        "An external specialist joins your team for an agreed period and allocation. Your lead assigns the work and reviews it through your existing process."
+      ],
+      [
+        "Who manages the specialists?",
+        "Your project lead owns daily priorities, acceptance criteria and releases. Agree on feedback and escalation contacts with FirstChair at onboarding."
+      ],
+      [
+        "Which profiles can I request?",
+        "You can specify development, administration, architecture, analysis, consulting, testing or project management needs. Include an example of a task the person will own."
+      ],
+      [
+        "Can I request a Revenue Cloud or CPQ specialist?",
+        "Yes. Specify the product you use and whether you need configuration, pricing, integrations or migration experience. The two products have different implementation requirements."
+      ],
+      [
+        "What determines the cost?",
+        "Pricing depends on experience, technical specialization, allocation and duration. A sample task and expected schedule help scope a proposal."
+      ],
+      [
+        "Can a developer join part time?",
+        "You can request a partial allocation. Confirm availability and the hours needed for meetings and reviews before agreeing on a start date."
+      ],
+      [
+        "What if the profile isn’t a good fit?",
+        "Share specific examples with your FirstChair contact and review expectations. Agree on adjustments or a replacement process under the terms of your engagement."
+      ],
+      [
+        "How does this differ from project augmentation?",
+        "With staff augmentation you manage the specialist’s tasks. With project augmentation you delegate a defined deliverable to FirstChair and agree on acceptance criteria."
+      ],
+      [
+        "Can specialists work with our implementation partner?",
+        "Yes. Agree on who assigns work, reviews changes and approves releases. Consulting partners can also request specialists for their own delivery teams."
+      ]
+    ]
+  },
+  "lead": {
+    "tag": "Request profiles",
+    "title": "Who do you need on your team?",
+    "description": "Tell us about the work and the expertise you need. We’ll review your request and discuss potential profiles, schedules and availability.",
+    "subject": "FirstChair · Salesforce staff augmentation",
+    "role": "Salesforce role",
+    "amount": "Specialists",
+    "multi": "Multiple roles",
+    "message": "Additional requirements",
+    "messageHint": "Add a task, working hours or anything else we should know.",
+    "config": "Team request (editable)",
+    "replace": "Replace your edited team summary with this new request?",
+    "clear": "Remove team summary",
+    "request": "Request Salesforce profiles"
+  },
+  "roles": [
+    [
+      "Solution Architect",
+      "Decide how systems share data and where business rules belong.",
+      "Data model · APIs · Security",
+      "A system diagram and a decision record for pricing ownership.",
+      "IT · RevOps · Developers"
+    ],
+    [
+      "Business Analyst",
+      "Turn sales and finance requirements into testable work.",
+      "Discovery · Process mapping · User stories",
+      "A process map and acceptance criteria for a credit adjustment.",
+      "Sales · Finance · QA"
+    ],
+    [
+      "Salesforce Developer",
+      "Build custom logic and connect Salesforce to other systems.",
+      "Apex · LWC · APIs",
+      "An order integration that handles retries, with automated tests.",
+      "Architects · Consultants · QA"
+    ],
+    [
+      "Implementation Consultant",
+      "Translate business decisions into platform configuration.",
+      "Flow · Permissions · UAT",
+      "A configured approval process and a walkthrough for business users.",
+      "Business analysts · Admins · QA"
+    ],
+    [
+      "QA Engineer",
+      "Verify that changes work across the sales and billing process.",
+      "Regression · API tests · UAT",
+      "A test matrix comparing quotes to invoices, with evidence and defects.",
+      "Developers · Business analysts"
+    ],
+    [
+      "Project Manager",
+      "Coordinate dependencies, scope and release readiness.",
+      "Planning · Risks · Stakeholders",
+      "A release plan with owners, dependencies and unresolved decisions.",
+      "Sponsors · Delivery leads"
+    ],
+    [
+      "Salesforce Administrator",
+      "Manage access, data quality and day-to-day automation.",
+      "Flow · Permission sets · Reports",
+      "A permission matrix and an automated lead assignment flow.",
+      "Sales operations · IT"
+    ],
+    [
+      "Revenue Cloud Consultant",
+      "Configure products, pricing and the flow from quotes to orders.",
+      "Catalog · Pricing · Orders · Billing",
+      "A configured product bundle and a test of its negotiated price on an order.",
+      "RevOps · Architects · Finance"
+    ],
+    [
+      "Salesforce CPQ Consultant",
+      "Maintain quoting logic for existing Salesforce CPQ implementations.",
+      "Product rules · Discounts · Renewals",
+      "A corrected discount rule with amendment and renewal tests.",
+      "Deal desk · Sales · QA"
+    ],
+    [
+      "Nue.io Consultant",
+      "Model subscriptions and test how usage affects billing.",
+      "Subscriptions · Usage · Credits",
+      "A usage scenario showing how a mid-cycle change affects available credits.",
+      "Product · RevOps · Finance"
+    ]
+  ],
+  "find": {
+    "tag": "Salesforce role finder",
+    "title": "Not sure which role you need?",
+    "description": "Answer five questions about the work and the people already on your team. See a recommendation without entering your email.",
+    "how": "How recommendations work",
+    "logic": "The task carries the most weight. Technology and phase narrow the choice. Existing skills favor a complementary profile. Autonomy guides seniority. Confirm the shortlist against a real task.",
+    "questions": [
+      [
+        "What needs to get done?",
+        [
+          "Design a solution",
+          "Develop code or integrations",
+          "Configure products and pricing",
+          "Improve business processes",
+          "Test a release",
+          "Manage a project",
+          "Manage user access and automation",
+          "Still defining the work"
+        ]
+      ],
+      [
+        "Which technology are you using?",
+        [
+          "Revenue Cloud",
+          "Salesforce CPQ",
+          "Nue.io",
+          "Sales Cloud",
+          "Experience Cloud",
+          "Salesforce Platform",
+          "Multiple platforms",
+          "Not sure"
+        ]
+      ],
+      [
+        "Where are you in the project?",
+        [
+          "Discovery",
+          "Solution design",
+          "Configuration and development",
+          "Testing and deployment",
+          "After launch",
+          "Not sure"
+        ]
+      ],
+      [
+        "How independently should they work?",
+        [
+          "Follow defined tasks with guidance",
+          "Own work independently",
+          "Guide other team members",
+          "Help me decide"
+        ]
+      ],
+      [
+        "Which roles do you already have? Select all that apply.",
+        [
+          "None or not sure"
+        ]
+      ]
+    ],
+    "step": "Question",
+    "back": "Back",
+    "next": "Next",
+    "finish": "View recommendation",
+    "review": "Review answers",
+    "reset": "Start over",
+    "top": "Recommended profile",
+    "tie": "Two profiles to consider",
+    "other": "Complementary role",
+    "level": "Suggested level",
+    "reason": "Based on your answers",
+    "none": "Start with a sample task",
+    "unsure": "There isn’t enough information to select a role yet. Describe one task and who should review it.",
+    "covered": "Already on your team. Consider whether you need extra capacity.",
+    "distinguish": "Choose based on the first deliverable you need."
+  },
+  "team": {
+    "title": "Build the team your project needs",
+    "level": "Seniority",
+    "levels": [
+      "To be decided",
+      "Junior",
+      "Mid-level",
+      "Senior"
+    ],
+    "focus": "Specialization",
+    "exampleHint": "Example with six people and five full-time equivalents. Adjust any role below.",
+    "show": "Add another role",
+    "start": "Choose your first role",
+    "choose": "Choose a role",
+    "general": "Talk to an expert",
+    "request": "Request this team",
+    "added": "Team added to your inquiry.",
+    "technologies": {
+      "sales": "Sales Cloud",
+      "experience": "Experience Cloud",
+      "platform": "Salesforce Platform",
+      "agentforce": "Agentforce",
+      "multi": "Multiple platforms"
+    }
+  },
+  "evidence": {
+    "tag": "Our experience",
+    "title": "Salesforce teams across the Americas",
+    "note": "The work examples on this page illustrate possible assignments. The experience figure refers to FirstChair across projects."
+  }
+}
