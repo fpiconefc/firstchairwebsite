@@ -85,7 +85,7 @@ export function home(copy, lang) {
   ${partners(copy.partners, lang)}
   <main id="main" tabindex="-1">
    ${solutions(copy, lang)}
-   ${processSection(copy)}
+   ${processSection(copy, lang)}
    ${services(copy.services)}
    ${experience(copy.experience, lang)}
    ${careers(copy, lang)}

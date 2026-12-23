@@ -16,7 +16,7 @@ const svg = (d, size = 20) =>
 
 function solutionMenu(copy, lang, home) {
   const s = copy.solutions;
-  const items = footerColumns.find(({ key }) => key === "solutions").links;
+  const [overview, ...items] = footerColumns.find(({ key }) => key === "solutions").links;
   const symbols = [
     '<img src="/images/partners/salesforce.svg" alt="">',
     '<img src="/images/partners/nue.svg" alt="">',
@@ -35,7 +35,7 @@ function solutionMenu(copy, lang, home) {
     <button type="button" aria-expanded="false" aria-controls="solution-menu" id="solution-toggle">${copy.navigation.solutions}${svg("M6 9l6 6 6-6", 16)}</button>
     <div id="solution-menu" hidden>
       <div class="sol-columns">
-        <div><small>Quote-to-Cash</small>${entries.slice(0, 4).join("")}</div>
+        <div><a class="qtc-menu" href="${href(overview.route, lang)}">${s.overviewLink} ${arrow}</a>${entries.slice(0, 4).join("")}</div>
         <div><small>${s.more}</small>${entries.slice(4).join("")}
           <a class="nav-all" href="${home}#solutions">${s.all} ${arrow}</a>
         </div>

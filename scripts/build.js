@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { revenuePage } from "../src/pages/revenue.js";
 import { nuePage } from "../src/pages/nue.js";
+import { quoteToCashPage } from "../src/pages/quote-to-cash.js";
 import { migrationPage } from "../src/pages/migration.js";
 import { cpqPage } from "../src/pages/cpq.js";
 import { routes } from "../src/config/routes.js";
@@ -35,6 +36,7 @@ writeFileSync(
 cpSync("src/styles/revenue.css", "dist/assets/revenue.css");
 cpSync("src/styles/careers.css", "dist/assets/careers.css");
 cpSync("src/styles/nue.css", "dist/assets/nue.css");
+cpSync("src/styles/quote-to-cash.css", "dist/assets/quote-to-cash.css");
 cpSync("src/styles/migration.css", "dist/assets/migration.css");
 cpSync("src/styles/cpq.css", "dist/assets/cpq.css");
 for (const lang of ["en", "es"]) {
@@ -55,6 +57,10 @@ for (const lang of ["en", "es"]) {
   const migrationDir = "dist" + routes.cpqMigration[lang];
   mkdirSync(migrationDir, { recursive: true });
   writeFileSync(migrationDir + "index.html", migrationPage(copy, migration, lang));
+  const qtc = JSON.parse(read(`src/content/quote-to-cash-${lang}.json`));
+  const qtcDir = "dist" + routes.quoteToCash[lang];
+  mkdirSync(qtcDir, { recursive: true });
+  writeFileSync(qtcDir + "index.html", quoteToCashPage(copy, qtc, lang));
   const jobs = JSON.parse(read(`src/content/careers-${lang}.json`));
   for (const slug of ["", ...roles.map((role) => role.slug)]) {
     const path = "dist" + routes.careers[lang] + (slug ? slug + "/" : "");

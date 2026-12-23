@@ -171,3 +171,11 @@ The build renders both locales from `src/content/migration-*.json`. Edit both la
 The readiness guide in `src/client/migration-model.js` separates business need (highest of current obstacle and future goal) from complexity (sum of five implementation factors, moderate at 4, high at 7). These are editorial thresholds for orientation only. Visitors can opt into adding an editable summary to their email. The contact action opens a draft. No CRM connection, analytics SDK or tracking of form contents, monetary inputs or assessment answers is included.
 
 Run `npm run validate` and `npm run test:browser` with Playwright Chromium installed, or set `CHROMIUM_EXECUTABLE` to a compatible Chromium binary. Set `SCREENSHOTS` to capture the desktop and mobile pages. Keep preview indexing disabled until launch.
+
+## Salesforce Quote-to-Cash consulting
+
+The process overview lives at `/en/solutions/quote-to-cash/` and `/es/soluciones/quote-to-cash/`. Maintain the two `src/content/quote-to-cash-*.json` files together. The shared Solutions menu, Home process section, footer and four technology pages link here. Keep product configuration and migration specifics on their respective pages.
+
+The before/after transaction illustrates a dropped 10% discount on 100 licenses at USD 240 each. The eight-question self-assessment suggests up to three actions, prioritizing manual work, then partially connected steps in process order. The calculator multiplies monthly task counts by minutes per task, annualizes the workload and estimates the value of time freed at the chosen hourly rate and automation percentage. Actual savings depend on costs and how the time is used. These examples are illustrative.
+
+All three tools run in the browser. Switching languages keeps in-progress answers, inputs and draft fields in memory. Sharing priorities is optional and editable. Contact opens an email draft. No CRM submission occurs. Analytics events exclude amounts, answers and contact data. Keep preview indexing disabled until launch.

@@ -26,6 +26,7 @@
   },
   "partners": "Partners y tecnologías",
   "solutions": {
+    "overviewLink": "Conoce Quote-to-Cash",
     "eyebrow": "Soluciones",
     "title": "Encuentra la solución ideal para tus operaciones comerciales.",
     "intro": "Explora las plataformas que implementamos y optimizamos desde la cotización hasta el cobro.",
@@ -352,6 +353,7 @@
       "resources": "Recursos"
     },
     "links": {
+      "quoteToCash": "Quote-to-Cash",
       "about": "Sobre FirstChair",
       "experience": "Nuestra experiencia en Revenue Cloud",
       "partners": "Partners y tecnologías",

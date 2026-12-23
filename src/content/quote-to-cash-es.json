@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "title": "Consultoría Quote-to-Cash en Salesforce | FirstChair",
+    "description": "Conecta ventas, facturación y finanzas en Salesforce. Evalúa tu proceso de cotización a cobro, estima el trabajo manual y define prioridades con FirstChair."
+  },
+  "hero": {
+    "home": "Inicio",
+    "crumb": "Quote-to-Cash",
+    "crumbLabel": "Ruta de navegación",
+    "tag": "Servicios de consultoría Salesforce",
+    "title": "Consultoría",
+    "accent": "Quote-to-Cash",
+    "end": "en Salesforce",
+    "description": "Mantén el precio que firmó tu cliente hasta la factura. FirstChair conecta ventas, operaciones y finanzas entre Salesforce, facturación y tu ERP.",
+    "start": "Evalúa tu proceso",
+    "example": "Una venta · USD",
+    "steps": [
+      ["Ventas", "Cotización aprobada"],
+      ["Operaciones", "Pedido confirmado"],
+      ["Finanzas", "Pago recibido"]
+    ],
+    "match": "Precio acordado respetado",
+    "story": "Descubre dónde puede cambiar",
+    "note": "Operación ilustrativa"
+  },
+  "teams": {
+    "tag": "De la cotización al cobro",
+    "title": "¿Dónde pierde tiempo tu equipo?",
+    "description": "Quote-to-Cash abarca la configuración de la venta, la negociación del precio, la entrega del pedido, la facturación y el cobro. Las condiciones acordadas también rigen las modificaciones y renovaciones.",
+    "problem": "El problema",
+    "fix": "La primera prueba",
+    "items": [
+      [
+        "Ventas",
+        "El descuento queda pendiente",
+        "El vendedor pide aprobación por correo. Cuando cambia la cantidad, nadie sabe qué versión del precio aprobó el gerente.",
+        "Cambia la cantidad en una cotización aprobada. Comprueba qué descuentos se conservan y cuáles requieren otra aprobación."
+      ],
+      [
+        "Operaciones comerciales",
+        "Un plan exige tres listas de precios",
+        "Ventas, la tienda y facturación usan códigos distintos. Lanzar un producto implica actualizar tres sistemas.",
+        "Cotiza el mismo paquete en dos canales. Contrasta códigos, opciones y fechas con un catálogo aprobado."
+      ],
+      [
+        "Finanzas",
+        "La primera factura exige una nota de crédito",
+        "El descuento desaparece al pasar el pedido al ERP. Finanzas se entera cuando llama el cliente.",
+        "Sigue la línea firmada hasta el pedido y la factura. Compara el importe neto y las fechas antes de facturar."
+      ],
+      [
+        "TI",
+        "Un reintento duplica el pedido",
+        "Una demora provoca un reenvío. Ambos pedidos llegan a despacho y el equipo debe cancelar uno manualmente.",
+        "Reenvía un pedido de prueba con la misma referencia. Comprueba que el destino lo reconozca y registre una sola operación."
+      ]
+    ]
+  },
+  "flow": {
+    "tag": "Antes y después",
+    "title": "¿Llega el descuento a la factura?",
+    "description": "Un cliente firma por 100 licencias de USD 240 cada una, con un 10 % de descuento. Sigue la misma venta en dos procesos para ver dónde cambia la factura.",
+    "labels": ["Antes · Manual", "Después · Integrado"],
+    "nodes": [
+      [
+        "Cotización",
+        "Ventas envía una hoja de cálculo aprobada.",
+        "Salesforce registra el precio neto aprobado."
+      ],
+      [
+        "Contrato",
+        "El PDF firmado queda en el correo.",
+        "El contrato queda vinculado a la cotización."
+      ],
+      [
+        "Pedido en ERP",
+        "Al copiar el precio de lista se omite el descuento.",
+        "El ERP recibe la línea del pedido con descuento."
+      ],
+      [
+        "Factura",
+        "Facturación toma el total más alto del pedido.",
+        "Finanzas coteja la factura con el contrato."
+      ]
+    ],
+    "delta": "Diferencia en la factura",
+    "captions": [
+      "Se factura de más. Finanzas debe corregir la factura antes de cobrar.",
+      "La factura coincide con lo firmado. El pago se puede aplicar al mismo pedido."
+    ],
+    "note": "Ejemplo ilustrativo en USD antes de impuestos. Ambos procesos suponen una factura anual.",
+    "calc": "Estima tu carga de trabajo manual"
+  },
+  "quiz": {
+    "tag": "Diagnóstico de madurez Quote-to-Cash",
+    "title": "¿Qué deberías mejorar primero?",
+    "description": "Responde ocho preguntas sobre una venta habitual. Identifica qué pasos dependen del trabajo manual y obtén acciones concretas para tu equipo. No necesitas dejar tu correo.",
+    "logic": "Cómo ordenamos las prioridades",
+    "note": "Cada respuesta describe un paso manual, parcialmente integrado o automatizado. Priorizamos hasta tres mejoras, primero las manuales y luego las parciales, en orden de proceso. Es una autoevaluación orientativa, sin comparación con otras empresas.",
+    "question": "Pregunta",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "finish": "Ver prioridades",
+    "restart": "Reiniciar",
+    "edit": "Revisar respuestas",
+    "levels": ["Manual", "Integración parcial", "Automatizado"],
+    "result": "Tu proceso por etapa",
+    "actions": "Próximos pasos",
+    "advanced": "Tu equipo indica que todos los pasos están automatizados. Prueba una excepción, como un cambio retroactivo, para verificar los controles de ventas y facturación.",
+    "include": "Añadir estas prioridades a mi consulta",
+    "items": [
+      [
+        "Configuración",
+        "¿Cómo eligen los vendedores productos compatibles?",
+        "Consultan hojas de cálculo.",
+        "Usan un catálogo y revisan excepciones a mano.",
+        "El configurador controla la compatibilidad.",
+        "Prueba un paquete incompatible y define una regla que bloquee la venta."
+      ],
+      [
+        "Precios",
+        "¿Cómo se calcula el precio final?",
+        "El vendedor lo calcula manualmente.",
+        "Un sistema calcula la base y el vendedor la ajusta.",
+        "Las reglas aplican las tarifas pactadas.",
+        "Compara una tarifa pactada en dos canales y define una fuente de precios."
+      ],
+      [
+        "Aprobaciones",
+        "¿Cómo aprueban las excepciones?",
+        "Por correo o chat.",
+        "Un flujo inicia la solicitud y hacemos seguimiento manual.",
+        "Las reglas asignan la solicitud y registran la decisión.",
+        "Asigna descuentos sobre el límite a un responsable y mide el tiempo de aprobación."
+      ],
+      [
+        "Contratos",
+        "¿Cómo llegan las condiciones al contrato?",
+        "Copiamos las condiciones a mano.",
+        "Las plantillas completan algunos campos.",
+        "Las líneas y fechas aprobadas completan el contrato.",
+        "Genera un contrato desde una cotización aprobada y verifica las condiciones de renovación."
+      ],
+      [
+        "Integración con ERP",
+        "¿Cómo se convierte una venta en pedido?",
+        "Alguien vuelve a ingresarla en el ERP.",
+        "Importamos un archivo y corregimos errores.",
+        "Una integración envía el pedido y avisa si falla.",
+        "Vincula una línea del pedido al ERP y prueba cómo se reintentan los envíos fallidos."
+      ],
+      [
+        "Facturación",
+        "¿Cómo generan las facturas?",
+        "Finanzas las crea una por una.",
+        "Un sistema prepara borradores y recalculamos ajustes.",
+        "La facturación sigue el calendario y las condiciones aprobadas.",
+        "Concilia la primera factura con el contrato antes de enviarla."
+      ],
+      [
+        "Cobros",
+        "¿Cómo relacionan los pagos con las facturas?",
+        "Revisamos movimientos bancarios a mano.",
+        "Un archivo identifica algunos pagos.",
+        "El sistema aplica pagos y señala diferencias.",
+        "Prueba un pago parcial y asigna un responsable para el saldo."
+      ],
+      [
+        "Renovaciones",
+        "¿Qué inicia la renovación?",
+        "Un recordatorio o una hoja de cálculo.",
+        "El CRM avisa y recreamos la cotización.",
+        "El sistema prepara la renovación con las condiciones vigentes.",
+        "Crea una renovación desde el contrato activo y valida que incluya sus modificaciones."
+      ]
+    ]
+  },
+  "calc": {
+    "tag": "Calculadora de eficiencia operativa",
+    "title": "¿Cuánto tiempo podría recuperar tu equipo?",
+    "description": "Usa tus volúmenes y minutos de trabajo efectivo. Cuenta cada tarea una sola vez y excluye el tiempo de espera.",
+    "fields": [
+      "Cotizaciones por mes",
+      "Minutos por cotización",
+      "Facturas por mes",
+      "Minutos por factura",
+      "Costo por hora (USD)",
+      "Trabajo automatizado"
+    ],
+    "reset": "Restablecer ejemplo",
+    "metrics": [
+      "Horas manuales por mes",
+      "Horas manuales por año",
+      "Costo manual anual",
+      "Horas liberadas al año"
+    ],
+    "value": "Valor anual del tiempo liberado",
+    "left": "Horas restantes al año",
+    "method": "Ver el cálculo",
+    "formula": "Horas mensuales = (cotizaciones × minutos por cotización + facturas × minutos por factura) ÷ 60. Horas anuales = horas mensuales × 12. Multiplica las horas anuales por el porcentaje de automatización y luego por el costo por hora. Solo se redondean los valores mostrados.",
+    "note": "El resultado estima el valor del tiempo disponible. El ahorro efectivo depende de cómo lo aproveches y de los costos de software, implementación y soporte.",
+    "error": "Revisa los campos indicados. Usa cantidades enteras y hasta dos decimales para minutos y costo.",
+    "talk": "Revisar la estimación",
+    "free": "Tiempo liberado"
+  },
+  "paths": {
+    "tag": "Opciones tecnológicas",
+    "title": "¿Qué parte del proceso necesitas cambiar?",
+    "description": "Empieza por el problema que detectaste. Quizás puedas corregir un paso en el sistema actual antes de iniciar un proyecto mayor.",
+    "items": [
+      [
+        "Salesforce Revenue Cloud",
+        "Conecta configuración, precios, contratos y pedidos en Salesforce. Confirma por separado el alcance de Revenue Cloud Billing.",
+        "Conoce Revenue Cloud"
+      ],
+      [
+        "Nue.io",
+        "Prueba una suscripción con créditos prepagados y consumo medido. Revisa qué sucede al cambiar de plan a mitad del ciclo.",
+        "Conoce Nue.io"
+      ],
+      [
+        "Salesforce CPQ",
+        "Revisa demoras en aprobaciones, reglas de precios y renovaciones en tu instalación actual de Salesforce CPQ.",
+        "Revisa Salesforce CPQ"
+      ],
+      [
+        "Migración de CPQ",
+        "Compara seguir en CPQ con migrar a Revenue Cloud o Nue.io. Valida los importes de los contratos antes del cambio.",
+        "Planifica una migración"
+      ]
+    ]
+  },
+  "systems": {
+    "tag": "Arquitectura e integraciones",
+    "title": "¿Qué sistema gestiona cada paso?",
+    "description": "Tu ERP puede seguir emitiendo facturas. Define dónde reside cada dato, qué inicia el envío y quién resuelve una excepción. Esta es una arquitectura posible.",
+    "headers": ["Sistema", "Dato o acción", "Control a probar"],
+    "rows": [
+      [
+        "Salesforce CRM",
+        "Ventas valida la oportunidad y los datos del cliente.",
+        "Utilizar el mismo identificador de cuenta."
+      ],
+      [
+        "CPQ y firma electrónica",
+        "La cotización aprobada genera el acuerdo para firma.",
+        "Conservar la versión firmada y la fecha de vigencia."
+      ],
+      [
+        "Facturación e impuestos",
+        "El pedido aporta cantidades y precios. El servicio fiscal devuelve los impuestos aplicables.",
+        "Comparar subtotal e impuestos por separado."
+      ],
+      [
+        "ERP y contabilidad",
+        "Finanzas registra la factura y envía el calendario de reconocimiento de ingresos.",
+        "Conciliar identificadores y períodos contables."
+      ],
+      [
+        "Pagos y portal",
+        "El proveedor confirma el pago y el portal muestra el saldo actualizado.",
+        "Aplicar el pago parcial una sola vez aunque se reintente."
+      ]
+    ]
+  },
+  "method": {
+    "tag": "Cómo trabajamos",
+    "title": "De una venta de prueba a un proceso operativo",
+    "description": "Nuestro equipo nearshore trabaja con responsables de ventas, operaciones, TI y finanzas. Juntos definimos qué automatizar y qué excepciones requieren aprobación humana.",
+    "items": [
+      [
+        "Relevar",
+        "Revisamos una cotización, un contrato y una factura sin datos identificables. Registramos tareas repetidas y su duración.",
+        "Mapa del proceso actual"
+      ],
+      [
+        "Diseñar",
+        "Asignamos un sistema y un responsable a cada dato. Acordamos importes, fechas y aprobaciones.",
+        "Arquitectura objetivo"
+      ],
+      [
+        "Configurar",
+        "Creamos un piloto en un entorno de prueba con una familia de productos y una excepción de precios.",
+        "Piloto funcional"
+      ],
+      [
+        "Integrar y probar",
+        "Enviamos el pedido a facturación, reintentamos una solicitud fallida y conciliamos la primera factura con Finanzas.",
+        "Informe de pruebas y conciliación"
+      ],
+      [
+        "Lanzar y ajustar",
+        "Capacitamos a los responsables, revisamos excepciones y comparamos tiempos con la situación inicial.",
+        "Plan de soporte y mejora"
+      ]
+    ],
+    "scope": "Antes del lanzamiento, define por separado el alcance de la migración de datos, las licencias de terceros y los cambios en el ERP."
+  },
+  "proof": {
+    "tag": "Por qué FirstChair",
+    "title": "Ventas y Finanzas prueban la misma operación",
+    "text": "FirstChair lleva más de tres años aportando equipos a empresas que implementan Salesforce Revenue Cloud. Nuestros consultores trabajan con ventas y finanzas para configurar precios, probar cotizaciones y verificar que las facturas respeten lo acordado.",
+    "link": "Ver FirstChair en AppExchange",
+    "years": "años apoyando implementaciones de Revenue Cloud"
+  },
+  "faq": {
+    "tag": "Preguntas frecuentes",
+    "title": "Cómo planificar un proyecto Quote-to-Cash",
+    "docs": "Referencias oficiales",
+    "sources": [
+      "Salesforce · Quote-to-Cash",
+      "Salesforce · CPQ y Revenue Cloud",
+      "Nue.io · Facturación y consumo"
+    ],
+    "items": [
+      [
+        "¿En qué se diferencian CPQ y Quote-to-Cash?",
+        "CPQ cubre la configuración, los precios y la cotización. Quote-to-Cash también incluye el acuerdo, el pedido, la entrega, la factura y el cobro. En suscripciones, los cambios y las renovaciones reutilizan esas condiciones."
+      ],
+      [
+        "¿Dónde encaja Order-to-Cash?",
+        "Order-to-Cash empieza con el pedido. Quote-to-Cash comienza antes, cuando el vendedor selecciona productos, negocia precios y solicita aprobación."
+      ],
+      [
+        "¿Podemos conservar el ERP actual?",
+        "En muchos casos, sí. Identifica dónde se calculan impuestos, se emiten facturas y se registran pagos. Luego prueba el intercambio con un pedido, una corrección y un pago."
+      ],
+      [
+        "¿Tenemos que reemplazar Salesforce CPQ?",
+        "No. Los clientes actuales pueden seguir usando Salesforce CPQ según sus contratos. Si el problema está en una aprobación o integración, prueba ese cambio antes de evaluar una migración."
+      ],
+      [
+        "¿Cómo medimos la mejora?",
+        "Mide tiempos de aprobación, minutos manuales por operación y proporción de facturas corregidas tras la emisión. Compara productos y períodos equivalentes antes y después del cambio."
+      ],
+      [
+        "¿Qué determina el costo y el plazo?",
+        "Influyen la complejidad de precios, los sistemas conectados, los contratos históricos, la migración y las pruebas. Empieza por una línea y documenta excepciones antes de estimar el proyecto completo."
+      ]
+    ]
+  },
+  "lead": {
+    "tag": "Habla con un experto",
+    "title": "¿Qué paso resolverías primero?",
+    "description": "Cuéntanos dónde se frena una venta o dejan de coincidir los importes. Te ayudaremos a elegir un proceso para revisar con Ventas y Finanzas. Omite nombres de clientes y condiciones confidenciales.",
+    "subject": "FirstChair | Consultoría Quote-to-Cash",
+    "product": "Consultoría Quote-to-Cash en Salesforce",
+    "name": "Nombre completo",
+    "email": "Correo de trabajo",
+    "company": "Empresa",
+    "need": "¿Qué necesitas?",
+    "choose": "Elige una opción",
+    "details": "Detalles adicionales (opcional)",
+    "services": {
+      "review": "Evaluación del proceso",
+      "automation": "Automatización y estimación de esfuerzo",
+      "integration": "Integración de ERP y facturación",
+      "platform": "Selección de plataforma",
+      "team": "Soporte de implementación"
+    },
+    "submit": "Abrir borrador de correo",
+    "note": "Revisa y envía el borrador en tu aplicación de correo. Esta página no envía ni almacena tu consulta.",
+    "summary": "Prioridades (editables)"
+  }
+}

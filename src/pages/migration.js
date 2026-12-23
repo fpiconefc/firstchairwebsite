@@ -1,3 +1,4 @@
+import { processLink } from "../components/process-link.js";
 import { header, footer } from "../components/navigation.js";
 import {
   hero,
@@ -116,6 +117,7 @@ ${decision(c, q, lang)}
 ${destinations(q, lang)}
 ${simulator(q)}
 ${process(q, lang)}
+${processLink(c, lang, "migration")}
 ${close(q, lang)}
 </main>
 ${footer(c, lang, "cpqMigration")}
