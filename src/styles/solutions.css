@@ -1,12 +1,12 @@
-/* Global disclosure. The positioned ancestor is the centered .bar. */
+/* Header dropdowns (Solutions, Services). The positioned ancestor is the centered .bar. */
 @media (min-width: 1024px) {
-  .sol-nav {
+  .nav-group {
     display: flex;
     align-items: center;
     height: 84px;
   }
 }
-#solution-toggle {
+.nav-toggle {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -15,17 +15,17 @@
   color: inherit;
   transform: none;
 }
-#solution-toggle:hover,
-#solution-toggle[aria-expanded="true"] {
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
   color: var(--action);
 }
-#solution-toggle svg {
+.nav-toggle svg {
   transition: transform 0.18s ease;
 }
-#solution-toggle[aria-expanded="true"] svg {
+.nav-toggle[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
-#solution-menu {
+.nav-panel {
   position: absolute;
   top: calc(100% - 6px);
   left: 50%;
@@ -142,13 +142,13 @@
   #navigation > * {
     flex-shrink: 0;
   }
-  #solution-toggle {
+  .nav-toggle {
     width: 100%;
     min-height: 52px;
     justify-content: space-between;
     border-bottom: 1px solid #d7e2ec;
   }
-  #solution-menu {
+  .nav-panel {
     position: static;
     transform: none;
     width: 100%;
@@ -544,7 +544,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #solution-menu {
+  .nav-panel {
     animation: none;
   }
   .sol-card .sol-object,
@@ -570,7 +570,7 @@
 .renewal-example:hover { text-decoration-color: #ffc607; }
 
 /* The process overview leads into the four existing technology choices. */
-.sol-columns .qtc-menu {
+.sol-columns :is(.qtc-menu, .nav-index) {
   color: #134c76;
   background: #edf6fc;
   border-left: 3px solid #ffc607;
@@ -579,9 +579,9 @@
   font: 700 14px/1.4 var(--head);
   margin: 0 0 6px;
 }
-.sol-columns .qtc-menu svg { opacity: 1; }
-.sol-columns .qtc-menu:is(:hover,:focus-visible) { background: #dbeefa; }
-.qtc-home, .qtc-related {
+.sol-columns :is(.qtc-menu, .nav-index) svg { opacity: 1; }
+.sol-columns :is(.qtc-menu, .nav-index):is(:hover,:focus-visible) { background: #dbeefa; }
+.qtc-home, .svc-index, .qtc-related {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -589,7 +589,7 @@
   flex-wrap: wrap;
   font: 600 16px/1.5 var(--head);
 }
-.qtc-home {
+.qtc-home, .svc-index {
   width: fit-content;
   margin: 24px auto 0;
   min-height: 44px;
@@ -599,7 +599,7 @@
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-.qtc-home:hover { text-decoration-color: #ffc607; }
+.qtc-home:hover, .svc-index:hover { text-decoration-color: #ffc607; }
 .qtc-related {
   border-block: 1px solid #c2d8e7;
   padding-block: 20px;

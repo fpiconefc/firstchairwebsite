@@ -25,6 +25,15 @@
     "explore": "Conoce Revenue Cloud"
   },
   "partners": "Partners y tecnologías",
+  "servicesMenu": {
+    "all": "Ver todos los servicios",
+    "hints": ["Del diagnóstico a producción", "Una entrega concreta en tu proyecto", "Especialistas bajo tu dirección", "Soporte y mejoras después del lanzamiento"],
+    "tools": "Herramientas",
+    "finder": "Encuentra tu modalidad",
+    "comparison": "Compara modalidades",
+    "team": "Arma tu equipo",
+    "help": "¿No sabes qué modalidad te conviene?"
+  },
   "solutions": {
     "overviewLink": "Conoce Quote-to-Cash",
     "eyebrow": "Soluciones",
@@ -229,6 +238,7 @@
     "title": "¿Cómo podemos sumarnos a tu equipo?",
     "description": "Podemos liderar la implementación, asumir una fase de tu proyecto o sumar un especialista al próximo sprint.",
     "details": "Cómo funciona",
+    "all": "Ver todos los servicios",
     "items": [
       {
         "name": "Implementación",
@@ -353,6 +363,7 @@
       "resources": "Recursos"
     },
     "links": {
+      "servicesIndex": "Todos los servicios",
       "quoteToCash": "Quote-to-Cash",
       "about": "Sobre FirstChair",
       "experience": "Nuestra experiencia en Revenue Cloud",

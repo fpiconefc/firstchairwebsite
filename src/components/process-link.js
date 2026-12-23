@@ -24,3 +24,13 @@ export function processLink(c, lang, page) {
   return `<aside class="qtc-related wrap"><strong>${questions[page][lang === "es" ? 1 : 0]}</strong>
  <a class="rc-text" href="${href("quoteToCash", lang)}">${c.solutions.overviewLink} ${arrow}</a></aside>`;
 }
+
+// Contextual link from a solution page's commercial section to the
+// engagement model comparison on the Services page.
+export function servicesLink(lang) {
+  const label =
+    lang === "es"
+      ? "Compara las modalidades de trabajo con FirstChair"
+      : "Compare FirstChair engagement models";
+  return `<a class="rc-text" href="${href("services", lang)}#comparison" data-services-link>${label} ${arrow}</a>`;
+}

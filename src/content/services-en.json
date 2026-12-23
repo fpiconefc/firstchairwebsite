@@ -1,0 +1,432 @@
+{
+  "meta": {
+    "title": "Salesforce Consulting Services | FirstChair",
+    "description": "Compare FirstChair's Salesforce engagement models: implementation, project or staff augmentation and managed services. Find your fit and build your team.",
+    "serviceType": "Salesforce consulting"
+  },
+  "hero": {
+    "crumbLabel": "Breadcrumb",
+    "home": "Home",
+    "crumb": "Services",
+    "tag": "Salesforce consulting",
+    "title": "Salesforce Consulting Services",
+    "description": "From end-to-end implementations to dedicated Salesforce specialists and ongoing support. Choose the engagement model that fits your project, your team and your goals.",
+    "start": "Find Your Engagement Model",
+    "figure": {
+      "title": "Who does what in each model",
+      "goal": "Shared goal: the discount approved in Salesforce reaches the first invoice.",
+      "client": "Your team",
+      "firstchair": "FirstChair",
+      "lead": "Directs daily work",
+      "shared": "Direction is shared",
+      "rows": {
+        "implementation": ["Approves decisions and validates invoices", "Leads discovery, build and launch", "firstchair"],
+        "projectAugmentation": ["Leads the project and accepts the result", "Delivers the ERP integration tests", "shared"],
+        "staffAugmentation": ["Assigns and prioritizes every task", "Adds a specialist to your sprints", "client"],
+        "managedServices": ["Reports issues and sets priorities", "Investigates and fixes billing differences", "firstchair"]
+      }
+    }
+  },
+  "models": {
+    "tag": "Engagement models",
+    "title": "Four ways to work with FirstChair",
+    "description": "Each model divides direction and responsibility differently. The same goal runs through all four: the discount approved in Salesforce has to reach the first invoice.",
+    "jump": "Engagement models on this page",
+    "labels": {
+      "fits": "A good fit when",
+      "another": "Consider another model when",
+      "client": "Your team",
+      "firstchair": "FirstChair",
+      "responsibilities": "Responsibilities",
+      "deliverable": "Deliverable",
+      "limit": "Limit",
+      "example": "Example",
+      "ask": "Ask about {model}",
+      "see": "See {model}"
+    },
+    "items": {
+      "implementation": {
+        "summary": "FirstChair leads the project from discovery to go-live. Your team makes the business decisions and validates the result.",
+        "fits": [
+          "You're starting a Salesforce process or replacing one end to end.",
+          "You want one team accountable for design, build, testing and launch."
+        ],
+        "ideal": "A complete project, from discovery to production, where your team validates the result.",
+        "another": "You already have a project lead and only need one deliverable, or more people under your direction.",
+        "anotherModel": "projectAugmentation",
+        "direction": "FirstChair leads the plan; your team approves decisions.",
+        "daily": "FirstChair coordinates the team and the work.",
+        "firstchair": "Discovery, solution design, configuration, testing support and the launch plan.",
+        "client": "Business decisions, access to people and systems, and validation of quotes and invoices.",
+        "scope": "The full solution, defined during discovery.",
+        "continuity": "Ends at go-live. Support afterward is agreed separately.",
+        "deliverable": "A working solution in production, with documented decisions.",
+        "limit": "It does not replace your team's business decisions: you approve the design and validate the result before launch.",
+        "example": "FirstChair implements the quote-to-invoice flow so the discount approved in Salesforce reaches the first invoice. Your finance team validates representative invoices before launch."
+      },
+      "projectAugmentation": {
+        "summary": "Your team keeps leading the project and hands FirstChair a bounded deliverable with clear acceptance criteria.",
+        "fits": [
+          "Your project already has a lead, a plan and milestones.",
+          "One workstream can be handed over with clear acceptance criteria."
+        ],
+        "ideal": "An active project where one bounded deliverable can be handed over with acceptance criteria.",
+        "another": "You need someone to lead the whole project, or you prefer to assign each task yourself.",
+        "anotherModel": "staffAugmentation",
+        "direction": "Your team leads the project and its milestones.",
+        "daily": "FirstChair organizes the work inside the delegated deliverable.",
+        "firstchair": "Planning and running the delegated deliverable, and reporting progress and issues.",
+        "client": "Project direction, dependencies, acceptance criteria and final acceptance.",
+        "scope": "One deliverable, with acceptance criteria agreed before work starts.",
+        "continuity": "Ends when the deliverable is accepted.",
+        "deliverable": "The agreed deliverable, with evidence and open issues documented.",
+        "limit": "It does not cover the rest of the project: decisions and work outside the deliverable stay with your team.",
+        "example": "Your team leads the rollout and FirstChair tests the ERP integration. We run the agreed cases and hand over the evidence and open issues, such as an invoice that loses the approved discount."
+      },
+      "staffAugmentation": {
+        "summary": "Salesforce specialists join your team and work on the tasks you assign, following your process.",
+        "fits": [
+          "You need more capacity or specific skills for a period.",
+          "Your team wants to keep directing priorities and daily tasks."
+        ],
+        "ideal": "A team that needs more specialists and will direct their daily tasks.",
+        "another": "You'd rather hand over a result than manage tasks.",
+        "anotherModel": "projectAugmentation",
+        "direction": "Your team directs the project.",
+        "daily": "Your team assigns and prioritizes tasks.",
+        "firstchair": "Providing the agreed profiles and their technical work on assigned tasks.",
+        "client": "Priorities, task assignment, reviews and the delivery process.",
+        "scope": "Defined by the profiles, dedication and period you agree on.",
+        "continuity": "For the agreed period, reviewed as your needs change.",
+        "deliverable": "Work on the tasks your team assigns, inside your process.",
+        "limit": "FirstChair does not own the project outcome: results depend on the direction your team sets.",
+        "example": "A Salesforce developer joins your sprints to fix the discount rules that keep the approved price from reaching the invoice, following your backlog and release process."
+      },
+      "managedServices": {
+        "summary": "After launch, FirstChair handles recurring incidents and improvements, with priorities set together with your team.",
+        "fits": [
+          "Your Salesforce solution is already live.",
+          "You need recurring help with incidents, adjustments and improvements."
+        ],
+        "ideal": "A live system that needs recurring incident handling and improvements.",
+        "another": "You need to build something new or deliver a one-time project.",
+        "anotherModel": "implementation",
+        "direction": "Your team sets priorities; FirstChair runs the service.",
+        "daily": "FirstChair manages the queue of incidents and improvements.",
+        "firstchair": "Investigating incidents, proposing fixes and delivering prioritized improvements.",
+        "client": "Reporting issues, setting priorities and approving changes.",
+        "scope": "Coverage, channels and escalation, as defined in the agreement.",
+        "continuity": "Ongoing, reviewed periodically with your team.",
+        "deliverable": "Resolved incidents and delivered improvements, with periodic follow-up.",
+        "limit": "It does not include new large projects; those are scoped separately.",
+        "example": "When an invoice doesn't match the discount approved in Salesforce, FirstChair investigates the difference, proposes a fix and reviews priorities with your team at an agreed cadence."
+      }
+    }
+  },
+  "finder": {
+    "tag": "Engagement Model Finder",
+    "title": "Find your engagement model",
+    "description": "Five short questions about your project. Your answers stay on this page: nothing is saved or sent.",
+    "step": "Question {n} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "finish": "See my result",
+    "review": "Review answers",
+    "restart": "Start over",
+    "required": "Choose an answer to continue.",
+    "questions": [
+      {
+        "short": "Situation",
+        "title": "Where is your Salesforce project today?",
+        "options": {
+          "new": "We're starting or replacing a process",
+          "active": "A project is already underway",
+          "live": "Our solution is already live",
+          "unsure": "I'm not sure yet"
+        }
+      },
+      {
+        "short": "Result sought",
+        "title": "What result do you need most?",
+        "options": {
+          "solution": "A working solution, from design to launch",
+          "deliverable": "A specific deliverable within our project",
+          "capacity": "More specialists for our team",
+          "support": "Ongoing support and improvements",
+          "unsure": "I'm not sure yet"
+        }
+      },
+      {
+        "short": "Daily direction",
+        "title": "Who will direct the day-to-day work?",
+        "options": {
+          "firstchair": "FirstChair, with our validation",
+          "shared": "We lead the project; FirstChair runs one part",
+          "client": "Our team directs every task",
+          "unsure": "I'm not sure yet"
+        }
+      },
+      {
+        "short": "Responsibility to hand over",
+        "title": "What responsibility do you want to hand over?",
+        "options": {
+          "delivery": "The whole delivery, from discovery to go-live",
+          "workstream": "A bounded workstream with acceptance criteria",
+          "execution": "Hands-on tasks that our team assigns",
+          "operation": "Incidents and improvements after launch",
+          "unsure": "I'm not sure yet"
+        }
+      },
+      {
+        "short": "Continuity",
+        "title": "How long do you expect to need help?",
+        "options": {
+          "project": "Until a project or phase is finished",
+          "period": "For a set period, such as a few sprints",
+          "ongoing": "On an ongoing basis",
+          "unsure": "I'm not sure yet"
+        }
+      }
+    ],
+    "result": "Your result",
+    "primary": "Recommended model",
+    "why": "Why this model",
+    "alternative": "Alternative",
+    "change": "What would change the recommendation",
+    "tieTitle": "Two models fit your answers",
+    "tieText": "Your answers point to both models about equally.",
+    "tieQuestion": "A question to decide",
+    "unsureTitle": "Not enough signals yet",
+    "unsureText": "Your answers don't point clearly to one model. These two are the closest; a short orientation conversation can help you choose.",
+    "compare": "Compare these two models",
+    "add": "Add to my message",
+    "update": "Update my message",
+    "added": "Your Finder result is in the contact form message. You can edit it there.",
+    "orientation": "Ask for an orientation conversation",
+    "summaryTitle": "Engagement Model Finder result",
+    "reasons": {
+      "situation": {
+        "new": "You're starting or replacing a process, which calls for design from the start.",
+        "active": "Your project is already underway, so help has to fit into work in progress.",
+        "live": "Your solution is already live, so the focus is operating and improving it."
+      },
+      "outcome": {
+        "solution": "You want a working solution delivered from design to launch.",
+        "deliverable": "You want a specific deliverable inside your project.",
+        "capacity": "You want more specialists working with your team.",
+        "support": "You want ongoing support and improvements."
+      },
+      "direction": {
+        "firstchair": "You prefer FirstChair to coordinate the daily work, with your validation.",
+        "shared": "Your team leads the project while FirstChair runs one part.",
+        "client": "Your team wants to direct every task."
+      },
+      "delegate": {
+        "delivery": "You want to hand over the full delivery.",
+        "workstream": "You want to hand over a bounded workstream with acceptance criteria.",
+        "execution": "You want to assign hands-on tasks yourself.",
+        "operation": "You want to hand over incidents and improvements after launch."
+      },
+      "continuity": {
+        "project": "You need help until a project or phase is finished.",
+        "period": "You need help for a set period.",
+        "ongoing": "You need help on an ongoing basis."
+      }
+    },
+    "changes": {
+      "implementation": "If you want FirstChair to own the whole delivery, from discovery to launch, Implementation becomes the better fit.",
+      "projectAugmentation": "If you'd rather hand over one bounded deliverable while your team keeps leading the project, Project Augmentation fits better.",
+      "staffAugmentation": "If your team wants to assign and direct each task, Staff Augmentation fits better.",
+      "managedServices": "Once the solution is live and you need recurring incident handling and improvements, Managed Services fits better."
+    },
+    "tiebreak": {
+      "implementation|projectAugmentation": "Does your project already have a lead and a plan? If it does, Project Augmentation. If you need FirstChair to lead it, Implementation.",
+      "implementation|staffAugmentation": "Do you want to hand over a result or add people you direct? A result points to Implementation; people you direct, to Staff Augmentation.",
+      "implementation|managedServices": "Is the solution already live? If not, start with Implementation. If it is, Managed Services covers recurring support.",
+      "projectAugmentation|staffAugmentation": "Who will assign the daily tasks? If FirstChair organizes the work toward an agreed deliverable, Project Augmentation. If your team assigns each task, Staff Augmentation.",
+      "projectAugmentation|managedServices": "Is the work a one-time deliverable or a recurring flow of incidents and improvements? One-time points to Project Augmentation; recurring, to Managed Services.",
+      "staffAugmentation|managedServices": "Do you want people working under your direction, or a service FirstChair runs with agreed priorities? The first is Staff Augmentation; the second, Managed Services."
+    },
+    "rules": "How the Finder decides",
+    "rulesText": "Each answer adds points to the models it supports. The result you want counts most, followed by who directs the daily work and what you want to hand over. Your current situation and the expected duration only refine the result, so duration alone never decides it. When two models are within one point, both are shown with a question to tell them apart. With little signal, or three or more “I'm not sure” answers, the Finder says so instead of guessing.",
+    "guideTitle": "Quick guide",
+    "guideHead": ["Model", "When it fits", "Illustrative example"],
+    "guide": {
+      "implementation": ["A complete project from discovery to production; your team validates the result.", "FirstChair implements the quote-to-invoice flow."],
+      "projectAugmentation": ["Your team leads and hands over a bounded deliverable with acceptance criteria.", "FirstChair tests the ERP integration and delivers evidence and open issues."],
+      "staffAugmentation": ["Your team needs profiles and directs their daily tasks.", "A specialist joins your sprints to fix the discount rules."],
+      "managedServices": ["The system is live and needs recurring incident handling and improvements.", "Billing differences are investigated and fixes are prioritized periodically."]
+    },
+    "noscript": "The interactive Finder needs JavaScript. Open “How the Finder decides” for the quick guide, compare the models below or contact us directly."
+  },
+  "compare": {
+    "tag": "Comparison",
+    "title": "Compare engagement models",
+    "description": "Choose two to four models and compare them on the same criteria.",
+    "legend": "Models to compare",
+    "restore": "Show all four",
+    "min": "Keep at least two models selected. Select another model before clearing this one.",
+    "fromFinder": "Showing the two models from your Finder result.",
+    "count": "{n} models selected.",
+    "caption": "Comparison of FirstChair engagement models",
+    "criterion": "Criterion",
+    "agreed": "Set in the agreement",
+    "agreedNote": "Rows marked “Set in the agreement” depend on what is agreed for each engagement. This page does not define contract terms.",
+    "choose": "Ask about this model",
+    "rows": {
+      "direction": "Project direction",
+      "daily": "Day-to-day management",
+      "firstchair": "FirstChair's responsibility",
+      "client": "Your team's responsibility",
+      "scope": "Scope",
+      "continuity": "Continuity",
+      "deliverable": "Deliverable",
+      "ideal": "Ideal scenario",
+      "another": "When to choose another model"
+    }
+  },
+  "team": {
+    "tag": "Team Builder",
+    "title": "Build your Salesforce team",
+    "description": "Set the profiles, quantities and dedication you have in mind. It's a starting point for the conversation, with no prices, reservations or guaranteed availability.",
+    "example": "Load example team",
+    "exampleHint": "Example: 1 architect, 1 analyst, 2 developers, 2 consultants, 1 QA engineer and 1 project manager. You can edit it.",
+    "reset": "Reset",
+    "profiles": "Profiles",
+    "quantity": "People",
+    "dedication": "Dedication",
+    "less": "Remove one {role}",
+    "more": "Add one {role}",
+    "errors": {
+      "required": "Enter a number. Use 0 if you don't need this profile.",
+      "integer": "Use a whole number, with no decimals or signs.",
+      "max": "Use 10 or fewer. For larger teams, describe them in your message."
+    },
+    "roles": ["Solution Architect", "Business Analyst", "Salesforce Developer", "Implementation Consultant", "QA Engineer", "Project Manager"],
+    "hints": [
+      "Designs the data model, pricing and integrations.",
+      "Documents processes and acceptance criteria.",
+      "Builds automation, code and integrations.",
+      "Configures the platform and supports testing.",
+      "Plans and runs test cases with evidence.",
+      "Coordinates the plan, risks and follow-up."
+    ],
+    "options": "Project details",
+    "technology": "Technology",
+    "technologies": {
+      "tbd": "To be defined",
+      "revenueCloud": "Salesforce Revenue Cloud",
+      "nue": "Nue.io",
+      "salesforceCpq": "Salesforce CPQ",
+      "cpqMigration": "CPQ migration",
+      "quoteToCash": "Quote-to-Cash",
+      "other": "Another Salesforce product"
+    },
+    "duration": "Estimated duration",
+    "durations": {
+      "tbd": "To be defined",
+      "short": "Up to 3 months",
+      "medium": "3 to 6 months",
+      "long": "6 to 12 months",
+      "extended": "More than 12 months"
+    },
+    "model": "Engagement model",
+    "decide": "Decide later",
+    "tbd": "To be defined",
+    "people": "Total people",
+    "fte": "Full-time equivalent (FTE)",
+    "fteShort": "FTE",
+    "fteHelp": "People counts everyone on the team. FTE adds up dedication: people × dedication ÷ 100.",
+    "ftePending": "Set a dedication for every selected profile to see the FTE.",
+    "summary": "Team summary",
+    "empty": "Add at least one person to see the summary.",
+    "request": "Request This Team",
+    "update": "Update my team in the message",
+    "edit": "Edit team",
+    "needPeople": "Add at least one person before requesting this team. You can still send a general inquiry from the contact form.",
+    "fixErrors": "Fix the highlighted quantities before requesting this team.",
+    "added": "Your team is in the contact form message. You can edit it there.",
+    "general": "Send a general inquiry",
+    "note": "FirstChair confirms profiles, dedication and timing with you in a conversation. This tool does not reserve people or show availability.",
+    "summaryTitle": "Team configuration",
+    "noscript": "The Team Builder needs JavaScript. Describe the profiles you need in the contact form and we will review them with you."
+  },
+  "nearshore": {
+    "tag": "Nearshore",
+    "title": "How we agree on working with a team in Latin America",
+    "description": "FirstChair's consultants, developers, architects and QA specialists work across the Americas. Before work starts, we agree on these points with your team instead of assuming them.",
+    "items": [
+      ["Working hours", "We agree on meeting times and response windows at kickoff, based on your location and the people assigned. Any overlap is confirmed with you, not assumed."],
+      ["Language", "We agree on the language for meetings, tickets and documentation: English, Spanish or both, depending on the people involved."],
+      ["Owners", "Each engagement names a contact on your side and one at FirstChair, and who approves changes to scope or priorities."],
+      ["Follow-up", "We agree on how often progress is reviewed and where decisions, risks and open issues are recorded."]
+    ],
+    "note": "Coverage and overlapping hours depend on the agreement and the profiles involved. We confirm them with you before kickoff."
+  },
+  "platforms": {
+    "tag": "Salesforce experience",
+    "title": "The platforms and processes our teams work on",
+    "description": "Every model draws on the same Salesforce experience. Explore the platforms and the process behind the first invoice.",
+    "groups": ["Platforms", "Migration", "Process"],
+    "items": {
+      "revenueCloud": "Pricing, contracts and billing on Salesforce Revenue Cloud.",
+      "nue": "Subscriptions, usage and billing with Nue.io on Salesforce.",
+      "salesforceCpq": "Configuration, pricing and approvals in Salesforce CPQ.",
+      "cpqMigration": "Plan the move from Salesforce CPQ.",
+      "quoteToCash": "The full process from quote to invoice."
+    }
+  },
+  "start": {
+    "tag": "Getting started",
+    "title": "How an engagement starts",
+    "description": "The same four steps apply to every model. Timing depends on your project and is agreed with you.",
+    "items": [
+      ["Initial conversation", "We talk about your goals, your Salesforce setup and the people involved. Bring your Finder result or team configuration if you have one."],
+      ["Scope definition", "We agree on what is in and out of scope, the expected deliverables and how results will be validated."],
+      ["Responsibilities agreement", "We agree who leads, who decides, who approves changes and how follow-up works on each side."],
+      ["Kickoff", "The team meets, confirms access, working hours and channels, and starts the first work items."]
+    ]
+  },
+  "evidence": {
+    "tag": "Experience",
+    "title": "What FirstChair has published",
+    "items": [
+      ["3+ years", "providing implementation teams to companies adopting Salesforce Revenue Cloud.", "Explore Revenue Cloud"],
+      ["AppExchange", "FirstChair's consulting partner listing is published on Salesforce AppExchange.", "View the AppExchange listing"],
+      ["Americas", "Salesforce consultants, developers, architects and QA specialists working together across the Americas.", "Careers at FirstChair"]
+    ],
+    "note": "The examples on this page, including the first-invoice discount, are illustrative. They do not describe a specific client."
+  },
+  "faq": {
+    "tag": "FAQ",
+    "title": "Questions about engagement models",
+    "items": [
+      ["How do I choose an engagement model?", "Start with the result you need and who will direct the daily work. A complete solution points to Implementation; a bounded deliverable inside your project, to Project Augmentation; more specialists under your direction, to Staff Augmentation; recurring support after launch, to Managed Services. The Finder walks through these questions, and we can confirm the choice in a first conversation."],
+      ["Who leads the work in each model?", "In Implementation, FirstChair leads the plan and your team approves decisions. In Project Augmentation, your team leads the project and FirstChair organizes the delegated deliverable. In Staff Augmentation, your team assigns and prioritizes tasks. In Managed Services, your team sets priorities and FirstChair runs the service."],
+      ["How is the scope defined?", "Scope is agreed before work starts: what is included, what is not, the expected deliverables and how they will be validated. In Staff Augmentation, the agreement focuses on profiles, dedication and period instead of a deliverable."],
+      ["Can we combine models or work alongside our own team?", "Models can be combined. For example, a project can start as an Implementation and continue with Managed Services after launch, or specialists can join your team while FirstChair delivers a separate workstream. Each part has its own scope and responsibilities."],
+      ["What happens after go-live?", "Implementation and Project Augmentation end when the agreed result is accepted. If you need help afterward, Managed Services covers recurring incidents and improvements, with coverage and escalation defined in the agreement."]
+    ]
+  },
+  "lead": {
+    "tag": "Contact",
+    "title": "Talk to a Salesforce expert",
+    "description": "Tell us about your project. You can add your Finder result or team configuration to the message.",
+    "subject": "FirstChair | Salesforce consulting services",
+    "name": "Full name",
+    "email": "Work email",
+    "company": "Company",
+    "model": "Engagement model",
+    "help": "Help me choose",
+    "technology": "Technology",
+    "message": "Message",
+    "messageHint": "Write in your own words. Tool summaries are added only when you choose to.",
+    "submit": "Open email draft",
+    "note": "This opens a draft addressed to info@firstchairservices.com in your email app. Nothing is sent until you send it there.",
+    "copy": "Copy message",
+    "copied": "Message copied. Paste it into an email to info@firstchairservices.com.",
+    "copyFail": "Copying isn't available here. Select the message text and copy it manually.",
+    "direct": "Prefer to write directly?",
+    "invalid": "Complete the highlighted fields to open the draft."
+  }
+}

@@ -3,7 +3,7 @@ import { arrow } from "./icons.js";
 import { href } from "../config/routes.js";
 import { serviceIds } from "../config/navigation.js";
 
-export function services(copy) {
+export function services(copy, lang) {
   const cards = copy.items
     .map(
       (item, i) => `
@@ -20,6 +20,7 @@ export function services(copy) {
    <p>${copy.description}</p>
   </div>
   <div class="serviceList">${cards}</div>
+  <a class="svc-index" href="${href("services", lang)}">${copy.all} ${arrow}</a>
  </div></section>`;
 }
 // Revenue Cloud experience. The figure describes FirstChair's experience, not a single client.

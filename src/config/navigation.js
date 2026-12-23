@@ -1,5 +1,5 @@
-// The header dropdown reuses the footer solution links. Labels live in src/content/*.json.
-// `route` resolves through routes.js; `href` is an in-page anchor.
+// The header dropdowns reuse the footer solution and service links. Labels live in src/content/*.json.
+// `route` resolves through routes.js (plus an optional `hash` on that page); `href` is an in-page anchor.
 // `explore` marks a solution link (index of the example it opens while its page is unpublished).
 // `opens` marks an anchor whose target button opens a detail dialog.
 export const headerLinks = [
@@ -33,15 +33,22 @@ export const footerColumns = [
   },
   {
     key: "services",
+    // Index first, then each model's section on the Services page. Old Home
+    // deep links (/en/#staff-augmentation) still open the Home dialogs.
     links: [
-      { key: "implementation", href: "#implementation", opens: true },
+      { key: "servicesIndex", route: "services" },
+      { key: "implementation", route: "services", hash: "#implementation" },
       {
         key: "projectAugmentation",
-        href: "#project-augmentation",
-        opens: true,
+        route: "services",
+        hash: "#project-augmentation",
       },
-      { key: "staffAugmentation", href: "#staff-augmentation", opens: true },
-      { key: "managedServices", href: "#managed-services", opens: true },
+      {
+        key: "staffAugmentation",
+        route: "services",
+        hash: "#staff-augmentation",
+      },
+      { key: "managedServices", route: "services", hash: "#managed-services" },
     ],
   },
   {
@@ -57,7 +64,7 @@ export const footerColumns = [
 
 export const legalLinks = ["privacy", "terms", "accessibility"];
 
-// Anchor ids for the detail dialogs that footer links open.
+// Anchor ids for the Home service dialogs and the Services page sections.
 export const serviceIds = [
   "implementation",
   "project-augmentation",
@@ -65,3 +72,10 @@ export const serviceIds = [
   "managed-services",
 ];
 export const cloudIds = ["agentforce", "experience-cloud", "sales-cloud"];
+
+// Services page tools, listed in the Services dropdown after the models.
+export const serviceTools = [
+  { key: "finder", hash: "#finder" },
+  { key: "comparison", hash: "#comparison" },
+  { key: "team", hash: "#team-builder" },
+];

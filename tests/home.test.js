@@ -68,7 +68,7 @@ test("local clocks and time zones are removed", () => {
   assert.doesNotMatch(css, /#clocks/);
 });
 
-test("header has three centered links and no removed pages", () => {
+test("header has two dropdowns and one link, centered, with no removed pages", () => {
   assert.deepEqual(
     headerLinks.map((link) => link.key),
     ["solutions", "services", "resources"],
@@ -76,18 +76,40 @@ test("header has three centered links and no removed pages", () => {
   for (const lang of langs) {
     const html = page(lang);
     const nav = html.match(/<nav id="navigation"[^>]*>([\s\S]*?)<\/nav>/)[1];
-    const labels = [...nav.matchAll(/<a href="#[^"]+">([^<]+)<\/a>/g)].map(
-      (m) => m[1],
-    );
     const copy = content(lang);
-    labels.unshift(nav.match(/id="solution-toggle">([^<]+)/)[1]);
-    assert.equal((nav.match(/data-explore=/g) ?? []).length, 4);
-    assert.equal((nav.match(/ data-opens/g) ?? []).length, 3);
+    const labels = [
+      nav.match(/id="solution-toggle">([^<]+)/)[1],
+      nav.match(/id="services-toggle">([^<]+)/)[1],
+      ...[...nav.matchAll(/<a href="#[^"]+">([^<]+)<\/a>/g)].map((m) => m[1]),
+    ];
     assert.deepEqual(labels, [
       copy.navigation.solutions,
       copy.navigation.services,
       copy.navigation.resources,
     ]);
+    // Each button controls its own panel.
+    for (const key of ["solution", "services"]) {
+      assert.ok(
+        nav.includes(
+          `aria-expanded="false" aria-controls="${key}-menu" id="${key}-toggle"`,
+        ),
+      );
+      assert.equal(nav.match(new RegExp(`id="${key}-menu"`, "g")).length, 1);
+    }
+    assert.equal((nav.match(/data-explore=/g) ?? []).length, 4);
+    assert.equal((nav.match(/ data-opens/g) ?? []).length, 3);
+    // Services: the index, four models and three tools on the Services page.
+    const services = nav.match(/id="services-menu"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/)[0];
+    const index = href("services", lang);
+    const targets = [...services.matchAll(/<a[^>]* href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(targets, [
+      index,
+      ...["implementation", "project-augmentation", "staff-augmentation", "managed-services"].map((id) => index + "#" + id),
+      ...["finder", "comparison", "team-builder"].map((id) => index + "#" + id),
+      index + "#contact",
+    ]);
+    assert.ok(services.includes(`class="nav-index" href="${index}">${copy.servicesMenu.all}`));
+    assert.doesNotMatch(services, /data-opens|data-explore/);
     assert.doesNotMatch(nav, /#stories|#about/);
     // The header sits outside the hero so it can stay sticky on the whole page.
     assert.ok(html.indexOf('<header class="site">') < html.indexOf('id="home"'));
@@ -165,6 +187,15 @@ test("footer renders configured links and hides unpublished pages", () => {
         assert.equal(footer.includes(`>${copy.links[link.key]}</a>`), Boolean(target), link.key);
       }
     }
+    // Service links go to the index and each model's section, never to a Home dialog.
+    const services = footer.match(/<ul aria-labelledby="foot-services">([\s\S]*?)<\/ul>/)[1];
+    const index = href("services", lang);
+    assert.deepEqual(
+      [...services.matchAll(/<a ([^>]*)>/g)].map((m) => m[1]),
+      ["", "#implementation", "#project-augmentation", "#staff-augmentation", "#managed-services"].map(
+        (hash) => `href="${index}${hash}"`,
+      ),
+    );
     for (const key of ["privacy", "terms", "accessibility"])
       assert.ok(!footer.includes(copy.legal[key]), key);
     assert.ok(footer.includes(external.appExchange));
@@ -182,8 +213,16 @@ test("internal links have destinations and no empty href", () => {
     const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
     for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
       assert.ok(ids.has(id), `#${id} in ${lang}`);
-    for (const [, path] of html.matchAll(/href="(\/(?:en|es)\/[^"]*)"/g))
-      assert.ok(existsSync(`dist${path}index.html`), path);
+    for (const [, link] of html.matchAll(/href="(\/(?:en|es)\/[^"]*)"/g)) {
+      const [path, id] = link.split("#");
+      assert.ok(existsSync(`dist${path}index.html`), link);
+      // A section link must point at an id on the destination page.
+      if (id)
+        assert.ok(
+          readFileSync(`dist${path}index.html`, "utf8").includes(` id="${id}"`),
+          link,
+        );
+    }
   }
 });
 

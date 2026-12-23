@@ -20,6 +20,10 @@ icons.push(
   "M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10ZM19 2v5m-2.5-2.5h5",
   "M3 4h18v16H3ZM3 9h18M9 9v11",
   "M3 20V4m0 16h18M7 15l5-5 3 3 6-8m-5 0h5v5",
+  // 19 people, 20 support, 21 compass
+  "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6",
+  "M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4ZM17 14h3v6h-3ZM20 20a3 3 0 0 1-3 2h-3",
+  "M12 2a10 10 0 1 0 .01 0M16 8l-2 6-6 2 2-6Z",
 );
 export const icon = (i) =>
     '<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="' +

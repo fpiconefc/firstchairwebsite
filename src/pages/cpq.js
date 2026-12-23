@@ -155,7 +155,7 @@ ${healthCheck(q)}
 ${contractLifecycle(q, lang)}
 ${integrations(q)}
 ${comparison(c, q, lang)}
-${services(q)}
+${services(q, lang)}
 ${processLink(c, lang, "cpq")}
 ${questions(q)}
 ${inquiry(q)}

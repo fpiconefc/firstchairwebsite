@@ -1,4 +1,5 @@
 import { arrow, icon } from "./icons.js";
+import { servicesLink } from "./process-link.js";
 import { external, href, linkAttrs } from "../config/routes.js";
 import { nueLogo } from "./nue-simulator.js";
 
@@ -264,7 +265,7 @@ export function comparison(c, n, lang) {
   </section>`;
 }
 
-export function services(n) {
+export function services(n, lang) {
   const v = n.services;
   const glyphs = [icon(11), icon(7), draw("code"), icon(10)];
   return `<section id="nue-services" class="rc-ice"><div class="wrap rc-block">
@@ -279,6 +280,7 @@ export function services(n) {
     </article>`,
     )}</div>
     <p class="nu-nearshore">${icon(10)}<span>${v.nearshore}</span></p>
+    ${servicesLink(lang)}
   </div></section>`;
 }
 

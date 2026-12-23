@@ -1,98 +1,153 @@
+// Shared header: the mobile menu button and every dropdown group
+// (.nav-group > .nav-toggle + .nav-panel). Each button controls its own
+// panel and only one panel is open at a time. Every listener is tied to
+// `signal`, so a language switch or remount removes them with the timers.
 export function mountHeader(signal) {
   const header = document.querySelector(".site"),
     menu = header.querySelector(".menu"),
     nav = header.querySelector("#navigation");
-  const group = nav.querySelector(".sol-nav");
-  const trigger = group.querySelector("#solution-toggle");
-  const list = group.querySelector("#solution-menu");
+  const groups = [...nav.querySelectorAll(".nav-group")].map((root) => ({
+    root,
+    key: root.dataset.menu,
+    trigger: root.querySelector(".nav-toggle"),
+    panel: root.querySelector(".nav-panel"),
+  }));
   const mobile = matchMedia("(max-width: 1023px)");
+  const on = (target, type, handler, options = {}) =>
+    target.addEventListener(type, handler, { ...options, signal });
   let timer;
-  let hoverOnly = false;
+  let open = null; // the group whose panel is visible
+  let hoverOnly = false; // opened by mouse hover, not pinned by a click
 
-  function disclose(open, hover = false) {
+  function report(key) {
+    const detail = {
+      event: "navigation_menu_opened",
+      menu: key,
+      language: document.documentElement.lang,
+    };
+    window.dispatchEvent(new CustomEvent("firstchair:analytics", { detail }));
+    window.dataLayer?.push(detail);
+  }
+  function disclose(group, show, hover = false) {
     clearTimeout(timer);
-    hoverOnly = hover;
-    list.hidden = !open;
-    trigger.setAttribute("aria-expanded", String(open));
+    hoverOnly = show && hover;
+    for (const g of groups) {
+      const visible = show && g === group;
+      g.panel.hidden = !visible;
+      g.trigger.setAttribute("aria-expanded", String(visible));
+    }
+    const previous = open;
+    open = show ? group : null;
+    if (open && open !== previous) report(open.key);
   }
-  function toggle(open) {
-    if (!open) disclose(false);
-    nav.classList.toggle("open", open);
-    menu.setAttribute("aria-expanded", String(open));
+  const closeAll = () => disclose(null, false);
+  function toggle(show) {
+    if (!show) closeAll();
+    nav.classList.toggle("open", show);
+    menu.setAttribute("aria-expanded", String(show));
   }
+  const links = (group) => [...group.panel.querySelectorAll("a")];
 
-  menu.onclick = () => {
-    const open = !nav.classList.contains("open");
-    toggle(open);
-    if (open) {
+  on(menu, "click", () => {
+    const show = !nav.classList.contains("open");
+    toggle(show);
+    if (show) {
       nav.scrollTop = 0;
-      trigger.focus({ preventScroll: true });
+      groups[0]?.trigger.focus({ preventScroll: true });
     }
-  };
-  trigger.onclick = () => disclose(list.hidden || hoverOnly);
-  trigger.onkeydown = (e) => {
-    if (e.key === "ArrowDown") {
+  });
+  for (const group of groups) {
+    const { root, trigger, panel } = group;
+    on(trigger, "click", () => disclose(group, open !== group || hoverOnly));
+    on(trigger, "keydown", (e) => {
+      if (e.key !== "ArrowDown") return;
       e.preventDefault();
-      disclose(true);
-      list.querySelector("a").focus();
-    }
-  };
-  group.onpointerenter = (e) => {
-    clearTimeout(timer);
-    if (!mobile.matches && e.pointerType === "mouse" && list.hidden)
-      timer = setTimeout(() => disclose(true, true), 100);
-  };
-  group.onpointerleave = (e) => {
-    clearTimeout(timer);
-    if (
-      !mobile.matches &&
-      e.pointerType === "mouse" &&
-      !list.contains(document.activeElement)
-    )
-      timer = setTimeout(() => disclose(false), 180);
-  };
-  nav.onclick = (event) => {
+      disclose(group, true);
+      links(group)[0]?.focus();
+    });
+    // Arrow keys move between the panel's links; Tab keeps its usual order.
+    on(panel, "keydown", (e) => {
+      const items = links(group),
+        i = items.indexOf(document.activeElement);
+      const next = {
+        ArrowDown: i + 1,
+        ArrowUp: i - 1,
+        Home: 0,
+        End: items.length - 1,
+      }[e.key];
+      if (next === undefined || i < 0) return;
+      e.preventDefault();
+      if (next < 0) trigger.focus();
+      else items[Math.min(next, items.length - 1)].focus();
+    });
+    on(root, "pointerenter", (e) => {
+      clearTimeout(timer);
+      if (!mobile.matches && e.pointerType === "mouse" && open !== group)
+        timer = setTimeout(() => disclose(group, true, true), 100);
+    });
+    on(root, "pointerleave", (e) => {
+      clearTimeout(timer);
+      if (
+        !mobile.matches &&
+        e.pointerType === "mouse" &&
+        open === group &&
+        !root.contains(document.activeElement)
+      )
+        timer = setTimeout(closeAll, 180);
+    });
+  }
+  on(nav, "click", (event) => {
     const link = event.target.closest("a");
     if (!link) return;
+    const from = groups.find((g) => g.panel.contains(link));
     // A dialog opened from a menu link needs a visible focus return point.
-    if (list.contains(link) && document.querySelector("dialog[open]")) {
-      document.querySelector("dialog[open]").addEventListener(
+    const dialog = document.querySelector("dialog[open]");
+    if (from && dialog) {
+      dialog.addEventListener(
         "close",
         () => {
           if (location.hash !== "#contact")
-            (mobile.matches ? menu : trigger).focus({ preventScroll: true });
+            (mobile.matches ? menu : from.trigger).focus({
+              preventScroll: true,
+            });
         },
         { once: true, signal },
       );
     }
     toggle(false);
-  };
-  document.addEventListener(
-    "keydown",
-    (event) => {
-      if (event.key !== "Escape") return;
-      if (!list.hidden) {
-        disclose(false);
-        trigger.focus();
-      } else if (nav.classList.contains("open")) {
-        toggle(false);
-        menu.focus();
-      }
-    },
-    { signal },
-  );
+  });
+  on(document, "keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (open) {
+      const { trigger } = open;
+      closeAll();
+      trigger.focus();
+    } else if (nav.classList.contains("open")) {
+      toggle(false);
+      menu.focus();
+    }
+  });
 
+  // Pressing another toggle moves focus before its click. Closing the open
+  // panel on that focus would shift the stacked mobile accordions under the
+  // pointer, so the click itself decides which panel stays open.
+  let pressing = false;
+  on(nav, "pointerdown", (e) => {
+    pressing = !!e.target.closest(".nav-toggle");
+  });
   function outside(event) {
-    if (!group.contains(event.target)) disclose(false);
+    if (event.type === "focusin" && pressing) return;
+    if (event.type === "click") pressing = false;
+    if (open && !open.root.contains(event.target)) closeAll();
     if (!nav.contains(event.target) && !menu.contains(event.target))
       toggle(false);
   }
-  document.addEventListener("click", outside, { signal });
-  document.addEventListener("focusin", outside, { signal });
+  on(document, "click", outside);
+  on(document, "focusin", outside);
   signal.addEventListener("abort", () => clearTimeout(timer), { once: true });
-  mobile.addEventListener("change", () => toggle(false), { signal });
+  on(mobile, "change", () => toggle(false));
 
   const shade = () => header.classList.toggle("scrolled", scrollY > 4);
-  addEventListener("scroll", shade, { passive: true, signal });
+  on(window, "scroll", shade, { passive: true });
   shade();
 }
