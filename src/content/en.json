@@ -25,6 +25,15 @@
     "explore": "Explore Revenue Cloud"
   },
   "partners": "Partners & technologies",
+  "servicesMenu": {
+    "all": "Explore All Services",
+    "hints": ["From discovery to go-live", "A bounded deliverable in your project", "Specialists under your direction", "Support and improvements after launch"],
+    "tools": "Tools",
+    "finder": "Find your engagement model",
+    "comparison": "Compare models",
+    "team": "Build your team",
+    "help": "Not sure which model fits?"
+  },
   "solutions": {
     "overviewLink": "Explore Quote-to-Cash",
     "eyebrow": "Our solutions",
@@ -221,6 +230,7 @@
     "title": "How can we join your team?",
     "description": "We can lead your implementation, take on part of an active project or bring a specialist into your next sprint.",
     "details": "See how it works",
+    "all": "Explore All Services",
     "items": [
       {
         "name": "Implementation",
@@ -345,6 +355,7 @@
       "resources": "Resources"
     },
     "links": {
+      "servicesIndex": "All Services",
       "quoteToCash": "Quote-to-Cash",
       "about": "About FirstChair",
       "experience": "Our Revenue Cloud Experience",

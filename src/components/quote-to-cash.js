@@ -1,4 +1,5 @@
 import { icon, arrow } from "./icons.js";
+import { servicesLink } from "./process-link.js";
 import { href, external, linkAttrs } from "../config/routes.js";
 import {
   deal,
@@ -123,7 +124,7 @@ export function consulting(c, q, lang) {
  <thead role="rowgroup"><tr role="row">${each(s.headers, (label) => `<th scope="col" role="columnheader">${label}</th>`)}</tr></thead>
  <tbody role="rowgroup">${each(s.rows, ([name, ...entries]) => `<tr role="row"><th scope="row" role="rowheader">${name}</th>${each(entries, (v, i) => `<td role="cell" data-label="${s.headers[i + 1]}">${v}</td>`)}</tr>`)}</tbody></table></div>
  <a class="rc-text" href="#contact" data-interest="integration">${q.lead.services.integration} ${arrow}</a></div></section>
- <section id="method" class="wrap rc-block rc-duo"><div>${head(m)}<p class="qt-note">${m.scope}</p></div>
+ <section id="method" class="wrap rc-block rc-duo"><div>${head(m)}<p class="qt-note">${m.scope}</p>${servicesLink(lang)}</div>
  <div class="qt-steps">${each(m.items, ([title, body, deliverable], i) => `<details name="method" ${i ? "" : "open"}><summary><b>0${i + 1}</b>${title}</summary><p>${body}</p><strong>${deliverable}</strong></details>`)}</div></section>
  <section class="qt-dark" id="experience"><div class="wrap rc-block"><div><div class="tag">${w.tag}</div><h2>${w.title}</h2><p>${w.text}</p><a class="rc-text" ${linkAttrs(external.appExchange)}>${w.link} ${arrow}</a></div><div class="qt-years"><b>${c.experience.value}</b>${w.years}</div></div></section>
  <section class="wrap rc-block rc-faq nu-faq" id="questions"><div>${head(f)}<small>${f.docs}</small>${each(f.sources, (name, i) => `<a ${linkAttrs(refs[i])}>${name} ${arrow}</a>`)}</div>

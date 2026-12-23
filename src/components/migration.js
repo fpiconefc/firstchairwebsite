@@ -1,4 +1,5 @@
 import { icon, arrow } from "./icons.js";
+import { servicesLink } from "./process-link.js";
 import { external, href, linkAttrs } from "../config/routes.js";
 import { fields, scenarios, usd } from "../client/migration-model.js";
 import { inquiry } from "./cpq.js";
@@ -136,7 +137,7 @@ export function process(q, lang) {
    (items, i) => `<div><h3>${i ? s.roll : s.scope}</h3>
  ${each(items, ([name, body, ...steps], j) => `<details name="mg-plan-${i}" ${j ? "" : "open"}><summary>${name}</summary><p>${body}</p>${steps.length ? `<ol class="mg-timeline">${each(steps, (v) => `<li>${v}</li>`)}</ol>` : ""}</details>`)}</div>`,
  )}</div>${ref(1, lang === "es" ? labelsEs[1] : undefined)}</section>
- <section id="method" class="rc-ice"><div class="wrap rc-block rc-duo"><div>${heading(m)}</div>
+ <section id="method" class="rc-ice"><div class="wrap rc-block rc-duo"><div>${heading(m)}${servicesLink(lang)}</div>
  <div>${each(m.items, ([title, ...notes], i) => `<details name="mg-method" ${i ? "" : "open"}><summary><b>0${i + 1}</b>${title}</summary><dl>${each(notes, (v, j) => `<dt>${m.labels[j]}</dt><dd>${v}</dd>`)}</dl></details>`)}</div></div></section>`;
 }
 

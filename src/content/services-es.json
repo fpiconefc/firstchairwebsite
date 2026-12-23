@@ -1,0 +1,432 @@
+{
+  "meta": {
+    "title": "Servicios de consultoría Salesforce | FirstChair",
+    "description": "Compara las modalidades de FirstChair: implementación, project o staff augmentation y soporte gestionado. Elige la tuya y arma tu equipo Salesforce.",
+    "serviceType": "Consultoría Salesforce"
+  },
+  "hero": {
+    "crumbLabel": "Ruta de navegación",
+    "home": "Inicio",
+    "crumb": "Servicios",
+    "tag": "Consultoría Salesforce",
+    "title": "Servicios de consultoría Salesforce",
+    "description": "Desde implementaciones completas hasta especialistas Salesforce y soporte continuo. Elige cómo trabajar con FirstChair según tu proyecto, tu equipo y tus objetivos.",
+    "start": "Encuentra tu modalidad",
+    "figure": {
+      "title": "Quién hace qué en cada modalidad",
+      "goal": "Objetivo común: que el descuento aprobado en Salesforce llegue a la primera factura.",
+      "client": "Tu equipo",
+      "firstchair": "FirstChair",
+      "lead": "Dirige el día a día",
+      "shared": "La dirección es compartida",
+      "rows": {
+        "implementation": ["Aprueba decisiones y valida facturas", "Lidera el diagnóstico, la construcción y el lanzamiento", "firstchair"],
+        "projectAugmentation": ["Dirige el proyecto y acepta el resultado", "Entrega las pruebas de la integración con el ERP", "shared"],
+        "staffAugmentation": ["Asigna y prioriza cada tarea", "Suma un especialista a tus sprints", "client"],
+        "managedServices": ["Reporta problemas y define prioridades", "Investiga y corrige diferencias de facturación", "firstchair"]
+      }
+    }
+  },
+  "models": {
+    "tag": "Modalidades",
+    "title": "Cuatro formas de trabajar con FirstChair",
+    "description": "Cada modalidad reparte de forma distinta la dirección y las responsabilidades. Las cuatro comparten un mismo objetivo: que el descuento aprobado en Salesforce llegue a la primera factura.",
+    "jump": "Modalidades en esta página",
+    "labels": {
+      "fits": "Conviene cuando",
+      "another": "Considera otra modalidad cuando",
+      "client": "Tu equipo",
+      "firstchair": "FirstChair",
+      "responsibilities": "Responsabilidades",
+      "deliverable": "Entregable",
+      "limit": "Límite",
+      "example": "Ejemplo",
+      "ask": "Consulta por {model}",
+      "see": "Ver {model}"
+    },
+    "items": {
+      "implementation": {
+        "summary": "FirstChair lidera el proyecto desde el diagnóstico hasta la salida a producción. Tu equipo toma las decisiones de negocio y valida el resultado.",
+        "fits": [
+          "Vas a poner en marcha un proceso en Salesforce o a reemplazarlo de punta a punta.",
+          "Quieres un solo equipo responsable del diseño, la construcción, las pruebas y el lanzamiento."
+        ],
+        "ideal": "Un proyecto completo, del diagnóstico a producción, en el que tu equipo valida el resultado.",
+        "another": "Ya tienes quien dirija el proyecto y solo necesitas una entrega, o más personas bajo tu dirección.",
+        "anotherModel": "projectAugmentation",
+        "direction": "FirstChair lidera el plan; tu equipo aprueba las decisiones.",
+        "daily": "FirstChair coordina al equipo y el trabajo.",
+        "firstchair": "Diagnóstico, diseño de la solución, configuración, apoyo en las pruebas y plan de lanzamiento.",
+        "client": "Decisiones de negocio, acceso a personas y sistemas, y validación de cotizaciones y facturas.",
+        "scope": "La solución completa, definida durante el diagnóstico.",
+        "continuity": "Termina con la salida a producción. El soporte posterior se acuerda aparte.",
+        "deliverable": "Una solución funcionando en producción, con las decisiones documentadas.",
+        "limit": "No reemplaza las decisiones de negocio de tu equipo: tú apruebas el diseño y validas el resultado antes del lanzamiento.",
+        "example": "FirstChair implementa el flujo de la cotización a la factura para que el descuento aprobado en Salesforce llegue a la primera factura. Tu equipo de finanzas valida facturas representativas antes del lanzamiento."
+      },
+      "projectAugmentation": {
+        "summary": "Tu equipo sigue dirigiendo el proyecto y delega en FirstChair una entrega acotada con criterios de aceptación claros.",
+        "fits": [
+          "Tu proyecto ya tiene responsable, plan e hitos.",
+          "Puedes delegar una línea de trabajo con criterios de aceptación claros."
+        ],
+        "ideal": "Un proyecto en curso en el que se puede delegar una entrega acotada con criterios de aceptación.",
+        "another": "Necesitas que alguien dirija todo el proyecto o prefieres asignar cada tarea tú mismo.",
+        "anotherModel": "staffAugmentation",
+        "direction": "Tu equipo dirige el proyecto y sus hitos.",
+        "daily": "FirstChair organiza el trabajo dentro de la entrega delegada.",
+        "firstchair": "Planificar y ejecutar la entrega delegada, e informar avances y problemas.",
+        "client": "Dirección del proyecto, dependencias, criterios de aceptación y aceptación final.",
+        "scope": "Una entrega, con criterios de aceptación acordados antes de empezar.",
+        "continuity": "Termina cuando se acepta la entrega.",
+        "deliverable": "La entrega acordada, con la evidencia y los pendientes documentados.",
+        "limit": "No cubre el resto del proyecto: las decisiones y el trabajo fuera de la entrega siguen a cargo de tu equipo.",
+        "example": "Tu equipo dirige el despliegue y FirstChair prueba la integración con el ERP. Ejecutamos los casos acordados y entregamos la evidencia y los pendientes, como una factura que pierde el descuento aprobado."
+      },
+      "staffAugmentation": {
+        "summary": "Especialistas Salesforce se suman a tu equipo y trabajan en las tareas que les asignas, siguiendo tu proceso.",
+        "fits": [
+          "Necesitas más capacidad o conocimientos específicos durante un período.",
+          "Tu equipo quiere seguir definiendo las prioridades y las tareas diarias."
+        ],
+        "ideal": "Un equipo que necesita más especialistas y va a dirigir sus tareas diarias.",
+        "another": "Prefieres delegar un resultado en lugar de gestionar tareas.",
+        "anotherModel": "projectAugmentation",
+        "direction": "Tu equipo dirige el proyecto.",
+        "daily": "Tu equipo asigna y prioriza las tareas.",
+        "firstchair": "Aportar los perfiles acordados y su trabajo técnico en las tareas asignadas.",
+        "client": "Prioridades, asignación de tareas, revisiones y proceso de entrega.",
+        "scope": "Lo definen los perfiles, la dedicación y el período que acuerden.",
+        "continuity": "Durante el período acordado, que se revisa según tus necesidades.",
+        "deliverable": "Trabajo en las tareas que asigna tu equipo, dentro de tu proceso.",
+        "limit": "FirstChair no es responsable del resultado del proyecto: depende de la dirección que define tu equipo.",
+        "example": "Un desarrollador Salesforce se suma a tus sprints para corregir las reglas de descuento que impiden que el precio aprobado llegue a la factura, siguiendo tu backlog y tu proceso de entregas."
+      },
+      "managedServices": {
+        "summary": "Después del lanzamiento, FirstChair atiende incidentes y mejoras recurrentes, con prioridades que defines junto con tu equipo.",
+        "fits": [
+          "Tu solución en Salesforce ya está en producción.",
+          "Necesitas ayuda recurrente con incidentes, ajustes y mejoras."
+        ],
+        "ideal": "Un sistema en producción que necesita atención recurrente de incidentes y mejoras.",
+        "another": "Necesitas construir algo nuevo o completar un proyecto puntual.",
+        "anotherModel": "implementation",
+        "direction": "Tu equipo define las prioridades; FirstChair opera el servicio.",
+        "daily": "FirstChair gestiona la lista de incidentes y mejoras.",
+        "firstchair": "Investigar incidentes, proponer correcciones y entregar las mejoras priorizadas.",
+        "client": "Reportar problemas, definir prioridades y aprobar cambios.",
+        "scope": "Cobertura, canales y escalamiento, según lo definido en el acuerdo.",
+        "continuity": "Continua, con revisiones periódicas junto con tu equipo.",
+        "deliverable": "Incidentes resueltos y mejoras entregadas, con seguimiento periódico.",
+        "limit": "No incluye proyectos nuevos de gran tamaño; esos se definen por separado.",
+        "example": "Cuando una factura no coincide con el descuento aprobado en Salesforce, FirstChair investiga la diferencia, propone una corrección y revisa las prioridades con tu equipo con la frecuencia acordada."
+      }
+    }
+  },
+  "finder": {
+    "tag": "Buscador de modalidad",
+    "title": "Encuentra tu modalidad",
+    "description": "Cinco preguntas breves sobre tu proyecto. Tus respuestas quedan en esta página: no se guardan ni se envían.",
+    "step": "Pregunta {n} de {total}",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "finish": "Ver mi resultado",
+    "review": "Revisar respuestas",
+    "restart": "Empezar de nuevo",
+    "required": "Elige una respuesta para continuar.",
+    "questions": [
+      {
+        "short": "Situación",
+        "title": "¿En qué punto está tu proyecto Salesforce?",
+        "options": {
+          "new": "Vamos a poner en marcha o reemplazar un proceso",
+          "active": "Ya hay un proyecto en curso",
+          "live": "Nuestra solución ya está en producción",
+          "unsure": "Todavía no lo sé"
+        }
+      },
+      {
+        "short": "Resultado buscado",
+        "title": "¿Qué resultado necesitas más?",
+        "options": {
+          "solution": "Una solución funcionando, del diseño al lanzamiento",
+          "deliverable": "Una entrega concreta dentro de nuestro proyecto",
+          "capacity": "Más especialistas para nuestro equipo",
+          "support": "Soporte y mejoras continuas",
+          "unsure": "Todavía no lo sé"
+        }
+      },
+      {
+        "short": "Dirección diaria",
+        "title": "¿Quién va a dirigir el trabajo del día a día?",
+        "options": {
+          "firstchair": "FirstChair, con nuestra validación",
+          "shared": "Nosotros dirigimos el proyecto; FirstChair, una parte",
+          "client": "Nuestro equipo dirige cada tarea",
+          "unsure": "Todavía no lo sé"
+        }
+      },
+      {
+        "short": "Responsabilidad a delegar",
+        "title": "¿Qué responsabilidad quieres delegar?",
+        "options": {
+          "delivery": "Toda la entrega, del diagnóstico a producción",
+          "workstream": "Una línea de trabajo acotada, con criterios de aceptación",
+          "execution": "Tareas concretas que asigna nuestro equipo",
+          "operation": "Incidentes y mejoras después del lanzamiento",
+          "unsure": "Todavía no lo sé"
+        }
+      },
+      {
+        "short": "Continuidad",
+        "title": "¿Durante cuánto tiempo crees que vas a necesitar ayuda?",
+        "options": {
+          "project": "Hasta terminar un proyecto o una fase",
+          "period": "Durante un período definido, como algunos sprints",
+          "ongoing": "De forma continua",
+          "unsure": "Todavía no lo sé"
+        }
+      }
+    ],
+    "result": "Tu resultado",
+    "primary": "Modalidad recomendada",
+    "why": "Por qué esta modalidad",
+    "alternative": "Alternativa",
+    "change": "Qué cambiaría la recomendación",
+    "tieTitle": "Dos modalidades encajan con tus respuestas",
+    "tieText": "Tus respuestas apuntan a ambas modalidades casi por igual.",
+    "tieQuestion": "Una pregunta para decidir",
+    "unsureTitle": "Todavía no hay señales suficientes",
+    "unsureText": "Tus respuestas no apuntan con claridad a una modalidad. Estas dos son las más cercanas; una breve conversación de orientación puede ayudarte a elegir.",
+    "compare": "Comparar estas dos modalidades",
+    "add": "Agregar a mi mensaje",
+    "update": "Actualizar mi mensaje",
+    "added": "Tu resultado está en el mensaje del formulario de contacto. Puedes editarlo ahí.",
+    "orientation": "Pide una conversación de orientación",
+    "summaryTitle": "Resultado del buscador de modalidad",
+    "reasons": {
+      "situation": {
+        "new": "Vas a poner en marcha o reemplazar un proceso, lo que requiere diseñar desde el inicio.",
+        "active": "Tu proyecto ya está en curso, así que la ayuda debe sumarse a un trabajo en marcha.",
+        "live": "Tu solución ya está en producción, así que el foco es operarla y mejorarla."
+      },
+      "outcome": {
+        "solution": "Quieres una solución funcionando, entregada del diseño al lanzamiento.",
+        "deliverable": "Quieres una entrega concreta dentro de tu proyecto.",
+        "capacity": "Quieres más especialistas trabajando con tu equipo.",
+        "support": "Quieres soporte y mejoras continuas."
+      },
+      "direction": {
+        "firstchair": "Prefieres que FirstChair coordine el trabajo diario, con tu validación.",
+        "shared": "Tu equipo dirige el proyecto y FirstChair se encarga de una parte.",
+        "client": "Tu equipo quiere dirigir cada tarea."
+      },
+      "delegate": {
+        "delivery": "Quieres delegar toda la entrega.",
+        "workstream": "Quieres delegar una línea de trabajo acotada, con criterios de aceptación.",
+        "execution": "Quieres asignar tú mismo las tareas concretas.",
+        "operation": "Quieres delegar los incidentes y las mejoras después del lanzamiento."
+      },
+      "continuity": {
+        "project": "Necesitas ayuda hasta terminar un proyecto o una fase.",
+        "period": "Necesitas ayuda durante un período definido.",
+        "ongoing": "Necesitas ayuda de forma continua."
+      }
+    },
+    "changes": {
+      "implementation": "Si quieres que FirstChair se haga cargo de toda la entrega, del diagnóstico al lanzamiento, Implementación pasa a ser la mejor opción.",
+      "projectAugmentation": "Si prefieres delegar una entrega acotada mientras tu equipo sigue dirigiendo el proyecto, conviene Project Augmentation.",
+      "staffAugmentation": "Si tu equipo quiere asignar y dirigir cada tarea, conviene Staff Augmentation.",
+      "managedServices": "Cuando la solución ya esté en producción y necesites atención recurrente de incidentes y mejoras, conviene Soporte gestionado."
+    },
+    "tiebreak": {
+      "implementation|projectAugmentation": "¿Tu proyecto ya tiene responsable y plan? Si es así, Project Augmentation. Si necesitas que FirstChair lo dirija, Implementación.",
+      "implementation|staffAugmentation": "¿Quieres delegar un resultado o sumar personas que tú diriges? Un resultado apunta a Implementación; personas que diriges, a Staff Augmentation.",
+      "implementation|managedServices": "¿La solución ya está en producción? Si no, empieza con Implementación. Si ya lo está, Soporte gestionado cubre el soporte recurrente.",
+      "projectAugmentation|staffAugmentation": "¿Quién va a asignar las tareas diarias? Si FirstChair organiza el trabajo hacia una entrega acordada, Project Augmentation. Si tu equipo asigna cada tarea, Staff Augmentation.",
+      "projectAugmentation|managedServices": "¿Es una entrega puntual o un flujo recurrente de incidentes y mejoras? Lo puntual apunta a Project Augmentation; lo recurrente, a Soporte gestionado.",
+      "staffAugmentation|managedServices": "¿Quieres personas que trabajen bajo tu dirección o un servicio que FirstChair opera con prioridades acordadas? Lo primero es Staff Augmentation; lo segundo, Soporte gestionado."
+    },
+    "rules": "Cómo decide el buscador",
+    "rulesText": "Cada respuesta suma puntos a las modalidades que respalda. El resultado que buscas es lo que más pesa, seguido de quién dirige el trabajo diario y qué quieres delegar. Tu situación actual y la duración esperada solo ajustan el resultado, así que la duración por sí sola nunca lo decide. Cuando dos modalidades quedan a un punto o menos, se muestran ambas con una pregunta para distinguirlas. Si hay pocas señales, o tres o más respuestas «Todavía no lo sé», el buscador lo indica en lugar de adivinar.",
+    "guideTitle": "Guía rápida",
+    "guideHead": ["Modalidad", "Cuándo conviene", "Ejemplo ilustrativo"],
+    "guide": {
+      "implementation": ["Un proyecto completo, del diagnóstico a producción; tu equipo valida el resultado.", "FirstChair implementa el flujo de la cotización a la factura."],
+      "projectAugmentation": ["Tu equipo dirige y delega una entrega acotada con criterios de aceptación.", "FirstChair prueba la integración con el ERP y entrega la evidencia y los pendientes."],
+      "staffAugmentation": ["Tu equipo necesita perfiles y dirige sus tareas diarias.", "Un especialista se suma a tus sprints para corregir las reglas de descuento."],
+      "managedServices": ["El sistema está en producción y necesita atención recurrente de incidentes y mejoras.", "Se investigan las diferencias de facturación y se priorizan las correcciones periódicamente."]
+    },
+    "noscript": "El buscador interactivo necesita JavaScript. Abre «Cómo decide el buscador» para ver la guía rápida, compara las modalidades más abajo o escríbenos directamente."
+  },
+  "compare": {
+    "tag": "Comparación",
+    "title": "Compara las modalidades",
+    "description": "Elige entre dos y cuatro modalidades y compáralas con los mismos criterios.",
+    "legend": "Modalidades para comparar",
+    "restore": "Mostrar las cuatro",
+    "min": "Deja al menos dos modalidades seleccionadas. Elige otra antes de quitar esta.",
+    "fromFinder": "Se muestran las dos modalidades de tu resultado del buscador.",
+    "count": "{n} modalidades seleccionadas.",
+    "caption": "Comparación de las modalidades de FirstChair",
+    "criterion": "Criterio",
+    "agreed": "Se define en el acuerdo",
+    "agreedNote": "Las filas marcadas con «Se define en el acuerdo» dependen de lo que se acuerde en cada caso. Esta página no establece condiciones contractuales.",
+    "choose": "Consultar por esta modalidad",
+    "rows": {
+      "direction": "Dirección del proyecto",
+      "daily": "Gestión del día a día",
+      "firstchair": "Responsabilidad de FirstChair",
+      "client": "Responsabilidad de tu equipo",
+      "scope": "Alcance",
+      "continuity": "Continuidad",
+      "deliverable": "Entregable",
+      "ideal": "Escenario ideal",
+      "another": "Cuándo elegir otra modalidad"
+    }
+  },
+  "team": {
+    "tag": "Arma tu equipo",
+    "title": "Arma tu equipo Salesforce",
+    "description": "Define los perfiles, las cantidades y la dedicación que tienes en mente. Es un punto de partida para la conversación, sin precios, reservas ni disponibilidad garantizada.",
+    "example": "Cargar equipo de ejemplo",
+    "exampleHint": "Ejemplo: 1 arquitecto, 1 analista, 2 desarrolladores, 2 consultores, 1 QA y 1 project manager. Puedes editarlo.",
+    "reset": "Restablecer",
+    "profiles": "Perfiles",
+    "quantity": "Personas",
+    "dedication": "Dedicación",
+    "less": "Quitar un perfil de {role}",
+    "more": "Agregar un perfil de {role}",
+    "errors": {
+      "required": "Ingresa un número. Usa 0 si no necesitas este perfil.",
+      "integer": "Usa un número entero, sin decimales ni signos.",
+      "max": "Usa 10 o menos. Si necesitas un equipo más grande, descríbelo en tu mensaje."
+    },
+    "roles": ["Solution Architect", "Business Analyst", "Salesforce Developer", "Implementation Consultant", "QA Engineer", "Project Manager"],
+    "hints": [
+      "Diseña el modelo de datos, los precios y las integraciones.",
+      "Documenta procesos y criterios de aceptación.",
+      "Construye automatizaciones, código e integraciones.",
+      "Configura la plataforma y acompaña las pruebas.",
+      "Planifica y ejecuta casos de prueba con evidencia.",
+      "Coordina el plan, los riesgos y el seguimiento."
+    ],
+    "options": "Datos del proyecto",
+    "technology": "Tecnología",
+    "technologies": {
+      "tbd": "Por definir",
+      "revenueCloud": "Salesforce Revenue Cloud",
+      "nue": "Nue.io",
+      "salesforceCpq": "Salesforce CPQ",
+      "cpqMigration": "Migración de CPQ",
+      "quoteToCash": "Quote-to-Cash",
+      "other": "Otro producto de Salesforce"
+    },
+    "duration": "Duración estimada",
+    "durations": {
+      "tbd": "Por definir",
+      "short": "Hasta 3 meses",
+      "medium": "De 3 a 6 meses",
+      "long": "De 6 a 12 meses",
+      "extended": "Más de 12 meses"
+    },
+    "model": "Modalidad",
+    "decide": "Decidir más adelante",
+    "tbd": "Por definir",
+    "people": "Total de personas",
+    "fte": "Equivalente a tiempo completo (FTE)",
+    "fteShort": "FTE",
+    "fteHelp": "Personas cuenta a todos los integrantes. FTE suma la dedicación: personas × dedicación ÷ 100.",
+    "ftePending": "Define la dedicación de cada perfil seleccionado para ver el FTE.",
+    "summary": "Resumen del equipo",
+    "empty": "Agrega al menos una persona para ver el resumen.",
+    "request": "Solicita este equipo",
+    "update": "Actualizar mi equipo en el mensaje",
+    "edit": "Editar equipo",
+    "needPeople": "Agrega al menos una persona antes de solicitar este equipo. Igual puedes enviar una consulta general desde el formulario de contacto.",
+    "fixErrors": "Corrige las cantidades marcadas antes de solicitar este equipo.",
+    "added": "Tu equipo está en el mensaje del formulario de contacto. Puedes editarlo ahí.",
+    "general": "Enviar una consulta general",
+    "note": "FirstChair confirma contigo los perfiles, la dedicación y los tiempos en una conversación. Esta herramienta no reserva personas ni muestra disponibilidad.",
+    "summaryTitle": "Configuración del equipo",
+    "noscript": "Para armar tu equipo aquí se necesita JavaScript. Describe los perfiles que necesitas en el formulario de contacto y los revisaremos contigo."
+  },
+  "nearshore": {
+    "tag": "Nearshore",
+    "title": "Cómo acordamos el trabajo con un equipo en Latinoamérica",
+    "description": "Los consultores, desarrolladores, arquitectos y especialistas en calidad de FirstChair trabajan en distintos países de América. Antes de empezar, acordamos estos puntos con tu equipo en lugar de darlos por sentados.",
+    "items": [
+      ["Horarios", "Acordamos en el kickoff los horarios de reunión y los tiempos de respuesta, según tu ubicación y las personas asignadas. Las horas en común se confirman contigo, no se suponen."],
+      ["Idioma", "Acordamos el idioma de reuniones, tickets y documentación: inglés, español o ambos, según las personas involucradas."],
+      ["Responsables", "Cada servicio define un contacto de tu lado y uno en FirstChair, y quién aprueba los cambios de alcance o de prioridades."],
+      ["Seguimiento", "Acordamos cada cuánto se revisa el avance y dónde se registran las decisiones, los riesgos y los pendientes."]
+    ],
+    "note": "La cobertura y las horas en común dependen del acuerdo y de los perfiles involucrados. Las confirmamos contigo antes del kickoff."
+  },
+  "platforms": {
+    "tag": "Experiencia en Salesforce",
+    "title": "Las plataformas y procesos en los que trabajan nuestros equipos",
+    "description": "Todas las modalidades se apoyan en la misma experiencia en Salesforce. Conoce las plataformas y el proceso detrás de la primera factura.",
+    "groups": ["Plataformas", "Migración", "Proceso"],
+    "items": {
+      "revenueCloud": "Precios, contratos y facturación en Salesforce Revenue Cloud.",
+      "nue": "Suscripciones, consumo y facturación con Nue.io en Salesforce.",
+      "salesforceCpq": "Configuración, precios y aprobaciones en Salesforce CPQ.",
+      "cpqMigration": "Planifica la salida de Salesforce CPQ.",
+      "quoteToCash": "El proceso completo de la cotización a la factura."
+    }
+  },
+  "start": {
+    "tag": "Primeros pasos",
+    "title": "Cómo empieza un servicio",
+    "description": "Los mismos cuatro pasos aplican a todas las modalidades. Los tiempos dependen de tu proyecto y se acuerdan contigo.",
+    "items": [
+      ["Conversación inicial", "Hablamos de tus objetivos, tu configuración de Salesforce y las personas involucradas. Si tienes el resultado del buscador o tu equipo armado, compártelos."],
+      ["Definición del alcance", "Acordamos qué entra y qué no, los entregables esperados y cómo se validarán los resultados."],
+      ["Acuerdo de responsabilidades", "Acordamos quién dirige, quién decide, quién aprueba los cambios y cómo será el seguimiento de cada lado."],
+      ["Kickoff", "El equipo se reúne, confirma accesos, horarios y canales, y empieza con las primeras tareas."]
+    ]
+  },
+  "evidence": {
+    "tag": "Experiencia",
+    "title": "Lo que FirstChair ya publicó",
+    "items": [
+      ["3+ años", "aportando equipos de implementación a empresas que adoptan Salesforce Revenue Cloud.", "Conoce Revenue Cloud"],
+      ["AppExchange", "El perfil de FirstChair como partner de consultoría está publicado en Salesforce AppExchange.", "Ver el perfil en AppExchange"],
+      ["América", "Consultores, desarrolladores, arquitectos y especialistas en calidad de Salesforce que colaboran en toda América.", "Empleos en FirstChair"]
+    ],
+    "note": "Los ejemplos de esta página, incluido el del descuento en la primera factura, son ilustrativos. No describen a un cliente en particular."
+  },
+  "faq": {
+    "tag": "Preguntas frecuentes",
+    "title": "Preguntas sobre las modalidades",
+    "items": [
+      ["¿Cómo elijo una modalidad?", "Empieza por el resultado que necesitas y por quién va a dirigir el trabajo diario. Una solución completa apunta a Implementación; una entrega acotada dentro de tu proyecto, a Project Augmentation; más especialistas bajo tu dirección, a Staff Augmentation; soporte recurrente después del lanzamiento, a Soporte gestionado. El buscador recorre estas preguntas y podemos confirmar la elección en una primera conversación."],
+      ["¿Quién dirige el trabajo en cada modalidad?", "En Implementación, FirstChair lidera el plan y tu equipo aprueba las decisiones. En Project Augmentation, tu equipo dirige el proyecto y FirstChair organiza la entrega delegada. En Staff Augmentation, tu equipo asigna y prioriza las tareas. En Soporte gestionado, tu equipo define las prioridades y FirstChair opera el servicio."],
+      ["¿Cómo se define el alcance?", "El alcance se acuerda antes de empezar: qué incluye, qué no, los entregables esperados y cómo se validarán. En Staff Augmentation, el acuerdo se centra en los perfiles, la dedicación y el período, en lugar de un entregable."],
+      ["¿Podemos combinar modalidades o trabajar junto a nuestro equipo?", "Las modalidades se pueden combinar. Por ejemplo, un proyecto puede empezar como Implementación y continuar con Soporte gestionado después del lanzamiento, o especialistas pueden sumarse a tu equipo mientras FirstChair entrega otra línea de trabajo. Cada parte tiene su propio alcance y sus responsabilidades."],
+      ["¿Qué pasa después de la salida a producción?", "Implementación y Project Augmentation terminan cuando se acepta el resultado acordado. Si necesitas ayuda después, Soporte gestionado cubre incidentes y mejoras recurrentes, con la cobertura y el escalamiento definidos en el acuerdo."]
+    ]
+  },
+  "lead": {
+    "tag": "Contacto",
+    "title": "Habla con un experto en Salesforce",
+    "description": "Cuéntanos sobre tu proyecto. Puedes agregar al mensaje el resultado del buscador o la configuración de tu equipo.",
+    "subject": "FirstChair | Servicios de consultoría Salesforce",
+    "name": "Nombre completo",
+    "email": "Correo de trabajo",
+    "company": "Empresa",
+    "model": "Modalidad",
+    "help": "Ayúdame a elegir",
+    "technology": "Tecnología",
+    "message": "Mensaje",
+    "messageHint": "Escribe con tus palabras. Los resúmenes de las herramientas se agregan solo si tú lo eliges.",
+    "submit": "Abrir borrador de correo",
+    "note": "Se abre en tu aplicación de correo un borrador dirigido a info@firstchairservices.com. No se envía nada hasta que lo envíes tú.",
+    "copy": "Copiar mensaje",
+    "copied": "Mensaje copiado. Pégalo en un correo a info@firstchairservices.com.",
+    "copyFail": "No es posible copiar aquí. Selecciona el texto del mensaje y cópialo manualmente.",
+    "direct": "¿Prefieres escribir directamente?",
+    "invalid": "Completa los campos marcados para abrir el borrador."
+  }
+}

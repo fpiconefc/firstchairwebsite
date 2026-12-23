@@ -112,7 +112,7 @@ ${capabilities(n)}
 ${industries(n)}
 ${integrations(n)}
 ${comparison(c, n, lang)}
-${services(n)}
+${services(n, lang)}
 ${processLink(c, lang, "nue")}
 ${questions(n)}
 ${inquiry(n)}

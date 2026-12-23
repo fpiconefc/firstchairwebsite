@@ -1,4 +1,5 @@
 import { arrow } from "./icons.js";
+import { servicesLink } from "./process-link.js";
 import { external, href, linkAttrs } from "../config/routes.js";
 import { nueLogo } from "./nue-simulator.js";
 import {
@@ -410,7 +411,7 @@ export function comparison(c, q, lang) {
 }
 
 // ---- 10 Services --------------------------------------------------------------------
-export function services(q) {
+export function services(q, lang) {
   const s = q.services;
   const glyph = {
     health: "stethoscope",
@@ -432,6 +433,7 @@ export function services(q) {
       </li>`,
     )}</ol>
     <p class="nu-nearshore cq-nearshore">${s.nearshore}</p>
+    ${servicesLink(lang)}
   </section>`;
 }
 

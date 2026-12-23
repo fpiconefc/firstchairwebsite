@@ -32,11 +32,11 @@ The build generates `dist/`. English is available at `/` and `/en/`, and Spanish
 
 `src/config/routes.js` holds the final URL of every planned page and the destination used until it is published. Revenue Cloud, Nue.io and Salesforce CPQ have their own pages. The global Solutions menu, Home cards, and footer use the same destinations. The Nue.io partner logo also links to its localized page. CPQ Migration (`/en/solutions/salesforce-cpq-migration/`, `/es/soluciones/migracion-salesforce-cpq/`) has a dedicated page. A separate renewal example under the Home cards opens the original calculator. Careers links to the bilingual design preview. About uses the current page on firstchairservices.com. Blog uses the Resources section. Customer Stories and the legal pages have no destination yet, so they are not rendered. After building a page, set `published: true` for its route. Every link that uses the route updates, including all Explore Revenue Cloud links.
 
-Header and footer menus are configured in `src/config/navigation.js`. Labels are in the content files. See `docs/sanity-resources.md` for the planned Sanity integration of Resources.
+Header and footer menus are configured in `src/config/navigation.js`. Labels are in the content files. The header has two dropdowns, Solutions and Services. Each button controls its own panel, only one panel opens at a time, and on small screens both become accordions inside the menu. Footer service links go to each model's section on the Services page. Old Home links such as `/en/#staff-augmentation` still open the Home dialog. See `docs/sanity-resources.md` for the planned Sanity integration of Resources.
 
 ## Before public launch
 
-- Remove `noindex,nofollow` in `src/pages/home.js`, `src/pages/revenue.js`, `src/pages/careers.js`, `src/pages/nue.js`, `src/pages/cpq.js` and `src/pages/migration.js`.
+- Remove `noindex,nofollow` in `src/pages/home.js`, `src/pages/revenue.js`, `src/pages/careers.js`, `src/pages/nue.js`, `src/pages/cpq.js`, `src/pages/migration.js`, `src/pages/quote-to-cash.js` and `src/pages/services.js`.
 - Set `SITE_URL` in `src/config/routes.js` to the final domain. Canonical, hreflang, Open Graph and JSON-LD URLs use it.
 - Add `robots.txt` and `sitemap.xml` with both languages and their hreflang alternates.
 - Decide whether `/` redirects to `/en/` or keeps serving English with the `/en/` canonical.
@@ -179,3 +179,15 @@ The process overview lives at `/en/solutions/quote-to-cash/` and `/es/soluciones
 The before/after transaction illustrates a dropped 10% discount on 100 licenses at USD 240 each. The eight-question self-assessment suggests up to three actions, prioritizing manual work, then partially connected steps in process order. The calculator multiplies monthly task counts by minutes per task, annualizes the workload and estimates the value of time freed at the chosen hourly rate and automation percentage. Actual savings depend on costs and how the time is used. These examples are illustrative.
 
 All three tools run in the browser. Switching languages keeps in-progress answers, inputs and draft fields in memory. Sharing priorities is optional and editable. Contact opens an email draft. No CRM submission occurs. Analytics events exclude amounts, answers and contact data. Keep preview indexing disabled until launch.
+
+## Salesforce Consulting Services
+
+The engagement model page lives at `/en/services/` and `/es/servicios/` (`src/pages/services.js`, sections in `src/components/services-page.js`, styles in `src/styles/services.css`). Maintain the two `src/content/services-*.json` files together. Model names come from the site content files (`footer.links`), and every model fact on the page, in the Finder and in the comparison comes from `models.items`, so the page has one source for the four models. Each model has its own anchor (`#implementation`, `#project-augmentation`, `#staff-augmentation`, `#managed-services`). The Services menu, footer, Home services section and the commercial sections of the five solution pages link here.
+
+The rules are pure functions in `src/client/services-model.js`:
+
+- **Finder.** Each answer adds points to the models it supports: result sought ×3, daily direction and responsibility to hand over ×2, situation and continuity ×1. "Not sure" adds nothing. A model leading by more than one point is the recommendation. Within one point, both models are shown with a tie-break question. A top score under 5, or three or more "not sure" answers, is reported as not enough signal. Equal scores follow the stated result, so the first model is not a default, and continuity alone never swaps one clear result for another.
+- **Comparison.** Two to four models; removing the second-to-last is refused with an explanation. Desktop starts with four, screens up to 760 px with Project and Staff Augmentation, and the Finder can select its two models.
+- **Team Builder.** People is the head count; FTE is the sum of people × dedication ÷ 100, shown only when every selected profile has a dedication. Quantities are whole numbers from 0 to 10.
+
+Tool summaries reach the contact message only when the visitor asks. A repeated request replaces the previous block if it is unchanged and otherwise adds only missing lines. Switching languages keeps answers, comparison, team and form fields in memory and translates unedited summaries. The form opens an email draft to info@firstchairservices.com or copies the message. Nothing is sent or stored, and analytics events carry no entered values. The examples are illustrative; the page shows no prices, availability or contract terms.

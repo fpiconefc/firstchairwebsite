@@ -4,6 +4,7 @@ import { checkCareers } from "./careers-browser.js";
 import { checkRevenue } from "./revenue-browser.js";
 import { checkNue } from "./nue-browser.js";
 import { checkCpq } from "./cpq-browser.js";
+import { checkServices } from "./services-browser.js";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { mkdirSync } from "node:fs";
@@ -82,7 +83,7 @@ try {
       if (width >= 1024) {
         assert.equal(
           await page
-            .locator("#solution-toggle:visible, #navigation > a:visible")
+            .locator(".nav-toggle:visible, #navigation > a:visible")
             .count(),
           3,
         );
@@ -189,8 +190,13 @@ try {
 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${base}/en/`);
-  // Anchors are not hidden behind the sticky header.
-  await page.locator('#navigation a[href="#services"]').click();
+  // Anchors are not hidden behind the sticky header. Home keeps its #services
+  // section for old links, now with a visible link to the Services index.
+  await page.evaluate(() => (location.hash = "#services"));
+  assert.equal(
+    await page.locator("#services .svc-index").getAttribute("href"),
+    "/en/services/",
+  );
   await page.waitForFunction(
     () =>
       Math.abs(
@@ -256,8 +262,19 @@ try {
   await page.waitForURL("**/en/solutions/revenue-cloud/");
   await page.goBack();
 
-  // Footer links to services and clouds open their detail.
-  await page.locator('.siteFooter a[href="#staff-augmentation"]').click();
+  // Footer service links open the model's section on the Services page; old
+  // Home deep links still open the Home dialog. Cloud links open their detail.
+  await page
+    .locator('.siteFooter a[href="/en/services/#staff-augmentation"]')
+    .click();
+  await page.waitForURL("**/en/services/#staff-augmentation");
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#staff-augmentation").getBoundingClientRect()
+        .top >= document.querySelector(".site").getBoundingClientRect().bottom,
+  );
+  await page.goto(`${base}/en/#staff-augmentation`);
+  await page.locator("dialog[open]").waitFor();
   assert.equal(
     await page.locator("dialog h2").innerText(),
     await page.locator("#staff-augmentation h3").innerText(),
@@ -342,7 +359,7 @@ try {
   );
   await page.keyboard.press("Escape");
 
-  // Mobile menu: three links plus the contact CTA, keyboard and Escape support.
+  // Mobile menu: two dropdowns, one link and the contact CTA, keyboard and Escape support.
   await page.setViewportSize({ width: 390, height: 844 });
   const menu = page.locator(".menu");
   await menu.focus();
@@ -350,7 +367,7 @@ try {
   assert.equal(await menu.getAttribute("aria-expanded"), "true");
   assert.equal(
     await page
-      .locator("#solution-toggle:visible, #navigation > a:visible")
+      .locator(".nav-toggle:visible, #navigation > a:visible")
       .count(),
     4,
   );
@@ -404,6 +421,7 @@ try {
   await checkCpq(page, base, widths, shots);
   await checkMigration(page, base, widths, shots);
   await checkQtc(page, base, widths, shots);
+  await checkServices(page, base, widths, shots);
   assert.deepEqual(errors, []);
   console.log(
     `Browser checks passed at ${widths.length} widths and in both languages.`,
