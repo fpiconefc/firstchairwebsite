@@ -1,0 +1,501 @@
+{
+  "meta": {
+    "title": "Salesforce CPQ Migration Services & Consulting | FirstChair",
+    "description": "Compare Revenue Cloud and Nue.io, test a renewal and plan your Salesforce CPQ migration with FirstChair’s nearshore team."
+  },
+  "hero": {
+    "home": "Home",
+    "crumb": "CPQ Migration",
+    "crumbLabel": "Breadcrumb",
+    "tag": "Salesforce CPQ migration services",
+    "lead": "Salesforce CPQ Migration",
+    "emphasis": "to Revenue Cloud or Nue.io",
+    "description": "FirstChair helps you decide when to migrate, choose a platform and verify prices, contracts and renewals before go-live.",
+    "start": "Assess migration readiness",
+    "example": "Sample renewal · USD",
+    "target": "Destination",
+    "diff": "Annual difference",
+    "tryIt": "Test a pricing change",
+    "checks": ["Catalog", "Pricing", "Contracts", "Subscriptions", "Renewals"]
+  },
+  "trust": [
+    "Salesforce Consulting Partner",
+    "Revenue Cloud implementation",
+    "Nue.io consulting",
+    "Nearshore teams in the Americas"
+  ],
+  "status": {
+    "tag": "Salesforce CPQ end of sale",
+    "title": "Do you have to migrate from Salesforce CPQ?",
+    "description": "No. Salesforce has stopped selling CPQ to new customers. Existing customers can keep using it, renew licenses, add users and receive support under their agreements. Your next pricing or billing change is a better starting point for this decision.",
+    "source": "Check Salesforce’s guidance",
+    "items": [
+      [
+        "Stay on CPQ",
+        "Your catalog is stable and renewals match signed terms. Document the rules that work and revisit them before your next product launch.",
+        "Explore Salesforce CPQ"
+      ],
+      [
+        "Optimize CPQ",
+        "Sales reps correct quotes by hand or wait for approvals. Check pricing rules, custom scripts and routing before replacing the platform.",
+        "Run the CPQ health check"
+      ],
+      [
+        "Evaluate a migration",
+        "A new sales channel or usage plan changes how you sell and bill. Test one representative deal on each candidate platform.",
+        "Compare destinations"
+      ]
+    ]
+  },
+  "quiz": {
+    "tag": "Migration readiness assessment",
+    "title": "How ready are you to migrate?",
+    "description": "Seven questions separate the business case for change from the effort to move. See your result here, without sharing an email.",
+    "note": "This guide uses your answers only. A technical assessment requires access to your configuration and test data.",
+    "step": "Question",
+    "back": "Back",
+    "next": "Next",
+    "finish": "See my result",
+    "again": "Start over",
+    "result": "Your migration priorities",
+    "need": "Business need",
+    "complex": "Technical complexity",
+    "levels": ["Low", "Moderate", "High"],
+    "advice": [
+      "Keep CPQ and review it before the next product launch.",
+      "Test the biggest bottleneck in CPQ before committing to a move.",
+      "Compare Revenue Cloud and Nue.io with a sample contract and its first invoice."
+    ],
+    "effort": [
+      "Start with a renewal test.",
+      "Map dependencies and pilot one product line.",
+      "Plan a phased pilot with reconciliation and a rollback rehearsal."
+    ],
+    "risk": [
+      "Check bundle dependencies.",
+      "Check usage and pricing tiers.",
+      "Trace custom calculation code.",
+      "Reconcile billing handoffs.",
+      "Rebuild the amendment history for a sample contract."
+    ],
+    "reason": "Your main challenge and next goal drive the business need. The first five answers determine complexity.",
+    "include": "Include an editable summary in my inquiry",
+    "items": [
+      [
+        "How is your catalog structured?",
+        "Standalone products",
+        "Bundles with options",
+        "Interdependent configurations"
+      ],
+      [
+        "How do you price deals?",
+        "Fixed fees",
+        "Subscriptions",
+        "Usage-based",
+        "Hybrid pricing"
+      ],
+      [
+        "How much custom logic runs in CPQ?",
+        "Standard setup",
+        "Custom price rules",
+        "Apex or Quote Calculator Plugins"
+      ],
+      [
+        "Where do you bill customers?",
+        "Manually",
+        "Salesforce Billing",
+        "External ERP",
+        "Several connected systems"
+      ],
+      [
+        "How do contracts change?",
+        "Simple renewals",
+        "Mid-term changes",
+        "Multi-year deals with scheduled changes"
+      ],
+      [
+        "What gets in the way most often?",
+        "No recurring issues",
+        "Slow quotes",
+        "Rule maintenance",
+        "Scaling sales volume",
+        "Launching new pricing models"
+      ],
+      [
+        "What is your next goal?",
+        "Maintain current operations",
+        "Expand capabilities",
+        "Redesign quote-to-cash"
+      ]
+    ]
+  },
+  "paths": {
+    "tag": "Migration destinations",
+    "title": "Revenue Cloud or Nue.io?",
+    "description": "Compare the same transaction in both systems. Add seats halfway through the term, then reconcile the renewal and the next invoice with Finance.",
+    "cards": [
+      "Evaluate Revenue Cloud Advanced when your team needs shared pricing across sales channels, product constraints and order orchestration on Salesforce. Salesforce also uses the name Agentforce Revenue Management.",
+      "Evaluate Nue.io when your team sells subscriptions alongside prepaid credits or consumption. Test how a plan change affects remaining credits, overages and the next bill."
+    ],
+    "explore": "Explore",
+    "criterion": "Decision",
+    "rows": [
+      [
+        "Architecture",
+        "Salesforce core objects and APIs",
+        "CPQ managed package in Salesforce plus Nue cloud services for post-sale data"
+      ],
+      [
+        "Pricing",
+        "Pricing procedures, attributes and selling models",
+        "Subscriptions, usage, credits and scheduled changes"
+      ],
+      [
+        "Lifecycle",
+        "Contracts, assets and order orchestration",
+        "Plan changes, aligned end dates and renewals"
+      ],
+      [
+        "Billing",
+        "Scope Revenue Cloud Billing and its license separately",
+        "Validate metering, credit balances and invoicing scope"
+      ],
+      [
+        "Pilot test",
+        "Reprice a bundle across two channels",
+        "Upgrade a prepaid plan mid-cycle"
+      ]
+    ]
+  },
+  "mapping": {
+    "tag": "Migration mapping",
+    "title": "What happens to your existing CPQ configuration?",
+    "description": "Select a record or rule to see what to check in each destination. These are review steps, not automatic conversions.",
+    "check": "Validation test",
+    "risk": "Risk",
+    "items": [
+      [
+        "Products & bundles",
+        "Map options to attributes and configuration constraints.",
+        "Rebuild bundles with required options.",
+        "Try to remove a required item.",
+        "Incomplete orders"
+      ],
+      [
+        "Price rules",
+        "Sequence adjustments in pricing procedures.",
+        "Check rates by segment and currency.",
+        "Reprice the same deal for two regions.",
+        "Incorrect net price"
+      ],
+      [
+        "Discount schedules",
+        "Model volume tiers and customer exceptions.",
+        "Check tier boundaries and negotiated terms.",
+        "Compare 99, 100 and 101 seats at a 100-seat threshold.",
+        "Unintended discounts"
+      ],
+      [
+        "Product rules",
+        "Revisit invalid combinations in the configurator.",
+        "Verify selection constraints for each bundle.",
+        "Try an incompatible pair.",
+        "Invalid configuration"
+      ],
+      [
+        "QCP scripts",
+        "Separate declarative prices from custom extensions.",
+        "Check which calculations need an integration.",
+        "Replay a quote that invokes custom code.",
+        "Missing adjustments"
+      ],
+      [
+        "Advanced Approvals",
+        "Map approval criteria and delegated owners.",
+        "Rebuild approval paths for commercial exceptions.",
+        "Test a discount above the approval limit.",
+        "Skipped approvals"
+      ],
+      [
+        "Active contracts",
+        "Map signed terms to contracts and assets.",
+        "Confirm negotiated terms on the opening order.",
+        "Compare dates and rates with the signed document.",
+        "Lost price protections"
+      ],
+      [
+        "Subscriptions",
+        "Reconcile asset quantities after amendments.",
+        "Align renewal dates and plan changes.",
+        "Add seats mid-term and renew once.",
+        "Duplicate charges"
+      ],
+      [
+        "Quote templates",
+        "Review document fields and generation tools.",
+        "Check how quote terms reach the proposal.",
+        "Compare totals and clauses in both PDFs.",
+        "Missing terms"
+      ],
+      [
+        "Integrations",
+        "Map order events to the ERP and tax services.",
+        "Confirm which system owns each billing event.",
+        "Retry an order and check the invoice count.",
+        "Duplicate invoices"
+      ],
+      [
+        "Historical data",
+        "Identify records needed for future amendments.",
+        "Define opening balances and archive references.",
+        "Trace a renewal back to a prior invoice.",
+        "Gaps in reporting"
+      ]
+    ]
+  },
+  "sim": {
+    "tag": "Migration simulator",
+    "title": "Would your customer pay the same amount?",
+    "description": "Change a pricing rule and compare the result with the signed terms. These examples use USD before tax and round each line to cents. They do not run Salesforce or Nue.io software.",
+    "titles": [
+      "Contract renewal",
+      "Mid-term amendment",
+      "Multi-year subscription"
+    ],
+    "notes": [
+      "Apply the negotiated discount first, then the renewal increase.",
+      "Bill only the new seats for the remaining whole months. Existing seats are already paid.",
+      "Compare three annual charges. The increase compounds each year on the previous rounded total."
+    ],
+    "rules": [
+      ["Keep discount and increase", "Drop discount", "Skip increase"],
+      ["Prorate added seats", "Charge a full year", "Rebill all seats"],
+      [
+        "Apply annual increases",
+        "Freeze the first price",
+        "Skip the year 3 increase"
+      ]
+    ],
+    "fields": {
+      "seats": "Licenses",
+      "price": "Annual USD per license",
+      "discount": "Discount (%)",
+      "uplift": "Annual increase (%)",
+      "added": "New licenses",
+      "months": "Months left"
+    },
+    "lines": [
+      ["List price", "After discount", "Renewal"],
+      ["Seats billed", "Months billed", "Additional charge"],
+      ["Year 1", "Year 2", "Year 3"]
+    ],
+    "rule": "Migration rule",
+    "reset": "Reset",
+    "expected": "Expected",
+    "actual": "Migrated",
+    "delta": "Difference",
+    "total": "Total",
+    "match": "Amounts match. Check dates and terms next.",
+    "fail": [
+      "Review the negotiated discount and renewal increase.",
+      "Review which seats and months were billed.",
+      "Check the scheduled increases for each year."
+    ],
+    "error": "Enter whole numbers within the limits shown."
+  },
+  "strategy": {
+    "tag": "Migration strategy",
+    "title": "How much should you change at once?",
+    "description": "Choose what to redesign, then decide who moves first. Salesforce describes four approaches for Revenue Cloud. Nue also describes starting with one new product line.",
+    "scope": "Design scope",
+    "roll": "Rollout plan",
+    "scopes": [
+      [
+        "Lift and shift",
+        "Keep current behavior where possible and verify every dependency."
+      ],
+      [
+        "Selective transformation",
+        "Keep the core model and rebuild rules that slow down sales."
+      ],
+      [
+        "Full rationalization",
+        "Simplify the catalog, pricing and transaction history together."
+      ],
+      [
+        "New business unit",
+        "Start fresh with a new product line and retain the legacy history."
+      ]
+    ],
+    "plans": [
+      [
+        "Pilot first",
+        "Test a representative product with a small team before expanding.",
+        "Pilot",
+        "Review",
+        "Expand"
+      ],
+      [
+        "Bridge",
+        "Route new sales to the target and move existing contracts at renewal. Verify licenses and coexistence limits first.",
+        "New sales",
+        "Renewals",
+        "Retire CPQ"
+      ],
+      [
+        "By cohort",
+        "Move one region, segment or business unit at a time.",
+        "Region 1",
+        "Region 2",
+        "Region 3"
+      ],
+      [
+        "Single cutover",
+        "Switch all teams together after rehearsing data loads and rollback.",
+        "Rehearse",
+        "Switch",
+        "Monitor"
+      ]
+    ]
+  },
+  "method": {
+    "tag": "Our approach",
+    "title": "How FirstChair manages a CPQ migration",
+    "description": "Agree on responsibilities, acceptance criteria and deliverables before the project starts. Confirm licensing, historical backfills and ERP work separately.",
+    "labels": ["FirstChair", "Your team", "Deliverable", "Ready when"],
+    "items": [
+      [
+        "Discovery",
+        "Inventory rules, code, records and integrations.",
+        "Share representative deals and owners.",
+        "Risk register and scope",
+        "Each critical process has a test case."
+      ],
+      [
+        "Solution design",
+        "Map the target model and select a rollout plan.",
+        "Confirm pricing policies and exceptions.",
+        "Solution design document",
+        "Sales and Finance agree on expected amounts."
+      ],
+      [
+        "Configuration",
+        "Build catalog, pricing and approval flows in a test environment.",
+        "Review pilot quotes.",
+        "Configured sandbox",
+        "Agreed scenarios produce valid quotes."
+      ],
+      [
+        "Data migration",
+        "Transform records and rehearse loads.",
+        "Resolve missing terms and duplicates.",
+        "Reconciliation report",
+        "Record counts and balances reconcile."
+      ],
+      [
+        "Parallel testing",
+        "Compare quotes, changes, renewals and invoices.",
+        "Run acceptance tests with end users.",
+        "Validation report",
+        "Owners resolve or sign off on each variance."
+      ],
+      [
+        "Go-live and support",
+        "Rehearse rollback, train users and monitor initial orders.",
+        "Authorize cutover and assign support owners.",
+        "Handover and support plan",
+        "The first live transactions reconcile."
+      ]
+    ]
+  },
+  "cost": {
+    "tag": "Timeline and cost",
+    "title": "How long does a CPQ migration take?",
+    "time": "3–6 months",
+    "text": "Salesforce’s typical range for a move to Revenue Cloud Advanced, from discovery to launch. Complex projects can take longer. This is a vendor reference specific to that destination.",
+    "price": "What determines the budget?",
+    "detail": "Catalog size, custom code, contract history, ERP connections and parallel testing shape the estimate. Bring a sample quote, a renewal and a list of systems to scope the work. We estimate Nue.io projects separately.",
+    "cta": "Discuss your migration estimate"
+  },
+  "why": {
+    "tag": "Why FirstChair",
+    "title": "One team from quote to first invoice",
+    "description": "Our nearshore consultants work with Sales, RevOps and Finance across the Americas. Start with one anonymized renewal. We compare the signed price with both systems and flag the rule behind each difference.",
+    "proof": "View FirstChair on AppExchange",
+    "sample": "Sample validation report",
+    "finding": "Renewal discount missing",
+    "detail": "The target dropped a 15% discount on 250 licenses. Restore the agreed rate and rerun the renewal before approval.",
+    "link": "Reproduce this example"
+  },
+  "faq": {
+    "tag": "Frequently asked questions",
+    "title": "Salesforce CPQ migration questions",
+    "docs": "Official sources reviewed December 22, 2026",
+    "items": [
+      [
+        "Is Salesforce discontinuing CPQ?",
+        "Salesforce has ended sales to new customers. It maintains the existing package while investing in Revenue Cloud Advanced."
+      ],
+      [
+        "Is there a mandatory migration deadline?",
+        "Salesforce has not mandated a migration. Check your contract and upcoming product launches when planning a review."
+      ],
+      [
+        "Can I renew CPQ licenses?",
+        "Yes. Existing customers can renew and add users under their agreement. Confirm commercial terms with Salesforce."
+      ],
+      [
+        "How long does it take?",
+        "Salesforce cites three to six months for a typical Revenue Cloud Advanced migration. Custom code and multiple integrations can extend the schedule."
+      ],
+      [
+        "How much will a migration cost?",
+        "Estimate implementation, data cleanup, integrations, testing and post-launch support separately from software subscriptions."
+      ],
+      [
+        "Can CPQ and Revenue Cloud coexist?",
+        "Yes, in eligible orgs provisioned for both with Revenue Cloud Advanced. Verify billing settings and supported operations before routing live deals."
+      ],
+      [
+        "Can I move active contracts and subscriptions?",
+        "Plan which agreements move now, which renew in the existing system and what stays archived. Reconcile dates, quantities and negotiated rates."
+      ],
+      [
+        "Will price rules and QCP scripts transfer?",
+        "Do not assume a direct mapping. Document the outcome of each rule, rebuild the required logic and compare real deal scenarios."
+      ],
+      [
+        "How do I choose between Revenue Cloud and Nue.io?",
+        "Test the same sale, amendment and invoice on both. Compare manual steps, integration work, license scope and ownership of billing data."
+      ],
+      [
+        "Can I migrate in phases?",
+        "Yes, when the systems can operate side by side. Pilot one product or customer group and assign a single billing owner to each contract."
+      ]
+    ]
+  },
+  "lead": {
+    "tag": "Talk to an expert",
+    "title": "Let’s plan your Salesforce CPQ migration.",
+    "description": "Tell us what needs to change. We’ll help you identify which contracts, pricing rules and integrations to review first.",
+    "subject": "FirstChair | Salesforce CPQ Migration",
+    "product": "Salesforce CPQ Migration",
+    "name": "Full name",
+    "email": "Business email",
+    "company": "Company",
+    "need": "What do you need?",
+    "choose": "Select an option",
+    "details": "Additional details (optional)",
+    "services": {
+      "assessment": "Migration assessment",
+      "revenue": "Migration to Revenue Cloud",
+      "nue": "Migration to Nue.io",
+      "optimize": "Salesforce CPQ optimization",
+      "compare": "Platform selection",
+      "estimate": "Migration cost and timeline"
+    },
+    "submit": "Open email draft",
+    "note": "Review and send the draft in your email app. This page does not send or store your inquiry.",
+    "summary": "Assessment summary (editable)"
+  }
+}

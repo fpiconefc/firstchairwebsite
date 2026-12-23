@@ -43,11 +43,11 @@ function calculator(copy, item, index) {
  </section>`;
 }
 
-// Only render local examples for solutions without a dedicated page.
+// Keep the renewal example accessible separately from the migration page.
 export function examples({ solutions: copy }) {
   return copy.items
     .map((item, index) =>
-      routes[solutionRoutes[index]].published
+      routes[solutionRoutes[index]].published && solutionRoutes[index] !== "cpqMigration"
         ? ""
         : calculator(copy, item, index),
     )
@@ -70,6 +70,7 @@ export function solutions({ solutions: copy, cta }, lang) {
    <div class="tag">${copy.eyebrow}</div><h2>${copy.title}</h2>
    <p class="sol-intro">${copy.intro}</p>
    <div class="sol-grid">${copy.items.map((item, index) => card(copy, item, index, lang)).join("")}</div>
+   <button class="renewal-example" data-example="3" aria-haspopup="dialog">${icon(7)} ${lang === "es" ? "Simular una renovación al migrar de CPQ" : "Test a CPQ renewal before migration"} ${arrow}</button>
    <div class="minor"><small>${copy.more}</small>
     ${copy.clouds.map((c, i) => `<button id="${cloudIds[i]}" data-product="${i + 4}">${icon(16 + i)}${c.name}${arrow}<template>${c.description}</template></button>`).join("")}
    </div>

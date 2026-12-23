@@ -293,10 +293,10 @@ for (const lang of ["en", "es"])
       10,
     );
 
-    // Explore links: Revenue Cloud and Nue pages, CPQ Migration still on the Home modal.
+    // Explore links: Revenue Cloud and Nue pages, CPQ Migration page.
     assert.ok(html.includes(`href="${href("revenueCloud", lang)}" data-explore="0" data-track="cpq_revenue_cloud_click"`));
     assert.ok(html.includes(`href="${href("nue", lang)}" data-explore="1" data-track="cpq_nue_click"`));
-    assert.ok(html.includes(`href="/${lang}/#cpq-migration" data-explore="3" data-track="cpq_migration_click"`));
+    assert.ok(html.includes(`href="${href("cpqMigration", lang)}" data-explore="3" data-track="cpq_migration_click"`));
 
     for (const [, link] of html.matchAll(/(?:src|href)="([/#][^"]*)"/g)) {
       const [path, id] = link.split("#");
@@ -307,8 +307,8 @@ for (const lang of ["en", "es"])
     }
   });
 
-test("every Salesforce CPQ link opens the localized page; CPQ Migration keeps its modal", () => {
-  assert.equal(routes.cpqMigration.published, false);
+test("every Salesforce CPQ link opens the localized page; CPQ Migration keeps a separate example", () => {
+  assert.equal(routes.cpqMigration.published, true);
   for (const lang of ["en", "es"]) {
     const pages = [
       "dist/" + lang + "/index.html",

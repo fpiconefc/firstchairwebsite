@@ -1,0 +1,511 @@
+{
+  "meta": {
+    "title": "Migración de Salesforce CPQ | FirstChair",
+    "description": "Compara Revenue Cloud y Nue.io, prueba una renovación y planifica tu migración de Salesforce CPQ con el equipo nearshore de FirstChair."
+  },
+  "hero": {
+    "home": "Inicio",
+    "crumb": "Migración de CPQ",
+    "crumbLabel": "Ruta de navegación",
+    "tag": "Servicios de migración",
+    "lead": "Migración de Salesforce CPQ",
+    "emphasis": "a Revenue Cloud o Nue.io",
+    "description": "FirstChair te ayuda a decidir cuándo migrar, elegir una plataforma y validar precios, contratos y renovaciones antes del cambio.",
+    "start": "Evalúa tu migración",
+    "example": "Renovación de ejemplo · USD",
+    "target": "Destino",
+    "diff": "Diferencia anual",
+    "tryIt": "Prueba un cambio de precio",
+    "checks": [
+      "Catálogo",
+      "Precios",
+      "Contratos",
+      "Suscripciones",
+      "Renovaciones"
+    ]
+  },
+  "trust": [
+    "Partner de consultoría Salesforce",
+    "Implementación de Revenue Cloud",
+    "Consultoría de Nue.io",
+    "Equipos nearshore en América"
+  ],
+  "status": {
+    "tag": "Fin de venta de Salesforce CPQ",
+    "title": "¿Es obligatorio migrar de Salesforce CPQ?",
+    "description": "No. Salesforce dejó de vender CPQ a nuevos clientes. Los clientes actuales pueden seguir usándolo, renovar licencias, agregar usuarios y recibir soporte según su contrato. Para decidir, piensa en tu próximo cambio de precios o facturación.",
+    "source": "Consulta la información de Salesforce",
+    "items": [
+      [
+        "Continuar con CPQ",
+        "Tu catálogo es estable y las renovaciones respetan lo firmado. Documenta las reglas que funcionan y revísalas antes de lanzar otro producto.",
+        "Conoce Salesforce CPQ"
+      ],
+      [
+        "Optimizar CPQ",
+        "Si el equipo corrige cotizaciones a mano o espera aprobaciones, revisa las reglas, los scripts y los circuitos de aprobación.",
+        "Revisa el estado de CPQ"
+      ],
+      [
+        "Evaluar una migración",
+        "Un nuevo canal o plan por consumo cambia tu forma de vender y facturar. Prueba una operación representativa en cada plataforma.",
+        "Compara los destinos"
+      ]
+    ]
+  },
+  "quiz": {
+    "tag": "Evaluación de migración",
+    "title": "¿Qué tan preparado estás para migrar?",
+    "description": "Siete preguntas para distinguir la necesidad de cambiar del esfuerzo de migrar. Obtén tu resultado aquí sin dejar tu correo.",
+    "note": "La orientación se basa en tus respuestas. Una evaluación técnica requiere revisar tu configuración y datos de prueba.",
+    "step": "Pregunta",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "finish": "Ver resultado",
+    "again": "Volver a empezar",
+    "result": "Tus prioridades de migración",
+    "need": "Necesidad de migrar",
+    "complex": "Complejidad técnica",
+    "levels": ["Baja", "Media", "Alta"],
+    "advice": [
+      "Mantén CPQ y revísalo antes del próximo lanzamiento.",
+      "Prueba cómo resolver el principal problema en CPQ antes de decidir migrar.",
+      "Compara Revenue Cloud y Nue.io con un contrato de ejemplo y su primera factura."
+    ],
+    "effort": [
+      "Empieza con una prueba de renovación.",
+      "Identifica dependencias y prueba una línea de productos.",
+      "Planifica un piloto por etapas con conciliación y un ensayo de reversión."
+    ],
+    "risk": [
+      "Revisa las dependencias de paquetes.",
+      "Revisa el consumo y los tramos de precios.",
+      "Revisa el código de cálculo personalizado.",
+      "Concilia los datos enviados a facturación.",
+      "Reconstruye el historial de cambios de un contrato."
+    ],
+    "reason": "Tu principal problema y tu objetivo determinan la necesidad. Las primeras cinco respuestas definen la complejidad.",
+    "include": "Incluir un resumen editable en mi consulta",
+    "items": [
+      [
+        "¿Cómo está organizado tu catálogo?",
+        "Productos individuales",
+        "Paquetes con opciones",
+        "Configuraciones interdependientes"
+      ],
+      [
+        "¿Cómo defines los precios?",
+        "Cargos fijos",
+        "Suscripciones",
+        "Por consumo",
+        "Precios híbridos"
+      ],
+      [
+        "¿Cuánta lógica personalizada usa CPQ?",
+        "Configuración estándar",
+        "Reglas de precios personalizadas",
+        "Apex o Quote Calculator Plugins"
+      ],
+      [
+        "¿Dónde facturas?",
+        "Manualmente",
+        "Salesforce Billing",
+        "ERP externo",
+        "Varios sistemas conectados"
+      ],
+      [
+        "¿Cómo cambian tus contratos?",
+        "Renovaciones simples",
+        "Cambios durante el contrato",
+        "Contratos de varios años con cambios programados"
+      ],
+      [
+        "¿Cuál es tu principal dificultad?",
+        "Sin problemas frecuentes",
+        "Cotizaciones lentas",
+        "Mantenimiento de reglas",
+        "Procesar más ventas",
+        "Lanzar nuevos modelos de precios"
+      ],
+      [
+        "¿Cuál es tu próximo objetivo?",
+        "Mantener la operación actual",
+        "Ampliar capacidades",
+        "Rediseñar el proceso de cotización a cobro"
+      ]
+    ]
+  },
+  "paths": {
+    "tag": "Destinos de migración",
+    "title": "¿Revenue Cloud o Nue.io?",
+    "description": "Compara la misma operación en ambos sistemas. Agrega licencias a mitad del contrato y concilia la renovación y la siguiente factura con Finanzas.",
+    "cards": [
+      "Evalúa Revenue Cloud Advanced si necesitas compartir precios entre canales, aplicar restricciones de configuración y coordinar pedidos en Salesforce. Salesforce también utiliza el nombre Agentforce Revenue Management.",
+      "Evalúa Nue.io si vendes suscripciones junto con créditos prepagados o consumo. Prueba cómo afecta un cambio de plan al saldo, los excedentes y la próxima factura."
+    ],
+    "explore": "Conoce",
+    "criterion": "Criterio",
+    "rows": [
+      [
+        "Arquitectura",
+        "Objetos y API de la plataforma Salesforce",
+        "Paquete gestionado de CPQ en Salesforce y servicios de nube de Nue para datos de posventa"
+      ],
+      [
+        "Precios",
+        "Procedimientos de precios, atributos y modelos de venta",
+        "Suscripciones, consumo, créditos y cambios programados"
+      ],
+      [
+        "Ciclo de vida",
+        "Contratos, activos y coordinación de pedidos",
+        "Cambios de plan, unificación de vencimientos y renovaciones"
+      ],
+      [
+        "Facturación",
+        "Evalúa Revenue Cloud Billing y su licencia por separado",
+        "Verifica el alcance de medición, saldos y facturación"
+      ],
+      [
+        "Prueba piloto",
+        "Recalcula un paquete en dos canales",
+        "Amplía un plan prepago a mitad de ciclo"
+      ]
+    ]
+  },
+  "mapping": {
+    "tag": "Mapa de migración",
+    "title": "¿Qué pasa con tu configuración actual de CPQ?",
+    "description": "Elige un dato o una regla para ver qué revisar en cada destino. Cada equivalencia requiere validación.",
+    "check": "Prueba de validación",
+    "risk": "Riesgo",
+    "items": [
+      [
+        "Productos y paquetes",
+        "Relaciona opciones con atributos y restricciones.",
+        "Recrea paquetes con sus opciones obligatorias.",
+        "Intenta eliminar un componente obligatorio.",
+        "Pedidos incompletos"
+      ],
+      [
+        "Reglas de precios",
+        "Ordena los ajustes en los procedimientos de precios.",
+        "Verifica tarifas por segmento y moneda.",
+        "Cotiza la misma operación en dos regiones.",
+        "Precio neto incorrecto"
+      ],
+      [
+        "Escalas de descuentos",
+        "Modela tramos de volumen y excepciones.",
+        "Verifica límites de tramos y condiciones negociadas.",
+        "Compara 99, 100 y 101 licencias si el umbral es 100.",
+        "Descuentos indebidos"
+      ],
+      [
+        "Reglas de producto",
+        "Revisa combinaciones inválidas en el configurador.",
+        "Verifica las restricciones de selección de cada paquete.",
+        "Prueba dos opciones incompatibles.",
+        "Configuración inválida"
+      ],
+      [
+        "Scripts de QCP",
+        "Separa precios declarativos de extensiones a medida.",
+        "Identifica cálculos que requieren integración.",
+        "Repite una cotización que ejecuta código personalizado.",
+        "Ajustes omitidos"
+      ],
+      [
+        "Aprobaciones avanzadas",
+        "Identifica criterios y responsables delegados.",
+        "Recrea los circuitos de excepción comercial.",
+        "Prueba un descuento superior al límite.",
+        "Aprobaciones omitidas"
+      ],
+      [
+        "Contratos activos",
+        "Relaciona las condiciones firmadas con contratos y activos.",
+        "Verifica las condiciones en el pedido inicial.",
+        "Compara fechas y tarifas con el documento firmado.",
+        "Pérdida de precios pactados"
+      ],
+      [
+        "Suscripciones",
+        "Concilia cantidades de activos tras las modificaciones.",
+        "Alinea fechas de renovación y cambios de plan.",
+        "Agrega licencias a mitad del plazo y renueva una vez.",
+        "Cargos duplicados"
+      ],
+      [
+        "Plantillas",
+        "Revisa campos y herramientas de generación.",
+        "Verifica cómo llegan las condiciones a la propuesta.",
+        "Compara totales y cláusulas en ambos PDF.",
+        "Cláusulas ausentes"
+      ],
+      [
+        "Integraciones",
+        "Relaciona eventos del pedido con el ERP y los impuestos.",
+        "Confirma qué sistema gestiona cada evento de facturación.",
+        "Reintenta un pedido y verifica la cantidad de facturas.",
+        "Facturas duplicadas"
+      ],
+      [
+        "Historial",
+        "Identifica registros para futuras modificaciones.",
+        "Define saldos iniciales y referencias al archivo.",
+        "Relaciona una renovación con su factura anterior.",
+        "Informes incompletos"
+      ]
+    ]
+  },
+  "sim": {
+    "tag": "Simulador de migración",
+    "title": "¿Tu cliente pagaría lo mismo?",
+    "description": "Cambia una regla y compara el resultado con las condiciones firmadas. Los ejemplos usan USD antes de impuestos y redondean cada línea a centavos. No ejecutan software de Salesforce ni de Nue.io.",
+    "titles": ["Renovación", "Modificación", "Contrato plurianual"],
+    "notes": [
+      "Aplica primero el descuento negociado y luego el incremento de renovación.",
+      "Cobra solo las licencias nuevas por los meses completos restantes. Las actuales ya se pagaron.",
+      "Compara tres cargos anuales. El incremento se aplica sobre el total redondeado del año anterior."
+    ],
+    "rules": [
+      [
+        "Conservar descuento e incremento",
+        "Omitir descuento",
+        "Omitir incremento"
+      ],
+      [
+        "Prorratear licencias adicionales",
+        "Cobrar un año completo",
+        "Volver a cobrar todas las licencias"
+      ],
+      [
+        "Aplicar incrementos anuales",
+        "Mantener el precio inicial",
+        "Omitir el ajuste del tercer año"
+      ]
+    ],
+    "fields": {
+      "seats": "Licencias",
+      "price": "USD anuales por licencia",
+      "discount": "Descuento (%)",
+      "uplift": "Incremento anual (%)",
+      "added": "Licencias nuevas",
+      "months": "Meses restantes"
+    },
+    "lines": [
+      ["Precio de lista", "Con descuento", "Renovación"],
+      ["Licencias facturadas", "Meses facturados", "Cargo adicional"],
+      ["Año 1", "Año 2", "Año 3"]
+    ],
+    "rule": "Regla de migración",
+    "reset": "Restablecer",
+    "expected": "Esperado",
+    "actual": "Migrado",
+    "delta": "Diferencia",
+    "total": "Total",
+    "match": "Los importes coinciden. Revisa las fechas y condiciones.",
+    "fail": [
+      "Revisa el descuento y el incremento pactados.",
+      "Revisa las licencias y meses facturados.",
+      "Revisa los incrementos de cada año."
+    ],
+    "error": "Ingresa números enteros dentro de los límites indicados."
+  },
+  "strategy": {
+    "tag": "Estrategia de migración",
+    "title": "¿Cuánto conviene cambiar a la vez?",
+    "description": "Decide qué rediseñar y quién migra primero. Salesforce describe cuatro enfoques para Revenue Cloud. Nue también contempla empezar por una línea nueva.",
+    "scope": "Alcance del diseño",
+    "roll": "Plan de transición",
+    "scopes": [
+      [
+        "Traslado con cambios mínimos",
+        "Conserva el comportamiento actual cuando sea posible y verifica las dependencias."
+      ],
+      [
+        "Transformación selectiva",
+        "Conserva el modelo central y rediseña reglas que retrasan las ventas."
+      ],
+      [
+        "Rediseño integral",
+        "Simplifica el catálogo, los precios y el historial de operaciones en conjunto."
+      ],
+      [
+        "Nueva unidad de negocio",
+        "Empieza con una nueva línea y conserva el historial anterior."
+      ]
+    ],
+    "plans": [
+      [
+        "Piloto inicial",
+        "Prueba un producto representativo con un grupo pequeño antes de ampliar.",
+        "Piloto",
+        "Revisión",
+        "Expansión"
+      ],
+      [
+        "Transición gradual",
+        "Procesa nuevas ventas en destino y traslada contratos al renovar. Verifica antes las licencias y los límites de coexistencia.",
+        "Ventas nuevas",
+        "Renovaciones",
+        "Retirar CPQ"
+      ],
+      [
+        "Por grupos",
+        "Migra una región, segmento o unidad de negocio a la vez.",
+        "Región 1",
+        "Región 2",
+        "Región 3"
+      ],
+      [
+        "Cambio único",
+        "Cambia todos los equipos a la vez tras ensayar cargas de datos y reversión.",
+        "Ensayo",
+        "Cambio",
+        "Control"
+      ]
+    ]
+  },
+  "method": {
+    "tag": "Nuestro enfoque",
+    "title": "Cómo gestiona FirstChair una migración de CPQ",
+    "description": "Acuerda responsabilidades, criterios de aceptación y entregables antes del proyecto. Confirma por separado licencias, carga histórica y cambios en el ERP.",
+    "labels": ["FirstChair", "Tu equipo", "Entregable", "Criterio de avance"],
+    "items": [
+      [
+        "Evaluación",
+        "Inventariamos reglas, código, datos e integraciones.",
+        "Comparte operaciones y responsables.",
+        "Registro de riesgos y alcance",
+        "Cada proceso crítico tiene una prueba."
+      ],
+      [
+        "Diseño",
+        "Diseñamos el modelo y la transición.",
+        "Confirma reglas y excepciones.",
+        "Documento de diseño",
+        "Ventas y Finanzas acuerdan los importes esperados."
+      ],
+      [
+        "Configuración",
+        "Configuramos catálogo, precios y aprobaciones en pruebas.",
+        "Revisa las cotizaciones piloto.",
+        "Entorno de prueba configurado",
+        "Los escenarios acordados generan cotizaciones válidas."
+      ],
+      [
+        "Migración de datos",
+        "Transformamos registros y ensayamos cargas.",
+        "Resuelve duplicados y condiciones faltantes.",
+        "Informe de conciliación",
+        "Coinciden los registros y los saldos."
+      ],
+      [
+        "Pruebas en paralelo",
+        "Comparamos cotizaciones, cambios, renovaciones y facturas.",
+        "Realiza pruebas con usuarios finales.",
+        "Informe de validación",
+        "Los responsables resuelven o aprueban cada diferencia."
+      ],
+      [
+        "Lanzamiento y soporte",
+        "Ensayamos la reversión, capacitamos y revisamos los primeros pedidos.",
+        "Autoriza el cambio y asigna responsables de soporte.",
+        "Plan de entrega y soporte",
+        "Las primeras operaciones reales concilian."
+      ]
+    ]
+  },
+  "cost": {
+    "tag": "Plazo y costo",
+    "title": "¿Cuánto tarda una migración de CPQ?",
+    "time": "3 a 6 meses",
+    "text": "Es el plazo típico que cita Salesforce para pasar a Revenue Cloud Advanced, desde la evaluación hasta el lanzamiento. Los proyectos complejos pueden tardar más. La referencia corresponde solo a ese destino.",
+    "price": "¿Qué determina el presupuesto?",
+    "detail": "El tamaño del catálogo, el código, el historial, las conexiones al ERP y las pruebas determinan el esfuerzo. Para estimarlo, prepara una cotización, una renovación y una lista de sistemas. Estimamos los proyectos de Nue.io por separado.",
+    "cta": "Consulta por una estimación"
+  },
+  "why": {
+    "tag": "Por qué FirstChair",
+    "title": "Un equipo desde la cotización hasta la primera factura",
+    "description": "Nuestros consultores nearshore trabajan con Ventas, RevOps y Finanzas en América. Empieza con una renovación anonimizada. Comparamos el precio firmado con ambos sistemas e identificamos la regla detrás de cada diferencia.",
+    "proof": "Ver FirstChair en AppExchange",
+    "sample": "Ejemplo de informe de validación",
+    "finding": "Falta el descuento de renovación",
+    "detail": "El sistema de destino omitió un 15 % de descuento en 250 licencias. Restablece la tarifa y repite la renovación antes de aprobarla.",
+    "link": "Reproducir el ejemplo"
+  },
+  "faq": {
+    "tag": "Preguntas frecuentes",
+    "title": "Preguntas sobre la migración de Salesforce CPQ",
+    "docs": "Fuentes oficiales revisadas el 22 de diciembre de 2026",
+    "items": [
+      [
+        "¿Salesforce retira CPQ?",
+        "Salesforce finalizó la venta a nuevos clientes. Mantiene el paquete existente e invierte en Revenue Cloud Advanced."
+      ],
+      [
+        "¿Hay una fecha límite obligatoria?",
+        "Salesforce no exige una migración. Revisa tu contrato y los próximos lanzamientos al planificar la evaluación."
+      ],
+      [
+        "¿Puedo renovar licencias de CPQ?",
+        "Sí. Los clientes actuales pueden renovar y sumar usuarios según su contrato. Confirma las condiciones con Salesforce."
+      ],
+      [
+        "¿Cuánto tarda el proyecto?",
+        "Salesforce cita entre tres y seis meses para una migración típica a Revenue Cloud Advanced. El código personalizado y las integraciones pueden extender el plazo."
+      ],
+      [
+        "¿Cuánto cuesta una migración?",
+        "Estima por separado implementación, limpieza de datos, integraciones, pruebas, soporte y suscripciones de software."
+      ],
+      [
+        "¿Pueden coexistir CPQ y Revenue Cloud?",
+        "Sí, en organizaciones habilitadas para ambos con Revenue Cloud Advanced. Verifica la configuración de facturación y las operaciones admitidas antes de procesar ventas."
+      ],
+      [
+        "¿Puedo trasladar contratos y suscripciones activos?",
+        "Define qué acuerdos migran ahora, cuáles se renuevan en el sistema anterior y qué se archiva. Concilia fechas, cantidades y tarifas."
+      ],
+      [
+        "¿Se transfieren las reglas de precios y los scripts QCP?",
+        "Cada regla requiere revisión. Documenta su resultado, reconstruye la lógica necesaria y compara operaciones representativas."
+      ],
+      [
+        "¿Cómo elijo entre Revenue Cloud y Nue.io?",
+        "Prueba la misma venta, modificación y factura en ambas. Compara pasos manuales, integraciones, licencias y gestión de datos de facturación."
+      ],
+      [
+        "¿Puedo migrar por etapas?",
+        "Sí, cuando los sistemas pueden operar en paralelo. Prueba con un producto o grupo de clientes y asigna un único responsable de facturación por contrato."
+      ]
+    ]
+  },
+  "lead": {
+    "tag": "Habla con un experto",
+    "title": "Planifiquemos tu migración de Salesforce CPQ.",
+    "description": "Cuéntanos qué necesitas cambiar. Te ayudaremos a priorizar los contratos, reglas e integraciones que conviene revisar.",
+    "subject": "FirstChair | Migración de Salesforce CPQ",
+    "product": "Migración de Salesforce CPQ",
+    "name": "Nombre completo",
+    "email": "Correo de trabajo",
+    "company": "Empresa",
+    "need": "¿Qué necesitas?",
+    "choose": "Elige una opción",
+    "details": "Detalles adicionales (opcional)",
+    "services": {
+      "assessment": "Evaluación de migración",
+      "revenue": "Migración a Revenue Cloud",
+      "nue": "Migración a Nue.io",
+      "optimize": "Optimización de Salesforce CPQ",
+      "compare": "Selección de plataforma",
+      "estimate": "Costo y plazo de migración"
+    },
+    "submit": "Abrir borrador de correo",
+    "note": "Revisa y envía el borrador en tu aplicación de correo. Esta página no envía ni almacena tu consulta.",
+    "summary": "Resumen de evaluación (editable)"
+  }
+}

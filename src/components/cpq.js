@@ -404,7 +404,7 @@ export function comparison(c, q, lang) {
     <div class="cq-explore">
       <a class="rc-outline" href="${href("revenueCloud", lang)}" data-explore="0" data-track="cpq_revenue_cloud_click">${m.explore.revenueCloud} ${arrow}</a>
       <a class="rc-outline" href="${href("nue", lang)}" data-explore="1" data-track="cpq_nue_click">${m.explore.nue} ${arrow}</a>
-      <a class="rc-outline" href="${href("cpqMigration", lang).startsWith("#") ? `/${lang}/${href("cpqMigration", lang)}` : href("cpqMigration", lang)}" data-explore="3" data-track="cpq_migration_click">${m.explore.migration} ${arrow}</a>
+      <a class="rc-outline" href="${href("cpqMigration", lang)}" data-explore="3" data-track="cpq_migration_click">${m.explore.migration} ${arrow}</a>
     </div>
   </div></section>`;
 }
@@ -463,7 +463,7 @@ export function inquiry(q) {
   return `<section id="contact"><div class="wrap rc-block rc-duo">
     <div><div class="tag">${l.tag}</div><h2>${l.title}</h2><p>${l.description}</p>
       <a class="rc-text" href="mailto:info@firstchairservices.com">info@firstchairservices.com ${arrow}</a></div>
-    <form class="rc-inquiry nu-inquiry cq-inquiry" action="mailto:info@firstchairservices.com" method="post" enctype="text/plain" data-subject="${l.subject}" novalidate>
+    <form class="rc-inquiry nu-inquiry cq-inquiry" action="mailto:info@firstchairservices.com" method="post" enctype="text/plain" data-subject="${l.subject}"${q.health ? " novalidate" : ""}>
       <small>${l.product}</small>
       <label class="nu-wide">${l.name}<input name="name" id="cq-name" autocomplete="name" required maxlength="120" pattern=".*\\S.*"></label>
       <label class="nu-wide">${l.email}<input name="email" id="cq-email" type="email" autocomplete="email" required maxlength="160"></label>
@@ -471,7 +471,7 @@ export function inquiry(q) {
       <label class="nu-wide">${l.need}<select name="service" id="cq-service" required>
         <option value="">${l.choose}</option>${each(Object.entries(l.services), ([value, text]) => `<option value="${value}">${text}</option>`)}</select></label>
       <label class="nu-wide">${l.details}<textarea name="details" id="cq-details" rows="4" maxlength="1500"></textarea></label>
-      <label class="nu-wide" hidden>${q.health.summaryTitle}<textarea id="cq-assessment" name="assessment" rows="7" maxlength="800" disabled></textarea></label>
+      <label class="nu-wide" hidden>${l.summary ?? q.health.summaryTitle}<textarea id="cq-assessment" name="assessment" rows="7" maxlength="800" disabled></textarea></label>
       <button class="pill" type="submit">${l.submit} ${arrow}</button><p class="rc-fine">${l.note}</p>
     </form>
   </div></section>`;

@@ -251,6 +251,7 @@ export function comparison(c, n, lang) {
           `<tr role="row"><th scope="row" role="rowheader">${criterion}</th><td role="cell" data-label="${m.nue}">${nue}</td><td role="cell" data-label="${m.rc}">${rc}</td></tr>`,
       )}</tbody>
     </table></div>
+    <a class="rc-text" href="${href("cpqMigration", lang)}" data-explore="3">${lang === "es" ? "Planifica tu migración de Salesforce CPQ" : "Plan your Salesforce CPQ migration"} ${arrow}</a>
     <a class="rc-text" href="${href("salesforceCpq", lang)}" data-explore="2">${m.cpqLink} ${arrow}</a>
     <div class="nu-fit">
       <div><h3>${m.nueFit}</h3><ul>${each(m.nueFitItems, (t) => `<li>${t}</li>`)}</ul></div>

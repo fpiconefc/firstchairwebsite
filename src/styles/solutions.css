@@ -553,3 +553,18 @@
     transform: none !important;
   }
 }
+
+.renewal-example {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 14px auto 0;
+  padding: 12px;
+  gap: 10px;
+  font: 600 14px/1.4 var(--head);
+  color: #113e62;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.renewal-example svg { flex: none; }
+.renewal-example:hover { text-decoration-color: #ffc607; }

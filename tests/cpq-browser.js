@@ -280,7 +280,7 @@ export async function checkCpq(page, base, widths, shots) {
     assert.equal(await $(".cq-table tbody tr").count(), 9);
     assert.equal(await $('#comparison a[data-explore="0"]').getAttribute("href"), routes.revenueCloud[lang]);
     assert.equal(await $('#comparison a[data-explore="1"]').getAttribute("href"), routes.nue[lang]);
-    assert.equal(await $('#comparison a[data-explore="3"]').getAttribute("href"), `/${lang}/#cpq-migration`);
+    assert.equal(await $('#comparison a[data-explore="3"]').getAttribute("href"), routes.cpqMigration[lang]);
     // Record the explore clicks without leaving the page.
     await page.evaluate(() =>
       document.addEventListener("click", (e) => {
@@ -417,7 +417,7 @@ export async function checkCpq(page, base, widths, shots) {
     }
     await page.goto(base + cpq[lang]);
     await $('#comparison a[data-explore="3"]').click();
-    await page.waitForURL(`**/${lang}/#cpq-migration`);
-    await $("dialog[open]").waitFor();
+    await page.waitForURL("**" + routes.cpqMigration[lang]);
+    await $("#assessment").waitFor();
   }
 }
