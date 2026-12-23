@@ -30,13 +30,13 @@ The build generates `dist/`. English is available at `/` and `/en/`, and Spanish
 
 ## Routes and temporary destinations
 
-`src/config/routes.js` holds the final URL of every planned page and the destination used until it is published. Revenue Cloud, Nue.io and Salesforce CPQ have their own pages. The global Solutions menu, Home cards, and footer use the same destinations. The Nue.io partner logo also links to its localized page. CPQ Migration (`/en/solutions/salesforce-cpq-migration/`, `/es/soluciones/migracion-salesforce-cpq/`) is unpublished and still opens on the Home with an interactive calculator and a Talk to an Expert action that preselects the relevant product and service. Careers links to the bilingual design preview. About uses the current page on firstchairservices.com. Blog uses the Resources section. Customer Stories and the legal pages have no destination yet, so they are not rendered. After building a page, set `published: true` for its route. Every link that uses the route updates, including all Explore Revenue Cloud links.
+`src/config/routes.js` holds the final URL of every planned page and the destination used until it is published. Revenue Cloud, Nue.io and Salesforce CPQ have their own pages. The global Solutions menu, Home cards, and footer use the same destinations. The Nue.io partner logo also links to its localized page. CPQ Migration (`/en/solutions/salesforce-cpq-migration/`, `/es/soluciones/migracion-salesforce-cpq/`) has a dedicated page. A separate renewal example under the Home cards opens the original calculator. Careers links to the bilingual design preview. About uses the current page on firstchairservices.com. Blog uses the Resources section. Customer Stories and the legal pages have no destination yet, so they are not rendered. After building a page, set `published: true` for its route. Every link that uses the route updates, including all Explore Revenue Cloud links.
 
 Header and footer menus are configured in `src/config/navigation.js`. Labels are in the content files. See `docs/sanity-resources.md` for the planned Sanity integration of Resources.
 
 ## Before public launch
 
-- Remove `noindex,nofollow` in `src/pages/home.js`, `src/pages/revenue.js`, `src/pages/careers.js`, `src/pages/nue.js` and `src/pages/cpq.js`.
+- Remove `noindex,nofollow` in `src/pages/home.js`, `src/pages/revenue.js`, `src/pages/careers.js`, `src/pages/nue.js`, `src/pages/cpq.js` and `src/pages/migration.js`.
 - Set `SITE_URL` in `src/config/routes.js` to the final domain. Canonical, hreflang, Open Graph and JSON-LD URLs use it.
 - Add `robots.txt` and `sitemap.xml` with both languages and their hreflang alternates.
 - Decide whether `/` redirects to `/en/` or keeps serving English with the `/en/` canonical.
@@ -154,8 +154,7 @@ in `public/images/partners/salesforce.svg`; there is no separate CPQ logo.
   `cpq_contact_submit_attempt`, `cpq_migration_click`,
   `cpq_revenue_cloud_click` and `cpq_nue_click`. Events never include names,
   emails, companies, free text, entered amounts or individual answers.
-- **CPQ Migration** keeps its provisional Home modal until its page exists.
-  Explore CPQ Migration on this page links to `/{lang}/#cpq-migration`.
+- **CPQ Migration** links to the localized migration page.
 - Use `npm run validate` and `npm run test:browser` (`tests/cpq-browser.js`).
 
 ## Careers design preview
@@ -163,3 +162,12 @@ in `public/images/partners/salesforce.svg`; there is no separate CPQ logo.
 Open `/en/careers/` or `/es/empleos/`. The build generates a shareable path for each illustrative role. The sample roles are in `src/content/positions.js`. Page copy and labels are in `src/content/careers-{en,es}.json`. Review the sample descriptions, benefits and interview steps before launch. The hero illustration is decorative.
 
 This preview has no application endpoint, persistent storage, analytics integration or CMS. Test with dummy data. The form checks fields and the selected file locally. The check button never submits anything. Before accepting applications, replace the sample roles with confirmed openings, approve the privacy notice and connect a private application service with server-side validation, restricted file access and retention controls. Keep candidate data separate from any future public vacancy content in Sanity.
+
+
+## Salesforce CPQ Migration
+
+The build renders both locales from `src/content/migration-*.json`. Edit both languages together. The page links to official status, migration, coexistence and data architecture sources in `src/components/migration.js`. Review them before changing product claims. The 3–6 month range refers only to Salesforce’s typical Revenue Cloud Advanced project, and the sample discrepancy is illustrative.
+
+The readiness guide in `src/client/migration-model.js` separates business need (highest of current obstacle and future goal) from complexity (sum of five implementation factors, moderate at 4, high at 7). These are editorial thresholds for orientation only. Visitors can opt into adding an editable summary to their email. The contact action opens a draft. No CRM connection, analytics SDK or tracking of form contents, monetary inputs or assessment answers is included.
+
+Run `npm run validate` and `npm run test:browser` with Playwright Chromium installed, or set `CHROMIUM_EXECUTABLE` to a compatible Chromium binary. Set `SCREENSHOTS` to capture the desktop and mobile pages. Keep preview indexing disabled until launch.

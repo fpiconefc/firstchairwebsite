@@ -1,3 +1,4 @@
+import { checkMigration } from "./migration-browser.js";
 import { checkCareers } from "./careers-browser.js";
 import { checkRevenue } from "./revenue-browser.js";
 import { checkNue } from "./nue-browser.js";
@@ -144,7 +145,7 @@ try {
       await page.keyboard.press("Escape");
       assert.ok(await panel.isHidden());
       if (width < 1024) await page.keyboard.press("Escape");
-      // Salesforce CPQ has its own page; CPQ Migration keeps its provisional modal.
+      // Both cards lead to dedicated pages. The renewal demo has a separate button.
       assert.equal(
         await cards.nth(2).getAttribute("href"),
         lang === "en"
@@ -152,7 +153,7 @@ try {
           : "/es/soluciones/salesforce-cpq/",
       );
       for (const index of [3]) {
-        await cards.nth(index).click();
+        await page.locator("[data-example]").click();
         const modal = page.locator("dialog[open]");
         assert.ok(
           await modal.locator(`[data-scenario="${index}"]`).isVisible(),
@@ -207,7 +208,7 @@ try {
   }
   assert.equal(await page.locator('dialog [data-scenario="2"]').count(), 0);
   for (const index of [3]) {
-    await cards.nth(index).click();
+    await page.locator("[data-example]").click();
     const dialog = page.locator("dialog");
     assert.equal(
       await dialog.locator("h2").innerText(),
@@ -239,9 +240,8 @@ try {
   assert.equal(await page.locator("dialog[open]").count(), 0);
   await page.locator("#solution-toggle").hover();
   await page.locator('#solution-menu [data-explore="3"]').click();
-  await page.waitForURL("**/en/#cpq-migration");
-  await page.locator("dialog[open]").waitFor();
-  await page.keyboard.press("Escape");
+  await page.waitForURL("**/en/solutions/salesforce-cpq-migration/");
+  await page.locator("#assessment").waitFor();
   await page.goto(base + "/en/");
 
   // All Explore Revenue Cloud CTAs share the localized product page.
@@ -293,7 +293,7 @@ try {
   // Language switch keeps the form and calculator state.
   await page.goto(base);
   await page.locator(".form input").first().fill("FirstChair test");
-  await cards.nth(3).click();
+  await page.locator("[data-example]").click();
   const slider = page.locator("dialog [data-scenario='3'] input").first();
   const amount = page.locator("dialog [data-scenario='3'] .calc b").last();
   const before = await amount.innerText();
@@ -319,7 +319,7 @@ try {
     await page.locator(".form input").first().inputValue(),
     "FirstChair test",
   );
-  await cards.nth(3).click();
+  await page.locator("[data-example]").click();
   assert.equal(await slider.inputValue(), "50");
   assert.equal(await amount.innerText(), after);
   await page.locator("[data-scenario='3'] .demohead button").click();
@@ -401,6 +401,7 @@ try {
   await checkCareers(page, base, widths, shots);
   await checkNue(page, base, widths, shots);
   await checkCpq(page, base, widths, shots);
+  await checkMigration(page, base, widths, shots);
   assert.deepEqual(errors, []);
   console.log(
     `Browser checks passed at ${widths.length} widths and in both languages.`,

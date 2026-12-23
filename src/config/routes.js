@@ -40,7 +40,7 @@ export const routes = {
     fallback: "#salesforce-cpq",
   },
   cpqMigration: {
-    published: false,
+    published: true,
     en: "/en/solutions/salesforce-cpq-migration/",
     es: "/es/soluciones/migracion-salesforce-cpq/",
     fallback: "#cpq-migration",

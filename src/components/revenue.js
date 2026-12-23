@@ -197,6 +197,7 @@ export function consulting(c, r, lang) {
       ([name, text], i) => `<article>
       ${icon([11, 7, 5, 10][i])}<h3>${name}</h3><p>${text}</p>${talk(c.cta, i)}</article>`,
     )}</div>
+    <a class="rc-text" href="${href("cpqMigration", lang)}" data-explore="3">${lang === "es" ? "Planifica tu migración de Salesforce CPQ" : "Plan your Salesforce CPQ migration"} ${arrow}</a>
     <a class="rc-text" href="${href("salesforceCpq", lang)}" data-explore="2">${h.cpqLink} ${arrow}</a>
   </section>
   <section class="rc-ice" id="experience"><div class="wrap rc-block rc-duo">

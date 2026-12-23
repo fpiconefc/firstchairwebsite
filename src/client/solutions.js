@@ -42,8 +42,11 @@ export function createState() {
 }
 export function mountSolutions(state) {
   const panels = [...document.querySelectorAll("[data-scenario]")];
-  // Published solutions are plain links. CPQ and Migration keep their live
-  // calculators until their own pages replace these fallback destinations.
+  const example = document.querySelector("[data-example]");
+  if (example) example.onclick = () => showDialog(
+    document.querySelector("#cpq-migration h3").textContent, "",
+    panels.find((el) => el.dataset.scenario === example.dataset.example),
+  );
   for (const link of document.querySelectorAll('a[data-explore][href^="#"]')) {
     const card = document.querySelector(link.hash);
     const panel = panels.find(
