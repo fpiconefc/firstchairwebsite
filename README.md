@@ -199,3 +199,13 @@ The dedicated pages live at `/en/services/staff-augmentation/` and `/es/servicio
 The explorer describes ten profiles. The five-question Role Finder scores the work, technology and project phase, considers the current team and uses autonomy to suggest a level. See `src/client/staff-model.js` for the rules and the sample team. The shared Services Team Builder adds seniority and specialization on this page. The example represents six people and five FTE. Profiles and deliverables illustrate requests, with availability to be confirmed separately.
 
 Switching languages keeps in-progress selections and manual edits in memory. The contact form prepares a draft or copies a message. No request is submitted to a CRM. Keep indexing disabled until site launch. Run `npm run validate` and `npm run test:browser` to check both languages, interactive flows and navigation.
+
+## Salesforce Managed Services
+
+The dedicated EN and ES pages are `/en/services/managed-services/` and `/es/servicios/soporte-gestionado/`. Keep both `src/content/managed-*.json` files in sync with the keys in `src/client/managed-model.js`. Navigation, Home, Services, Staff Augmentation and five solutions link to this page. Fixed solution fragments suggest editable product selections.
+
+- `#assessment` uses five answers to recommend ongoing support, transition, staff, a project, internal ownership or a review. Applying suggested tasks preserves prior choices. Incident counts never imply total monthly requests.
+- `#workflow` follows an illustrative Revenue Cloud discount discrepancy through seven stages. The first corrected invoice is shown in a test environment before deployment.
+- `#plan` lets visitors choose products, work and six requirements. The contact form receives an editable snapshot only on request. Changing languages preserves choices and manual edits in memory. Email drafts and copying are local actions. There is no CRM submission or guarantee of coverage, price or response times.
+
+The prelaunch indexing policy remains in place. Run `npm run validate` and `npm run test:browser` for both languages.

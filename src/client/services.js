@@ -37,8 +37,11 @@ const state = {
 let lifecycle, lang, copy, message, modelField;
 const sent = new Set();
 
+function pageName() {
+  return copy.managed ? "managed-services" : copy.staff ? "staff-augmentation" : "services";
+}
 function track(event, fields = {}) {
-  const detail = { event, page: copy.staff ? "staff-augmentation" : "services", language: lang, ...fields };
+  const detail = { event, page: pageName(), language: lang, ...fields };
   window.dispatchEvent(new CustomEvent("firstchair:analytics", { detail }));
   window.dataLayer?.push(detail);
 }
@@ -86,7 +89,7 @@ function mountFinder() {
   form.hidden = false;
   const link = (m) => {
     const a = document.createElement("a");
-    a.href = m === "staffAugmentation" ? copy.staffUrl : "#" + ANCHORS[m];
+    a.href = copy.detailUrls[m] ?? "#" + ANCHORS[m];
     a.textContent = copy.names[m];
     return a;
   };
@@ -131,6 +134,7 @@ function mountFinder() {
     alt.replaceChildren(link(r.alternative), " — " + copy.ideal[r.alternative]);
     one("[data-change]", result).textContent = f.changes[r.alternative];
     add.textContent = state.blocks.finder ? f.update : f.add;
+    one("[data-managed-plan]", result).hidden = !(clear && r.primary === "managedServices");
     const roles = one("[data-staff-roles]", result);
     roles.hidden = !(clear && r.primary === "staffAugmentation");
     return r;
@@ -402,7 +406,7 @@ function compose(form) {
   return all("label", form)
     .flatMap((label) => {
       const field = label.control;
-      if (!field) return [];
+      if (!field || field.disabled) return [];
       const name = label.firstChild.textContent.trim();
       const value =
         field.localName === "select"
@@ -456,12 +460,12 @@ function mountContact() {
       return;
     }
     invalid.hidden = true;
-    track("email_draft_requested", { source: copy.staff ? "staff-augmentation" : "services" });
+    track("email_draft_requested", { source: pageName() });
     location.href = `${form.getAttribute("action")}?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(compose(form))}`;
   });
 }
 
-let staffTools;
+let staffTools, managedTools;
 function mount() {
   lifecycle?.abort();
   lifecycle = new AbortController();
@@ -476,7 +480,9 @@ function mount() {
     (e) => switchLanguage(e, lifecycle.signal, mount),
     { signal: lifecycle.signal },
   );
-  if (copy.staff) {
+  if (copy.managed) {
+    managedTools({copy, state, track});
+  } else if (copy.staff) {
     const extension = staffTools({copy, state, track, signal: lifecycle.signal});
     mountTeam(extension);
   } else {
@@ -487,7 +493,9 @@ function mount() {
   }
   mountContact();
 }
-if (document.querySelector(".sa")) {
+if (document.querySelector(".ms")) {
+  ({managedTools} = await import("./managed.js"));
+} else if (document.querySelector(".sa")) {
   ({staffTools} = await import("./staff.js"));
 }
 mount();

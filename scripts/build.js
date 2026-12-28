@@ -41,6 +41,7 @@ cpSync("src/styles/quote-to-cash.css", "dist/assets/quote-to-cash.css");
 cpSync("src/styles/migration.css", "dist/assets/migration.css");
 cpSync("src/styles/cpq.css", "dist/assets/cpq.css");
 cpSync("src/styles/services.css", "dist/assets/services.css");
+cpSync("src/styles/managed.css", "dist/assets/managed.css");
 cpSync("src/styles/staff.css", "dist/assets/staff.css");
 for (const lang of ["en", "es"]) {
   const copy = JSON.parse(read(`src/content/${lang}.json`));
@@ -71,7 +72,11 @@ for (const lang of ["en", "es"]) {
   const staff = JSON.parse(read(`src/content/staff-${lang}.json`));
   const staffDir = "dist" + routes.staffAugmentation[lang];
   mkdirSync(staffDir, { recursive: true });
-  writeFileSync(staffDir + "index.html", servicesPage(copy, services, lang, staff));
+  writeFileSync(staffDir + "index.html", servicesPage(copy, services, lang, {staff}));
+  const managed = JSON.parse(read(`src/content/managed-${lang}.json`));
+  const managedDir = "dist" + routes.managedServices[lang];
+  mkdirSync(managedDir, { recursive: true });
+  writeFileSync(managedDir + "index.html", servicesPage(copy, services, lang, {managed}));
   const jobs = JSON.parse(read(`src/content/careers-${lang}.json`));
   for (const slug of ["", ...roles.map((role) => role.slug)]) {
     const path = "dist" + routes.careers[lang] + (slug ? slug + "/" : "");

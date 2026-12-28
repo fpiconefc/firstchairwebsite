@@ -1,3 +1,4 @@
+import { managedContent, managedCopy } from "../components/managed.js";
 import { staffContent, staffCopy } from "../components/staff.js";
 import { header, footer } from "../components/navigation.js";
 import {
@@ -20,9 +21,18 @@ const escape = (s) =>
   s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 const json = (data) => JSON.stringify(data).replaceAll("<", "\\u003c");
 
-export function servicesPage(c, services, lang, staff) {
-  const page = staff ? "staffAugmentation" : "services";
-  const s = staff ? staffCopy(services,staff) : services;
+export function servicesPage(c, services, lang, { staff, managed } = {}) {
+  const detail = staff || managed;
+  const page = managed
+    ? "managedServices"
+    : staff
+      ? "staffAugmentation"
+      : "services";
+  const s = managed
+    ? managedCopy(services, managed)
+    : staff
+      ? staffCopy(services, staff)
+      : services;
   const url = (key) => SITE_URL + routes[page][key];
   const canonical = url(lang),
     title = escape(s.meta.title),
@@ -60,7 +70,7 @@ export function servicesPage(c, services, lang, staff) {
         isPartOf: { "@id": website },
         breadcrumb: { "@id": canonical + "#breadcrumb" },
         mainEntity: { "@id": canonical + "#service" },
-        dateModified: "2026-12-23",
+        dateModified: "2026-12-28",
       },
       {
         "@type": "Service",
@@ -71,17 +81,19 @@ export function servicesPage(c, services, lang, staff) {
         url: canonical,
         description: s.meta.description,
         inLanguage: c.meta.locale,
-        hasOfferCatalog: staff ? undefined : {
-          "@type": "OfferCatalog",
-          name: s.models.title,
-          itemListElement: MODELS.map((m) => ({
-            "@type": "Service",
-            name: names[m],
-            description: s.models.items[m].summary,
-            url: canonical + "#" + ANCHORS[m],
-            provider: { "@id": org },
-          })),
-        },
+        hasOfferCatalog: detail
+          ? undefined
+          : {
+              "@type": "OfferCatalog",
+              name: s.models.title,
+              itemListElement: MODELS.map((m) => ({
+                "@type": "Service",
+                name: names[m],
+                description: s.models.items[m].summary,
+                url: canonical + "#" + ANCHORS[m],
+                provider: { "@id": org },
+              })),
+            },
       },
       {
         "@type": "BreadcrumbList",
@@ -99,35 +111,59 @@ export function servicesPage(c, services, lang, staff) {
             name: services.hero.crumb,
             item: SITE_URL + routes.services[lang],
           },
-          ...(staff ? [{
-            "@type": "ListItem",
-            position: 3,
-            name: s.hero.crumb,
-            item: canonical,
-          }] : []),
+          ...(detail
+            ? [
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: s.hero.crumb,
+                  item: canonical,
+                },
+              ]
+            : []),
         ],
       },
     ],
   };
   // Only the strings the browser needs to build results and summaries.
-  const copy = staff ? {
-    locale: c.meta.locale, names, team:s.team, lead:s.lead,
-    staff: {find:s.find,explore:s.explore}
-  } : {
-    staffUrl: routes.staffAugmentation[lang],
-    locale: c.meta.locale,
-    names,
-    ideal: Object.fromEntries(MODELS.map((m) => [m, s.models.items[m].ideal])),
-    labels: s.models.labels,
-    finder: s.finder,
-    compare: {
-      min: s.compare.min,
-      fromFinder: s.compare.fromFinder,
-      count: s.compare.count,
-    },
-    team: s.team,
-    lead: s.lead,
-  };
+  const copy = managed
+    ? {
+        locale: c.meta.locale,
+        lead: s.lead,
+        managed: {
+          assessment: s.assessment,
+          plan: s.plan,
+          workflow: { reset: s.workflow.reset, next: s.workflow.next },
+        },
+      }
+    : staff
+      ? {
+          locale: c.meta.locale,
+          names,
+          team: s.team,
+          lead: s.lead,
+          staff: { find: s.find, explore: s.explore },
+        }
+      : {
+          detailUrls: {
+            staffAugmentation: routes.staffAugmentation[lang],
+            managedServices: routes.managedServices[lang],
+          },
+          locale: c.meta.locale,
+          names,
+          ideal: Object.fromEntries(
+            MODELS.map((m) => [m, s.models.items[m].ideal]),
+          ),
+          labels: s.models.labels,
+          finder: s.finder,
+          compare: {
+            min: s.compare.min,
+            fromFinder: s.compare.fromFinder,
+            count: s.compare.count,
+          },
+          team: s.team,
+          lead: s.lead,
+        };
   return `<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8">
@@ -150,20 +186,27 @@ export function servicesPage(c, services, lang, staff) {
 <link rel="stylesheet" href="/assets/revenue.css">
 <link rel="stylesheet" href="/assets/nue.css">
 <link rel="stylesheet" href="/assets/services.css">
+${managed ? '<link rel="stylesheet" href="/assets/managed.css">' : ""}
 ${staff ? '<link rel="stylesheet" href="/assets/staff.css">' : ""}
 <script type="application/ld+json">${json(schema)}</script>
 <script type="module" src="/assets/services.js"></script>
 </head><body>
 <div id="root"><a class="skip" href="#main">${c.skip}</a>
 ${header(c, lang, page)}
-<main class="rc nu sv${staff ? " sa" : ""}" id="main" tabindex="-1">
-${staff ? staffContent(c,s,lang,names) : `${opening(c, s, lang, names)}
+<main class="rc nu sv${managed ? " ms" : staff ? " sa" : ""}" id="main" tabindex="-1">
+${
+  managed
+    ? managedContent(c, s, lang)
+    : staff
+      ? staffContent(c, s, lang, names)
+      : `${opening(c, s, lang, names)}
 ${models(c, s, names, lang)}
 ${finder(s, names, lang)}
 ${comparison(s, names)}
 ${teamBuilder(s, names)}
 ${nearshore(s)}
-${experience(c, s, lang)}`}
+${experience(c, s, lang)}`
+}
 ${evidence(c, s, lang)}
 ${questions(s)}
 ${contact(s, names)}

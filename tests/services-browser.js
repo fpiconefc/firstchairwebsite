@@ -322,6 +322,8 @@ export async function checkServices(page, base, widths, shots) {
     await finder.locator("[data-next]").click();
   }
   assert.equal(await result.locator("[data-title]").innerText(), "Modalidad recomendada: Soporte gestionado");
+  assert.ok(await result.locator("[data-managed-plan]").isVisible());
+  assert.equal(await result.locator("[data-managed-plan]").getAttribute("href"),routes.managedServices.es+"#plan");
   await result.locator("[data-add]").click();
   await $(".langs").click();
   await page.waitForURL((u) => u.pathname === "/en/services/");
@@ -346,10 +348,12 @@ export async function checkServices(page, base, widths, shots) {
     if (width < 1024) await $(".menu").click();
     await $("#services-toggle").click();
     const staff = hash === "#staff-augmentation";
-    const destination = staff ? routes.staffAugmentation[lang] : routes.services[lang] + hash;
+    const managed = hash === "#managed-services";
+    const destination = managed ? routes.managedServices[lang] : staff ? routes.staffAugmentation[lang] : routes.services[lang] + hash;
     await $(`#services-menu a[href="${destination}"]`).click();
     await page.waitForURL(`**${destination}`);
-    if (staff) assert.ok(await $(".sa .sv-hero").isVisible());
+    if (managed) assert.ok(await $(".ms #home").isVisible());
+    else if (staff) assert.ok(await $(".sa .sv-hero").isVisible());
     else await belowHeader(hash.slice(1));
     assert.equal(await $(".menu").getAttribute("aria-expanded"), "false");
   }

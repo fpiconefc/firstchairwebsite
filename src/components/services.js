@@ -4,14 +4,15 @@ import { href } from "../config/routes.js";
 import { serviceIds } from "../config/navigation.js";
 
 export function services(copy, lang) {
+  const pages = [null, null, "staffAugmentation", "managedServices"];
   const cards = copy.items
     .map(
       (item, i) => `
-  <${i === 2 ? `a href="${href("staffAugmentation", lang)}"` : "button"} class="svc" id="${serviceIds[i]}" data-service="${i + 1}">
+  <${pages[i] ? `a href="${href(pages[i], lang)}"` : "button"} class="svc" id="${serviceIds[i]}" data-service="${i + 1}">
    ${sculpt(i)}<h3>${item.name}</h3><p>${item.summary}</p>
    <span class="link">${copy.details}${arrow}</span>
    <template>${item.detail}</template>
-  </${i === 2 ? "a" : "button"}>`,
+  </${pages[i] ? "a" : "button"}>`,
     )
     .join("");
   return `<section id="services" class="skyPanel"><div class="wrap pad">

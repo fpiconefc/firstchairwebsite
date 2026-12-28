@@ -39,5 +39,5 @@ export function servicesLink(lang, platform) {
     lang === "es"
       ? "Compara las modalidades de trabajo con FirstChair"
       : "Compare FirstChair engagement models";
-  return `<a class="rc-text" href="${href("services", lang)}#comparison" data-services-link>${label} ${arrow}</a><div><a class="rc-text" href="${href("staffAugmentation", lang)}#focus-${platform}">${action} ${arrow}</a></div>`;
+  return `<a class="rc-text" href="${href("services", lang)}#comparison" data-services-link>${label} ${arrow}</a><div><a class="rc-text" href="${href("staffAugmentation", lang)}#focus-${platform}">${action} ${arrow}</a></div><div><a class="rc-text" href="${href("managedServices", lang)}#support-${platform}">${lang === "es" ? "Planifica el soporte después del lanzamiento" : "Plan ongoing support after launch"} ${arrow}</a></div>`;
 }

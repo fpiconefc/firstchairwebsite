@@ -124,6 +124,7 @@ export function staffContent(c, s, lang, names) {
     hero(c, s, lang) +
     `<section id="fit" class="wrap rc-block">${head(f)}
  <div class="sa-fit">${each(f.items, ([title, body], i) => `<article><span class="sv-icon">${icon([11, 21, 9, 7][i])}</span><h3>${title}</h3><p>${body}</p></article>`)}</div>
+ <div class="sa-alt"><a class="rc-text" href="${href("managedServices",lang)}">${lang === "es" ? "¿Prefieres delegar el soporte continuo? Explora el soporte gestionado" : "Want us to run ongoing support? Explore Managed Services"} ${arrow}</a></div>
  <div class="sa-alt">${f.other} <a class="rc-text" href="${href("services", lang)}#project-augmentation">${f.link} ${arrow}</a></div></section>` +
     explorer(s, lang) +
     tech(s, lang) +

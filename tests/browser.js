@@ -1,3 +1,4 @@
+import { checkManaged } from "./managed-browser.js";
 import { checkStaff } from "./staff-browser.js";
 import { checkQtc } from "./qtc-browser.js";
 import { checkMigration } from "./migration-browser.js";
@@ -362,6 +363,8 @@ try {
 
   // Mobile menu: two dropdowns, one link and the contact CTA, keyboard and Escape support.
   await page.setViewportSize({ width: 390, height: 844 });
+  // Let the breakpoint change close the previous menu before keyboard input.
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const menu = page.locator(".menu");
   await menu.focus();
   await page.keyboard.press("Enter");
@@ -424,6 +427,7 @@ try {
   await checkQtc(page, base, widths, shots);
   await checkServices(page, base, widths, shots);
   await checkStaff(page, base, widths, shots);
+  await checkManaged(page, base, widths, shots);
   assert.deepEqual(errors, []);
   console.log(
     `Browser checks passed at ${widths.length} widths and in both languages.`,
