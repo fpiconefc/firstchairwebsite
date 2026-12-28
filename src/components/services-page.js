@@ -61,6 +61,7 @@ export function models(c, s, names, lang) {
   </div>
   <div class="sv-example"><h4>${l.example}</h4><p>${x.example}</p></div>
   <a class="pill" href="#contact" data-model="${key}">${fill(l.ask, { model: names[key] })} ${arrow}</a>
+  ${key === "managedServices" ? `<div><a class="rc-text" href="${href(key, lang)}">${lang === "es" ? "Explora el soporte gestionado" : "Explore managed support"} ${arrow}</a></div>` : ""}
   ${key === "staffAugmentation" ? `<div><a class="rc-text" href="${href(key, lang)}">${lang === "es" ? "Explora los perfiles Salesforce" : "Explore Salesforce roles"} ${arrow}</a></div>` : ""}
  </article>`;
   });
@@ -101,6 +102,7 @@ export function finder(s, names, lang) {
   </div>
   <div data-tie hidden><h4>${f.tieQuestion}</h4><p data-tiebreak></p></div>
   <div class="sv-actions">
+   <a data-managed-service hidden class="rc-text" href="${href("managedServices", lang)}">${lang === "es" ? "Explora el soporte gestionado" : "Explore Managed Services"} ${arrow}</a>
    <a data-staff-roles hidden class="rc-text" href="${href("staffAugmentation", lang)}">${lang === "es" ? "Explora perfiles" : "Explore roles"} ${arrow}</a>
    <a href="#comparison" class="rc-outline" data-compare>${icon(17)} ${f.compare}</a>
    <button type="button" class="pill" data-add>${f.add}</button>
@@ -233,9 +235,21 @@ export function questions(s) {
  <div>${each(f.items, ([title, body]) => `<details><summary>${title}</summary><p>${body}</p></details>`)}</div></section>`;
 }
 
+function contactFields(s,names){
+  const {lead:l,team:t}=s;
+  if (s.assessment) return '<input id="sv-model" type="hidden" value="managedServices">';
+  return `${s.roles ? `<input id="sv-model" type="hidden" value="staffAugmentation">
+  <label class="nu-wide">${l.role}<select id="sa-profile" name="role"><option value="">${t.tbd}</option>${each(t.roles,(r,i)=>`<option value="${i}">${r}</option>`)}<option value="multi">${l.multi}</option></select></label>
+  <label>${t.level}<select id="sa-rank" name="level">${each(t.levels,(r,i)=>`<option value="${i}">${r}</option>`)}</select></label>
+  <label>${l.amount}<input id="sa-people" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="${t.tbd}"></label>
+  <label class="nu-wide">${t.duration}<select id="sa-duration" name="duration">${each(Object.entries(t.durations),([v,r])=>`<option value="${v}">${r}</option>`)}</select></label>` :
+  `<label class="nu-wide">${l.model}<select name="model" id="sv-model"><option value="help">${l.help}</option>${each(MODELS, (m) => `<option value="${m}">${names[m]}</option>`)}</select></label>`}
+  <label class="nu-wide">${l.technology}<select name="technology" id="sv-technology">${each(Object.entries(t.technologies), ([v, text]) => `<option value="${v}">${text}</option>`)}</select></label>
+  `;
+}
+
 export function contact(s, names) {
-  const l = s.lead,
-    t = s.team;
+  const l = s.lead;
   return `<section id="contact"><div class="wrap rc-block rc-duo">
  <div><div class="tag">${l.tag}</div><h2>${l.title}</h2><p>${l.description}</p>
   <p class="sv-direct">${l.direct} <a href="mailto:info@firstchairservices.com">info@firstchairservices.com</a></p></div>
@@ -243,13 +257,7 @@ export function contact(s, names) {
   <label class="nu-wide">${l.name}<input name="name" id="sv-name" autocomplete="name" required maxlength="120" pattern=".*\\S.*"></label>
   <label class="nu-wide">${l.email}<input name="email" id="sv-email" type="email" autocomplete="email" required maxlength="160"></label>
   <label class="nu-wide">${l.company}<input name="company" id="sv-company" autocomplete="organization" required maxlength="100" pattern=".*\\S.*"></label>
-  ${s.roles ? `<input id="sv-model" type="hidden" value="staffAugmentation">
-  <label class="nu-wide">${l.role}<select id="sa-profile" name="role"><option value="">${t.tbd}</option>${each(t.roles,(r,i)=>`<option value="${i}">${r}</option>`)}<option value="multi">${l.multi}</option></select></label>
-  <label>${t.level}<select id="sa-rank" name="level">${each(t.levels,(r,i)=>`<option value="${i}">${r}</option>`)}</select></label>
-  <label>${l.amount}<input id="sa-people" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="${t.tbd}"></label>
-  <label class="nu-wide">${t.duration}<select id="sa-duration" name="duration">${each(Object.entries(t.durations),([v,r])=>`<option value="${v}">${r}</option>`)}</select></label>` :
-  `<label class="nu-wide">${l.model}<select name="model" id="sv-model"><option value="help">${l.help}</option>${each(MODELS, (m) => `<option value="${m}">${names[m]}</option>`)}</select></label>`}
-  <label class="nu-wide">${l.technology}<select name="technology" id="sv-technology">${each(Object.entries(t.technologies), ([v, text]) => `<option value="${v}">${text}</option>`)}</select></label>
+  ${contactFields(s,names)}
   ${s.roles ? `<label class="nu-wide" hidden id="sa-block">${l.config}<textarea id="sa-summary" name="team" rows="6"></textarea></label><button class="rc-text" type="button" id="sa-remove" hidden>${l.clear}</button>` : ""}
   <label class="nu-wide">${l.message}<textarea name="message" id="sv-message" rows="8" maxlength="3000" aria-describedby="sv-message-hint"></textarea></label>
   <small id="sv-message-hint">${l.messageHint}</small>

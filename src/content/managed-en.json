@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "title": "Salesforce Managed Services & Nearshore Support | FirstChair",
+    "description": "Get ongoing Salesforce support from Latin America. Explore incident response, administration and improvements for Revenue Cloud, Salesforce CPQ and Nue.io.",
+    "serviceType": "Salesforce Managed Services"
+  },
+  "hero": {
+    "crumb": "Managed Services",
+    "tag": "Nearshore support from Latin America",
+    "title": "Salesforce Managed Services",
+    "description": "Keep quotes, orders and invoices in sync after go-live. Your team sets priorities. FirstChair manages recurring Salesforce incidents, administration and improvements within an agreed scope.",
+    "start": "Assess your support needs",
+    "demo": "Example incident",
+    "issue": "A missing invoice discount",
+    "ref": "Revenue Cloud · INC-042",
+    "quote": "Approved quote",
+    "invoice": "Draft invoice",
+    "variance": "Difference",
+    "discount": "10% discount applied",
+    "missing": "Discount missing",
+    "trace": "Follow the investigation"
+  },
+  "scope": {
+    "tag": "Service scope",
+    "title": "What can you hand over each month?",
+    "description": "Start with the work that keeps interrupting your team. Agree on the queue, the decision makers and the changes that require separate approval.",
+    "items": [
+      [
+        "Incident response",
+        "Trace a failed order or incorrect invoice, reproduce the issue and document the resolution."
+      ],
+      [
+        "Administration",
+        "Handle access requests, review permissions and maintain Salesforce configuration with your approvals."
+      ],
+      [
+        "Improvements",
+        "Prioritize smaller changes, refine pricing rules and test the affected quotes before release."
+      ],
+      [
+        "Integration support",
+        "Investigate failed handoffs to billing or your ERP and coordinate fixes with the teams that own each system."
+      ]
+    ],
+    "limit": "A new implementation, a platform migration or a major redesign needs its own scope. Your team keeps control of business policy, production access and release approvals.",
+    "other": "Need to direct the day-to-day work yourself?",
+    "staff": "Explore Staff Augmentation",
+    "compare": "Compare engagement models"
+  },
+  "assessment": {
+    "tag": "Support assessment",
+    "title": "Which work should you delegate?",
+    "description": "Answer five questions to see where outside support could help and what to keep in-house. No email required.",
+    "rule": "How the recommendation works",
+    "logic": "A recurring need and a request to delegate point to managed support. Direct supervision points to staffing. A defined deliverable points to project work. Incident volume, backlog and integrations shape the suggested tasks.",
+    "questions": [
+      [
+        "How much capacity does your team have?",
+        [
+          "We cover routine work and improvements",
+          "We handle routine work but need help with peaks",
+          "We lack an owner for daily support",
+          "Not sure"
+        ]
+      ],
+      [
+        "How many incidents reach your team each month?",
+        ["0 to 5", "6 to 20", "More than 20", "We don’t track this yet"]
+      ],
+      [
+        "What happens to requested improvements?",
+        [
+          "We deliver them regularly",
+          "They keep slipping into the next cycle",
+          "One large project dominates the backlog",
+          "Not sure"
+        ]
+      ],
+      [
+        "How do integrations affect support?",
+        [
+          "Issues usually stay inside Salesforce",
+          "We investigate handoffs to billing or an ERP",
+          "Several teams need to trace each failure",
+          "Not sure"
+        ]
+      ],
+      [
+        "What do you want from a partner?",
+        [
+          "Take over a recurring queue",
+          "Add specialists I can direct",
+          "Own one defined deliverable",
+          "We rely on one vendor and need a transition",
+          "Help me decide"
+        ]
+      ]
+    ],
+    "outcomes": {
+      "managed": [
+        "Delegate recurring support",
+        "Agree on the queue FirstChair will run. Keep business priorities, access approvals and release decisions with your team."
+      ],
+      "transition": [
+        "Plan a support handover",
+        "Inventory open issues, access, integrations and release procedures. Review a sample ticket together before transferring ownership."
+      ],
+      "staff": [
+        "Add specialists to your team",
+        "You want to assign the work directly. Start with the skills you lack and keep day-to-day direction in-house."
+      ],
+      "project": [
+        "Scope a defined deliverable",
+        "Agree on a single outcome, its dependencies and acceptance tests. Review ongoing support separately after launch."
+      ],
+      "internal": [
+        "Keep day-to-day support in-house",
+        "Your team appears to have room for routine work. Track recurring issues and revisit outside help when ownership or capacity changes."
+      ],
+      "uncertain": [
+        "Start with a support review",
+        "The answers do not yet establish a recurring need. Collect a sample of tickets, identify who owns them and separate incidents from new work."
+      ]
+    },
+    "step": "Question",
+    "next": "Continue",
+    "back": "Back",
+    "finish": "See recommendation",
+    "review": "Review answers",
+    "reset": "Start over",
+    "tasks": "Suggested scope",
+    "reason": "Based on your answers",
+    "workLabels": [
+      "Incident response",
+      "Administration",
+      "Improvements",
+      "Integration support",
+      "Vendor transition"
+    ],
+    "contact": "Talk to an Expert"
+  },
+  "workflow": {
+    "tag": "Interactive support workflow",
+    "title": "Where did the discount go?",
+    "description": "Finance flags a draft invoice for USD 10,000. The approved Revenue Cloud quote totals USD 9,000. Follow one illustrative incident from intake to closure.",
+    "stages": [
+      [
+        "Intake",
+        "Record the mismatch",
+        "Finance shares the quote, order and invoice references. The support team records the expected total and checks whether the invoice has been sent.",
+        "A ticket with the affected records and business impact."
+      ],
+      [
+        "Triage",
+        "Protect the billing run",
+        "Finance holds the draft. Support checks for other affected orders and escalates to the billing owner using the agreed severity rules.",
+        "A named owner, a priority and a decision on the billing run."
+      ],
+      [
+        "Investigation",
+        "Compare each handoff",
+        "The quote and order both show USD 9,000. In a test environment, the team reproduces a handoff that passes the list amount into billing instead of the discounted amount.",
+        "A reproducible mapping error between order and billing."
+      ],
+      [
+        "Resolution",
+        "Correct the mapping",
+        "The integration owner changes the mapping in a test environment to use the approved net amount. Finance decides how the affected draft should be handled.",
+        "A proposed change, a draft correction plan and a rollback procedure."
+      ],
+      [
+        "Validation",
+        "Test the fix with Finance",
+        "The test invoice now matches the order. The team also checks a full-price order and a partial invoice before asking Finance to approve the change.",
+        "Test evidence and a release decision. The live draft is still on hold."
+      ],
+      [
+        "Deployment",
+        "Release with approval",
+        "After approval, the release owner deploys the fix. Finance regenerates the held draft through its billing process and checks the total before sending.",
+        "A corrected USD 9,000 draft and a record of the release."
+      ],
+      [
+        "Closure",
+        "Check the next billing run",
+        "Finance confirms the result. Support reviews similar records, records the cause and adds a reconciliation check to the release checklist.",
+        "A closed incident, a documented fix and a preventive check."
+      ]
+    ],
+    "stage": "Step",
+    "output": "What this step produces",
+    "next": "Next step",
+    "back": "Previous",
+    "reset": "Replay",
+    "labels": ["Quote", "Order", "Invoice"],
+    "test": "Test records",
+    "live": "Live records",
+    "pending": "To check",
+    "caption": "Illustrative amounts in USD, before tax. The workflow depends on your systems and approval process."
+  },
+  "start": {
+    "tag": "Nearshore delivery",
+    "title": "How ongoing support starts",
+    "description": "Agree on working hours, time zones, language and escalation contacts with the Latin American team. Define how response targets differ from resolution targets.",
+    "items": [
+      [
+        "Review",
+        "Sample recent tickets, map dependencies and identify critical sales and billing periods."
+      ],
+      [
+        "Agree on scope",
+        "Define included work, exclusions, coverage, severity rules and approval limits."
+      ],
+      [
+        "Transfer knowledge",
+        "Review documentation, confirm access and work through a ticket with the current owner."
+      ],
+      [
+        "Run and improve",
+        "Review open incidents, recurring causes and the next set of improvements with the business owner."
+      ]
+    ],
+    "related": "Explore the systems we support"
+  },
+  "faq": {
+    "tag": "FAQ",
+    "title": "Salesforce support questions",
+    "items": [
+      [
+        "What are Salesforce managed services?",
+        "An ongoing arrangement in which a partner runs agreed Salesforce support activities after launch. Your business sets priorities and approves changes. The partner coordinates delivery and reporting."
+      ],
+      [
+        "How does this differ from Staff Augmentation?",
+        "With Staff Augmentation, you assign tasks to individual specialists. With Managed Services, FirstChair organizes a recurring queue and coordinates work within the agreed scope."
+      ],
+      [
+        "Can you work with our existing Salesforce admin?",
+        "Yes. Your admin can keep user requests and access approvals while FirstChair handles selected incidents, development or cross-system investigations."
+      ],
+      [
+        "Can we keep Salesforce CPQ or Nue.io in scope?",
+        "Yes. Identify the products you use, the pricing and renewal rules involved and the downstream systems. We agree on ownership for each handoff before work begins."
+      ],
+      [
+        "How do you set support hours and SLAs?",
+        "We review business hours, peak periods, time zones and escalation paths. The agreement defines severity, response targets and coverage."
+      ],
+      [
+        "Can we switch from another provider?",
+        "Start with a handover of open tickets, recurring issues, documentation, release history and access ownership. Agree on a transition date and who handles incidents during the change."
+      ],
+      [
+        "What determines the cost?",
+        "The scope, request volume, coverage window, technical complexity and development capacity shape a proposal. Share a typical month of work without customer data to help estimate it."
+      ],
+      [
+        "Can we include larger projects?",
+        "Larger migrations, new implementations and significant redesigns need their own estimates and acceptance criteria. We can review them alongside the support backlog."
+      ]
+    ]
+  },
+  "lead": {
+    "tag": "Request a proposal",
+    "title": "Talk to a Salesforce support expert",
+    "description": "Tell us which tasks you want to delegate, which systems you use and when support is most critical.",
+    "subject": "FirstChair | Salesforce Managed Services",
+    "messageHint": "Include your time zone and priorities. Leave out credentials and customer data."
+  }
+}

@@ -47,7 +47,7 @@ export const footerColumns = [
         key: "staffAugmentation",
         route: "staffAugmentation",
       },
-      { key: "managedServices", route: "services", hash: "#managed-services" },
+      { key: "managedServices", route: "managedServices" },
     ],
   },
   {

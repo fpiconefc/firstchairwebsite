@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "title": "Soporte gestionado de Salesforce | FirstChair",
+    "description": "Delega el soporte de Salesforce a un equipo de Latinoamérica. Conoce cómo gestionamos incidencias y mejoras en Revenue Cloud, Salesforce CPQ y Nue.io.",
+    "serviceType": "Soporte gestionado de Salesforce"
+  },
+  "hero": {
+    "crumb": "Soporte gestionado",
+    "tag": "Equipo nearshore en Latinoamérica",
+    "title": "Soporte gestionado de Salesforce",
+    "description": "Mantén alineadas las cotizaciones, los pedidos y las facturas después del lanzamiento. Tu equipo fija las prioridades. FirstChair gestiona las incidencias, la administración y las mejoras de Salesforce dentro del alcance acordado.",
+    "start": "Evalúa tus necesidades",
+    "demo": "Incidencia de ejemplo",
+    "issue": "Falta un descuento en la factura",
+    "ref": "Revenue Cloud · INC-042",
+    "quote": "Cotización aprobada",
+    "invoice": "Borrador de factura",
+    "variance": "Diferencia",
+    "discount": "10 % de descuento aplicado",
+    "missing": "Falta el descuento",
+    "trace": "Sigue la investigación"
+  },
+  "scope": {
+    "tag": "Alcance del servicio",
+    "title": "¿Qué tareas puedes delegar cada mes?",
+    "description": "Empieza por el trabajo que más interrumpe a tu equipo. Acordamos qué solicitudes atendemos, quién toma las decisiones y qué cambios requieren una aprobación aparte.",
+    "items": [
+      [
+        "Incidencias",
+        "Investigamos pedidos que fallan o facturas incorrectas, reproducimos el problema y documentamos la solución."
+      ],
+      [
+        "Administración",
+        "Atendemos solicitudes de acceso, revisamos permisos y mantenemos la configuración de Salesforce con tu aprobación."
+      ],
+      [
+        "Mejoras",
+        "Priorizamos cambios menores, ajustamos reglas de precios y probamos las cotizaciones afectadas antes del despliegue."
+      ],
+      [
+        "Integraciones",
+        "Investigamos fallas en el envío de datos a facturación o a tu ERP y coordinamos la solución con los responsables de cada sistema."
+      ]
+    ],
+    "limit": "Una implementación nueva, una migración o un rediseño importante requieren un alcance propio. Tu equipo conserva el control de las políticas de negocio, los accesos a producción y la aprobación de despliegues.",
+    "other": "¿Prefieres dirigir tú mismo el trabajo diario?",
+    "staff": "Explora Staff Augmentation",
+    "compare": "Compara las modalidades"
+  },
+  "assessment": {
+    "tag": "Diagnóstico de soporte",
+    "title": "¿Qué trabajo te conviene delegar?",
+    "description": "Responde cinco preguntas para identificar dónde necesitas ayuda y qué puedes mantener dentro de tu equipo. Puedes ver el resultado sin ingresar tu correo.",
+    "rule": "Cómo recomendamos una modalidad",
+    "logic": "Una necesidad recurrente que quieres delegar apunta a soporte gestionado. Si diriges el trabajo diario, sugerimos sumar perfiles. Una entrega definida corresponde a un proyecto. Las incidencias, las mejoras pendientes y las integraciones orientan las tareas sugeridas.",
+    "questions": [
+      [
+        "¿Qué capacidad tiene tu equipo?",
+        [
+          "Cubrimos la operación y las mejoras",
+          "Atendemos lo habitual, pero necesitamos ayuda en los picos",
+          "No tenemos un responsable del soporte diario",
+          "No lo sé"
+        ]
+      ],
+      [
+        "¿Cuántas incidencias reciben por mes?",
+        ["De 0 a 5", "De 6 a 20", "Más de 20", "Todavía no las medimos"]
+      ],
+      [
+        "¿Qué sucede con las mejoras solicitadas?",
+        [
+          "Las entregamos con regularidad",
+          "Se posponen de un ciclo al siguiente",
+          "Un proyecto grande concentra casi todo el trabajo",
+          "No lo sé"
+        ]
+      ],
+      [
+        "¿Cómo afectan las integraciones al soporte?",
+        [
+          "Los problemas suelen limitarse a Salesforce",
+          "Investigamos envíos a facturación o al ERP",
+          "Varias áreas deben investigar cada falla",
+          "No lo sé"
+        ]
+      ],
+      [
+        "¿Qué esperas de un proveedor?",
+        [
+          "Que gestione solicitudes recurrentes",
+          "Que aporte especialistas bajo mi dirección",
+          "Que se encargue de una entrega concreta",
+          "Dependemos de un proveedor y queremos hacer una transición",
+          "Necesito orientación"
+        ]
+      ]
+    ],
+    "outcomes": {
+      "managed": [
+        "Delega el soporte recurrente",
+        "Acuerda qué solicitudes gestionará FirstChair. Mantén las prioridades, los permisos y las decisiones de despliegue dentro de tu equipo."
+      ],
+      "transition": [
+        "Planifica la transición del soporte",
+        "Reúne incidencias abiertas, accesos, integraciones y procedimientos de despliegue. Revisen una solicitud juntos antes de transferir la responsabilidad."
+      ],
+      "staff": [
+        "Suma especialistas a tu equipo",
+        "Quieres asignar las tareas directamente. Identifica las habilidades que faltan y conserva la dirección del trabajo diario."
+      ],
+      "project": [
+        "Define una entrega concreta",
+        "Acuerda un resultado, sus dependencias y las pruebas de aceptación. Evalúa el soporte recurrente por separado después del lanzamiento."
+      ],
+      "internal": [
+        "Mantén el soporte diario en tu equipo",
+        "Tu equipo parece tener capacidad para el trabajo habitual. Registra las incidencias recurrentes y vuelve a evaluar la necesidad de ayuda si cambia la carga."
+      ],
+      "uncertain": [
+        "Empieza por revisar las solicitudes",
+        "Las respuestas aún no permiten identificar una necesidad recurrente. Reúne ejemplos, identifica responsables y separa las incidencias del trabajo nuevo."
+      ]
+    },
+    "step": "Pregunta",
+    "next": "Continuar",
+    "back": "Atrás",
+    "finish": "Ver recomendación",
+    "review": "Revisar respuestas",
+    "reset": "Reiniciar",
+    "tasks": "Alcance sugerido",
+    "reason": "Según tus respuestas",
+    "workLabels": [
+      "Incidencias",
+      "Administración",
+      "Mejoras",
+      "Integraciones",
+      "Transición de proveedor"
+    ],
+    "contact": "Habla con un experto"
+  },
+  "workflow": {
+    "tag": "Simulador de soporte",
+    "title": "¿Dónde se perdió el descuento?",
+    "description": "Finanzas detecta un borrador de factura por USD 10.000. La cotización aprobada en Revenue Cloud es de USD 9.000. Sigue este ejemplo desde el reporte hasta el cierre.",
+    "stages": [
+      [
+        "Recepción",
+        "Registra la diferencia",
+        "Finanzas comparte las referencias de la cotización, el pedido y la factura. Soporte registra el importe esperado y verifica si se envió la factura.",
+        "Una solicitud con los registros afectados y el impacto en el negocio."
+      ],
+      [
+        "Priorización",
+        "Protege el ciclo de facturación",
+        "Finanzas retiene el borrador. Soporte revisa si hay más pedidos afectados y escala el caso al responsable de facturación según los criterios de gravedad acordados.",
+        "Un responsable, una prioridad y una decisión sobre el ciclo de facturación."
+      ],
+      [
+        "Investigación",
+        "Compara cada transferencia",
+        "La cotización y el pedido indican USD 9.000. En pruebas, el equipo reproduce un envío que usa el precio de lista en lugar del importe con descuento.",
+        "Una falla reproducible en la asignación de campos entre pedidos y facturación."
+      ],
+      [
+        "Resolución",
+        "Corrige la asignación de campos",
+        "El responsable de la integración usa el importe neto aprobado en el entorno de pruebas. Finanzas decide cómo tratar el borrador afectado.",
+        "Una corrección propuesta, un plan para el borrador y un procedimiento de reversión."
+      ],
+      [
+        "Validación",
+        "Prueba la solución con Finanzas",
+        "La factura de prueba coincide con el pedido. El equipo también verifica un pedido sin descuento y una factura parcial antes de solicitar aprobación.",
+        "Evidencia de las pruebas y una decisión de despliegue. El borrador real sigue retenido."
+      ],
+      [
+        "Despliegue",
+        "Aplica el cambio aprobado",
+        "Con la aprobación correspondiente, el responsable despliega la corrección. Finanzas vuelve a generar el borrador y revisa el importe antes del envío.",
+        "Un borrador corregido de USD 9.000 y el registro del despliegue."
+      ],
+      [
+        "Cierre",
+        "Revisa el siguiente ciclo",
+        "Finanzas confirma el resultado. Soporte revisa registros similares, documenta la causa y agrega un control de conciliación a las pruebas de cada versión.",
+        "Una incidencia cerrada, una solución documentada y un control preventivo."
+      ]
+    ],
+    "stage": "Paso",
+    "output": "Resultado de esta etapa",
+    "next": "Siguiente",
+    "back": "Anterior",
+    "reset": "Repetir",
+    "labels": ["Cotización", "Pedido", "Factura"],
+    "test": "Entorno de pruebas",
+    "live": "Producción",
+    "pending": "Por verificar",
+    "caption": "Importes de ejemplo en USD antes de impuestos. El proceso depende de tus sistemas y aprobaciones."
+  },
+  "start": {
+    "tag": "Servicio nearshore",
+    "title": "Cómo empieza el soporte continuo",
+    "description": "Acuerda horarios, zonas horarias, idioma y responsables de escalamiento con el equipo de Latinoamérica. Diferencia el objetivo de primera respuesta del tiempo necesario para resolver una incidencia.",
+    "items": [
+      [
+        "Revisión",
+        "Revisamos solicitudes recientes, identificamos dependencias y ubicamos los períodos críticos de ventas y facturación."
+      ],
+      [
+        "Alcance",
+        "Definimos tareas incluidas, exclusiones, cobertura, criterios de gravedad y límites de aprobación."
+      ],
+      [
+        "Transferencia",
+        "Revisamos la documentación, confirmamos accesos y trabajamos en una incidencia con el responsable actual."
+      ],
+      [
+        "Operación y mejora",
+        "Revisamos incidencias abiertas, causas frecuentes y próximas mejoras con el responsable del negocio."
+      ]
+    ],
+    "related": "Explora las soluciones"
+  },
+  "faq": {
+    "tag": "Preguntas frecuentes",
+    "title": "Sobre el soporte de Salesforce",
+    "items": [
+      [
+        "¿Qué es el soporte gestionado de Salesforce?",
+        "Es un servicio continuo en el que un proveedor gestiona tareas de soporte acordadas después del lanzamiento. Tu empresa define prioridades y aprueba los cambios. El proveedor coordina el trabajo y los informes."
+      ],
+      [
+        "¿En qué se diferencia de Staff Augmentation?",
+        "Con Staff Augmentation asignas tareas a cada especialista. Con soporte gestionado, FirstChair organiza las solicitudes recurrentes y coordina el trabajo dentro del alcance acordado."
+      ],
+      [
+        "¿Pueden trabajar con nuestro administrador de Salesforce?",
+        "Sí. Tu administrador puede mantener las solicitudes de usuarios y la aprobación de accesos mientras FirstChair atiende determinadas incidencias, desarrollos o problemas entre sistemas."
+      ],
+      [
+        "¿Puedo incluir Salesforce CPQ o Nue.io?",
+        "Sí. Identifica los productos, las reglas de precios y renovación y los sistemas que reciben los datos. Antes de empezar acordamos quién se encarga de cada integración."
+      ],
+      [
+        "¿Cómo se definen los horarios y los SLA?",
+        "Revisamos horarios laborales, períodos críticos, zonas horarias y vías de escalamiento. El acuerdo define gravedad, objetivos de respuesta y cobertura."
+      ],
+      [
+        "¿Podemos cambiar de proveedor?",
+        "Empieza por transferir solicitudes abiertas, incidencias recurrentes, documentación, historial de versiones y responsables de accesos. Acuerda una fecha de transición y quién atenderá las incidencias durante el cambio."
+      ],
+      [
+        "¿Qué determina el precio?",
+        "La propuesta depende del alcance, el volumen de solicitudes, la cobertura, la complejidad técnica y la capacidad de desarrollo. Un mes de trabajo representativo sin datos de clientes ayuda a estimarlo."
+      ],
+      [
+        "¿El servicio puede incluir proyectos grandes?",
+        "Las migraciones, las implementaciones nuevas y los rediseños importantes requieren una estimación y criterios de aceptación propios. Podemos evaluarlos junto con las mejoras pendientes."
+      ]
+    ]
+  },
+  "lead": {
+    "tag": "Solicita una propuesta",
+    "title": "Habla con un experto en soporte Salesforce",
+    "description": "Cuéntanos qué trabajo quieres delegar, qué sistemas utilizas y cuáles son tus horarios críticos.",
+    "subject": "FirstChair | Soporte gestionado de Salesforce",
+    "messageHint": "Indica tu zona horaria y tus prioridades. Omite credenciales y datos de clientes."
+  }
+}
