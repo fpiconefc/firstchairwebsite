@@ -134,7 +134,7 @@ function mountFinder() {
     alt.replaceChildren(link(r.alternative), " — " + copy.ideal[r.alternative]);
     one("[data-change]", result).textContent = f.changes[r.alternative];
     add.textContent = state.blocks.finder ? f.update : f.add;
-    one("[data-managed-plan]", result).hidden = !(clear && r.primary === "managedServices");
+    one("[data-managed-service]", result).hidden = !(clear && r.primary === "managedServices");
     const roles = one("[data-staff-roles]", result);
     roles.hidden = !(clear && r.primary === "staffAugmentation");
     return r;

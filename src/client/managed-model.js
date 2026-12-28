@@ -1,29 +1,10 @@
-// Ordered to match the two translation files. The assessment asks about
-// incidents only, so it never infers a plan's total monthly request volume.
+// Ordered to match the two translations.
 export const dimensions = [
   "capacity",
   "incidents",
   "backlog",
   "systems",
   "ownership",
-];
-export const requirements = [
-  "users",
-  "requests",
-  "coverage",
-  "development",
-  "impact",
-  "duration",
-];
-export const products = [
-  "revenueCloud",
-  "salesforceCpq",
-  "nue",
-  "sales",
-  "experience",
-  "platform",
-  "billing",
-  "other",
 ];
 export const tasks = [
   "incidents",
@@ -32,14 +13,6 @@ export const tasks = [
   "integration",
   "handover",
 ];
-export const entryPoints = {
-  revenueCloud: ["revenueCloud"],
-  salesforceCpq: ["salesforceCpq"],
-  nue: ["nue"],
-  cpqMigration: ["salesforceCpq"],
-  quoteToCash: ["billing"],
-};
-
 export function assess(answers) {
   if (
     dimensions.some(
@@ -78,23 +51,4 @@ export function records(step) {
     test: step === 4,
     values: [9000, step < 2 ? null : 9000, step >= 4 ? 9000 : 10000],
   };
-}
-
-export function planLines(plan, copy) {
-  const list = (values, keys, labels) =>
-    keys
-      .flatMap((key, i) => (values.includes(key) ? [labels[i]] : []))
-      .join(", ");
-  const choices = [
-    list(plan.products, products, copy.platforms),
-    list(plan.work, tasks, copy.tasks),
-    ...requirements.map((key, i) => copy.fields[i][1][plan[key]]),
-  ];
-  if (!choices.some(Boolean)) return [];
-  const labels = [
-    copy.products,
-    copy.work,
-    ...copy.fields.map(([label]) => label),
-  ];
-  return choices.map((value, i) => [labels[i], value || copy.unknown]);
 }

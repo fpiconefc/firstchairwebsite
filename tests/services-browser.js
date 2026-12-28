@@ -322,8 +322,8 @@ export async function checkServices(page, base, widths, shots) {
     await finder.locator("[data-next]").click();
   }
   assert.equal(await result.locator("[data-title]").innerText(), "Modalidad recomendada: Soporte gestionado");
-  assert.ok(await result.locator("[data-managed-plan]").isVisible());
-  assert.equal(await result.locator("[data-managed-plan]").getAttribute("href"),routes.managedServices.es+"#plan");
+  assert.ok(await result.locator("[data-managed-service]").isVisible());
+  assert.equal(await result.locator("[data-managed-service]").getAttribute("href"),routes.managedServices.es);
   await result.locator("[data-add]").click();
   await $(".langs").click();
   await page.waitForURL((u) => u.pathname === "/en/services/");

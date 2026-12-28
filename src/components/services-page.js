@@ -102,7 +102,7 @@ export function finder(s, names, lang) {
   </div>
   <div data-tie hidden><h4>${f.tieQuestion}</h4><p data-tiebreak></p></div>
   <div class="sv-actions">
-   <a data-managed-plan hidden class="rc-text" href="${href("managedServices", lang)}#plan">${lang === "es" ? "Configura tu plan de soporte" : "Build your support plan"} ${arrow}</a>
+   <a data-managed-service hidden class="rc-text" href="${href("managedServices", lang)}">${lang === "es" ? "Explora el soporte gestionado" : "Explore Managed Services"} ${arrow}</a>
    <a data-staff-roles hidden class="rc-text" href="${href("staffAugmentation", lang)}">${lang === "es" ? "Explora perfiles" : "Explore roles"} ${arrow}</a>
    <a href="#comparison" class="rc-outline" data-compare>${icon(17)} ${f.compare}</a>
    <button type="button" class="pill" data-add>${f.add}</button>
@@ -237,9 +237,8 @@ export function questions(s) {
 
 function contactFields(s,names){
   const {lead:l,team:t}=s;
-  return s.plan ? `<input id="sv-model" type="hidden" value="managedServices">
-  <label class="nu-wide" id="ms-block" hidden>${l.config}<textarea name="plan" id="ms-summary" rows="8" disabled></textarea></label>
-  <button type="button" class="rc-text" id="ms-remove" hidden>${l.clear}</button>` : `${s.roles ? `<input id="sv-model" type="hidden" value="staffAugmentation">
+  if (s.assessment) return '<input id="sv-model" type="hidden" value="managedServices">';
+  return `${s.roles ? `<input id="sv-model" type="hidden" value="staffAugmentation">
   <label class="nu-wide">${l.role}<select id="sa-profile" name="role"><option value="">${t.tbd}</option>${each(t.roles,(r,i)=>`<option value="${i}">${r}</option>`)}<option value="multi">${l.multi}</option></select></label>
   <label>${t.level}<select id="sa-rank" name="level">${each(t.levels,(r,i)=>`<option value="${i}">${r}</option>`)}</select></label>
   <label>${l.amount}<input id="sa-people" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="${t.tbd}"></label>

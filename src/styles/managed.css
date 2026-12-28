@@ -143,8 +143,7 @@
   font-size: 17px;
 }
 .ms-split,
-.ms-flow,
-.ms-builder {
+.ms-flow {
   display: grid;
   grid-template-columns: minmax(0, 42fr) minmax(0, 55fr);
   gap: 6%;
@@ -194,8 +193,7 @@
   margin-bottom: 10px;
   font-size: clamp(19px, 2vw, 24px);
 }
-#ms-assessment label,
-.ms-checks label {
+#ms-assessment label {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -210,12 +208,12 @@
 #ms-assessment label {
   margin-top: 10px;
 }
-.ms :is(#ms-assessment, .ms-checks) label:is(:hover, :has(:checked)) {
+.ms #ms-assessment label:is(:hover, :has(:checked)) {
   background: #e4f4ff;
   border-color: var(--sea);
   box-shadow: inset 3px 0 var(--sea);
 }
-.ms input:is([type="checkbox"], [type="radio"]) {
+.ms input[type="radio"] {
   margin: 0;
   flex: none;
   width: 18px;
@@ -336,94 +334,6 @@
 .ms .warn dd {
   color: #795000;
 }
-.ms-builder {
-  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
-  margin-top: 34px;
-  gap: 5%;
-}
-.ms-target {
-  display: block;
-}
-#ms-plan > * + * {
-  margin-top: 26px;
-}
-#ms-plan fieldset > span {
-  font-size: 15px;
-  color: var(--muted);
-}
-.ms-fields,
-.ms-checks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-.ms-fields {
-  gap: 16px;
-}
-.ms .ms-fields label,
-.ms .ms-checks label {
-  grid-column: auto;
-}
-.ms-fields label {
-  font: 600 14px/1.5 var(--head);
-}
-.ms-fields select {
-  display: block;
-  background: white;
-  border: 1px solid var(--edge);
-  border-radius: 6px;
-  width: 100%;
-  padding: 10px;
-  min-height: 48px;
-  font: 400 17px/1.45 var(--body);
-  margin-top: 6px;
-}
-.ms-builder aside {
-  border-top: 5px solid var(--gold);
-}
-.ms-builder h3 {
-  margin: 0 0 16px;
-  font-size: 23px;
-}
-.ms-builder dl:empty {
-  display: none;
-}
-.ms-builder dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  border-top: 1px solid var(--line);
-  padding: 9px 0;
-  line-height: 1.4;
-}
-.ms-builder dt {
-  flex: 0 0 42%;
-}
-.ms-builder dd {
-  text-align: right;
-  font: 600 16px/1.35 var(--body);
-}
-.ms-builder .pill {
-  margin-top: 12px;
-  width: 100%;
-}
-.ms .ms-note {
-  font-size: 15px;
-  line-height: 1.35;
-  margin-top: 14px;
-}
-#contact #ms-remove {
-  grid-column: 1/-1;
-  color: var(--navy);
-  margin: 0;
-}
-@media (min-width: 901px) and (min-height: 870px) {
-  .ms-builder aside {
-    position: sticky;
-    top: 110px;
-  }
-}
 @media (max-width: 1100px) {
   .ms .rc-top {
     padding-top: 102px;
@@ -436,18 +346,12 @@
     width: 100%;
     margin: auto;
   }
-  .ms-split,
-  .ms-builder {
+  .ms-split {
     gap: 26px;
-  }
-  .ms-fields,
-  .ms-checks {
-    column-gap: 8px;
   }
 }
 @media (max-width: 900px) {
-  .ms-split,
-  .ms-builder {
+  .ms-split {
     grid-template-columns: 100%;
   }
 }
@@ -522,8 +426,6 @@
   .ms-diff b {
     font-size: 16px;
   }
-  .ms-fields,
-  .ms-checks,
   .ms-records dl {
     grid-template-columns: 100%;
   }
@@ -548,8 +450,5 @@
   .ms .sv-actions .pill,
   .ms .sv-actions .rc-outline {
     padding: 10px 13px;
-  }
-  .ms .ms-note {
-    font-size: 15px;
   }
 }

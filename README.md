@@ -202,10 +202,10 @@ Switching languages keeps in-progress selections and manual edits in memory. The
 
 ## Salesforce Managed Services
 
-The dedicated EN and ES pages are `/en/services/managed-services/` and `/es/servicios/soporte-gestionado/`. Keep both `src/content/managed-*.json` files in sync with the keys in `src/client/managed-model.js`. Navigation, Home, Services, Staff Augmentation and five solutions link to this page. Fixed solution fragments suggest editable product selections.
+The dedicated EN and ES pages are `/en/services/managed-services/` and `/es/servicios/soporte-gestionado/`. Keep both `src/content/managed-*.json` files in sync with the keys in `src/client/managed-model.js`. Navigation, Home, Services, Staff Augmentation and five solutions link to this page.
 
-- `#assessment` uses five answers to recommend ongoing support, transition, staff, a project, internal ownership or a review. Applying suggested tasks preserves prior choices. Incident counts never imply total monthly requests.
+- `#assessment` uses five answers to recommend ongoing support, transition, staff, a project, internal ownership or a review. Visitors can contact FirstChair directly from a managed support recommendation.
 - `#workflow` follows an illustrative Revenue Cloud discount discrepancy through seven stages. The first corrected invoice is shown in a test environment before deployment.
-- `#plan` lets visitors choose products, work and six requirements. The contact form receives an editable snapshot only on request. Changing languages preserves choices and manual edits in memory. Email drafts and copying are local actions. There is no CRM submission or guarantee of coverage, price or response times.
+- `#contact` prepares an email draft or copies the message. No CRM data is submitted. Language changes preserve in-progress answers, workflow step and manual edits in memory.
 
 The prelaunch indexing policy remains in place. Run `npm run validate` and `npm run test:browser` for both languages.

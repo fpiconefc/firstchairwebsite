@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Soporte gestionado de Salesforce | FirstChair",
-    "description": "Delega el soporte de Salesforce a un equipo de Latinoamérica. Configura un plan de incidencias, administración y mejoras para Revenue Cloud, Salesforce CPQ y Nue.io.",
+    "description": "Delega el soporte de Salesforce a un equipo de Latinoamérica. Conoce cómo gestionamos incidencias y mejoras en Revenue Cloud, Salesforce CPQ y Nue.io.",
     "serviceType": "Soporte gestionado de Salesforce"
   },
   "hero": {
@@ -129,10 +129,15 @@
     "review": "Revisar respuestas",
     "reset": "Reiniciar",
     "tasks": "Alcance sugerido",
-    "apply": "Sumar tareas al plan",
-    "applied": "Sumamos las tareas sugeridas. Revisa tu plan.",
-    "plan": "Explorar el plan de soporte",
-    "reason": "Según tus respuestas"
+    "reason": "Según tus respuestas",
+    "workLabels": [
+      "Incidencias",
+      "Administración",
+      "Mejoras",
+      "Integraciones",
+      "Transición de proveedor"
+    ],
+    "contact": "Habla con un experto"
   },
   "workflow": {
     "tag": "Simulador de soporte",
@@ -193,68 +198,6 @@
     "pending": "Por verificar",
     "caption": "Importes de ejemplo en USD antes de impuestos. El proceso depende de tus sistemas y aprobaciones."
   },
-  "plan": {
-    "tag": "Configurador de soporte",
-    "title": "Arma tu plan de soporte Salesforce",
-    "description": "Selecciona tus necesidades. Usaremos el resumen como punto de partida para una propuesta. La cobertura, los tiempos de respuesta, la capacidad y el precio se acuerdan por separado.",
-    "products": "Productos y sistemas",
-    "work": "Trabajo que quieres delegar",
-    "multiple": "Puedes elegir varias opciones",
-    "platforms": [
-      "Revenue Cloud",
-      "Salesforce CPQ",
-      "Nue.io",
-      "Sales Cloud",
-      "Experience Cloud",
-      "Salesforce Platform",
-      "ERP / Facturación",
-      "Otro"
-    ],
-    "tasks": [
-      "Incidencias",
-      "Administración",
-      "Mejoras",
-      "Integraciones",
-      "Transición de proveedor"
-    ],
-    "fields": [
-      ["Usuarios activos", ["1–50", "51–200", "201–500", "501 o más"]],
-      ["Solicitudes mensuales", ["0–10", "11–30", "31–75", "76 o más"]],
-      [
-        "Cobertura solicitada",
-        [
-          "Horario laboral",
-          "Horario extendido",
-          "Las 24 horas",
-          "Períodos de facturación específicos"
-        ]
-      ],
-      [
-        "Desarrollo",
-        ["Solo configuración", "Desarrollo ocasional", "Desarrollo recurrente"]
-      ],
-      [
-        "Impacto en el negocio",
-        [
-          "Afecta a pocos usuarios",
-          "Afecta a todo un equipo",
-          "Puede bloquear ventas o facturación"
-        ]
-      ],
-      [
-        "Duración estimada",
-        ["Menos de 3 meses", "3–6 meses", "6–12 meses", "Más de un año"]
-      ]
-    ],
-    "unknown": "Por definir",
-    "summary": "Tu solicitud de soporte",
-    "empty": "Elige un producto, una tarea o un requisito para empezar.",
-    "request": "Solicitar una propuesta",
-    "update": "Actualizar mi solicitud",
-    "reset": "Restablecer plan",
-    "notice": "Revisa y edita el resumen antes de abrir el borrador. No se envía nada automáticamente.",
-    "context": "Preseleccionamos los sistemas relacionados con este ejemplo. Puedes cambiarlos."
-  },
   "start": {
     "tag": "Servicio nearshore",
     "title": "Cómo empieza el soporte continuo",
@@ -301,7 +244,7 @@
       ],
       [
         "¿Cómo se definen los horarios y los SLA?",
-        "Revisamos horarios laborales, períodos críticos, zonas horarias y vías de escalamiento. El acuerdo define gravedad, objetivos de respuesta y cobertura. Los horarios que selecciones en el configurador quedan sujetos a confirmación."
+        "Revisamos horarios laborales, períodos críticos, zonas horarias y vías de escalamiento. El acuerdo define gravedad, objetivos de respuesta y cobertura."
       ],
       [
         "¿Podemos cambiar de proveedor?",
@@ -320,12 +263,8 @@
   "lead": {
     "tag": "Solicita una propuesta",
     "title": "Habla con un experto en soporte Salesforce",
-    "description": "Cuéntanos qué trabajo quieres delegar y cuáles son tus horarios críticos. Puedes adjuntar el plan configurado arriba o escribir directamente.",
+    "description": "Cuéntanos qué trabajo quieres delegar, qué sistemas utilizas y cuáles son tus horarios críticos.",
     "subject": "FirstChair | Soporte gestionado de Salesforce",
-    "config": "Plan de soporte (editable)",
-    "clear": "Quitar plan",
-    "replace": "¿Quieres reemplazar el plan que editaste?",
-    "remove": "¿Quieres quitar el plan que editaste?",
     "messageHint": "Indica tu zona horaria y tus prioridades. Omite credenciales y datos de clientes."
   }
 }

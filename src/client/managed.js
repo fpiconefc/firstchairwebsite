@@ -1,10 +1,4 @@
-import {
-  assess,
-  dimensions,
-  tasks,
-  entryPoints,
-  planLines,
-} from "./managed-model.js";
+import { assess, dimensions, tasks } from "./managed-model.js";
 
 const one = (query, root = document) => root.querySelector(query);
 const all = (query, root = document) => [...root.querySelectorAll(query)];
@@ -12,108 +6,7 @@ function moveTo(section, focus) {
   focus.focus({ preventScroll: true });
   section.scrollIntoView({ block: "start", behavior: "instant" });
 }
-function mountPlan({ copy, state, track }) {
-  const p = copy.managed.plan;
-  const box = one(".ms-builder"),
-    form = one("#ms-plan"),
-    list = one("dl", box),
-    request = one("[data-request]", box),
-    status = one("#ms-status"),
-    summary = one("#ms-summary"),
-    remove = one("#ms-remove");
-  box.hidden = false;
-  if (!state.started) {
-    state.started = true;
-    const origin = location.hash.match(/^#support-([a-zA-Z]+)$/)?.[1];
-    if (Object.hasOwn(entryPoints, origin)) {
-      for (const key of entryPoints[origin])
-        one("#ms-products-" + key).checked = true;
-      state.notice = "context";
-    }
-  }
-  function read() {
-    const data = new FormData(form);
-    return {
-      ...Object.fromEntries(data),
-      products: data.getAll("products"),
-      work: data.getAll("work"),
-    };
-  }
-  function render() {
-    const lines = planLines(read(), p);
-    list.replaceChildren();
-    for (const [label, value] of lines) {
-      const row = document.createElement("div"),
-        key = document.createElement("dt"),
-        val = document.createElement("dd");
-      key.textContent = label;
-      val.textContent = value;
-      row.append(key, val);
-      list.append(row);
-    }
-    request.disabled = !lines.length;
-    request.textContent = state.plan ? p.update : p.request;
-    one("[data-empty]", box).hidden = !!lines.length;
-    status.textContent =
-      state.notice === "context"
-        ? p.context
-        : state.notice === "applied"
-          ? copy.managed.assessment.applied
-          : "";
-  }
-  function sync() {
-    const active = !!state.plan;
-    one("#ms-block").hidden = remove.hidden = summary.disabled = !active;
-    // Translate a snapshot only if the visitor has not edited the attachment.
-    if (!active) summary.value = state.previous = "";
-    else if (summary.value === state.previous)
-      summary.value = state.previous = planLines(state.plan, p)
-        .map(([key, value]) => key + ": " + value)
-        .join("\n");
-    render();
-  }
-  const allow = (prompt) =>
-    !summary.value ||
-    summary.value === state.previous ||
-    window.confirm(prompt);
-  remove.onclick = () => {
-    if (!allow(copy.lead.remove)) return;
-    state.plan = null;
-    sync();
-    one("#sv-message").focus();
-  };
-  request.onclick = () => {
-    if (!allow(copy.lead.replace)) return;
-    state.plan = read();
-    summary.value = state.previous = "";
-    sync();
-    track("managed_plan_attached");
-    moveTo(one("#contact"), one("#sv-name"));
-  };
-  form.onchange = () => {
-    state.notice = "";
-    if (!state.tracked) {
-      track("managed_plan_started");
-      state.tracked = true;
-    }
-    render();
-  };
-  one("[data-plan-reset]", form).onclick = () => {
-    form.reset();
-    state.notice = "";
-    render();
-  };
-  sync();
-  return (work) => {
-    for (const key of work) one("#ms-work-" + key).checked = true;
-    state.notice = "applied";
-    render();
-    track("managed_suggestions_applied");
-    moveTo(one("#plan"), one("input", form));
-  };
-}
-
-function mountAssessment({ copy, state, track }, apply) {
+function mountAssessment({ copy, state, track }) {
   const a = copy.managed.assessment,
     form = one("#ms-assessment"),
     sets = all("fieldset", form),
@@ -136,22 +29,17 @@ function mountAssessment({ copy, state, track }, apply) {
     const [title, body] = a.outcomes[r.outcome];
     one("h3", result).textContent = title;
     one("[data-advice]", result).textContent = body;
-    const hints = one("[data-tasks]", result),
-      add = one("[data-apply]", result);
-    hints.hidden = add.hidden = !r.work.length;
+    const hints = one("[data-tasks]", result);
+    hints.hidden = !r.work.length;
     hints.textContent =
       a.tasks +
       " · " +
-      r.work
-        .map((key) => copy.managed.plan.tasks[tasks.indexOf(key)])
-        .join(", ");
-    add.onclick = () => apply(r.work);
+      r.work.map((key) => a.workLabels[tasks.indexOf(key)]).join(", ");
     const route = ["managed", "transition"].includes(r.outcome)
-      ? "plan"
+      ? "contact"
       : ["staff", "project"].includes(r.outcome)
         ? r.outcome
         : "compare";
-    one("[data-plan]", result).hidden = route !== "plan" || !!r.work.length;
     for (const link of all("[data-option]", result))
       link.hidden = route !== link.dataset.option;
   }
@@ -239,6 +127,6 @@ function mountWorkflow({ copy, state, track }) {
 }
 
 export function managedTools(context) {
-  mountAssessment(context, mountPlan(context));
+  mountAssessment(context);
   mountWorkflow(context);
 }

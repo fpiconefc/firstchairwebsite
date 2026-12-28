@@ -129,10 +129,15 @@
     "review": "Review answers",
     "reset": "Start over",
     "tasks": "Suggested scope",
-    "apply": "Add suggested work to plan",
-    "applied": "Suggested work added. Review your plan below.",
-    "plan": "Explore the support plan",
-    "reason": "Based on your answers"
+    "reason": "Based on your answers",
+    "workLabels": [
+      "Incident response",
+      "Administration",
+      "Improvements",
+      "Integration support",
+      "Vendor transition"
+    ],
+    "contact": "Talk to an Expert"
   },
   "workflow": {
     "tag": "Interactive support workflow",
@@ -193,72 +198,6 @@
     "pending": "To check",
     "caption": "Illustrative amounts in USD, before tax. The workflow depends on your systems and approval process."
   },
-  "plan": {
-    "tag": "Support plan builder",
-    "title": "Build your Salesforce support plan",
-    "description": "Choose what you need. The summary is a starting point for a proposal. Coverage, response times, capacity and pricing are agreed separately.",
-    "products": "Products and systems",
-    "work": "Work to delegate",
-    "multiple": "Select all that apply",
-    "platforms": [
-      "Revenue Cloud",
-      "Salesforce CPQ",
-      "Nue.io",
-      "Sales Cloud",
-      "Experience Cloud",
-      "Salesforce Platform",
-      "ERP / Billing",
-      "Other"
-    ],
-    "tasks": [
-      "Incident response",
-      "Administration",
-      "Improvements",
-      "Integration support",
-      "Vendor transition"
-    ],
-    "fields": [
-      ["Active users", ["1–50", "51–200", "201–500", "501+"]],
-      ["Monthly requests", ["0–10", "11–30", "31–75", "76+"]],
-      [
-        "Requested coverage",
-        [
-          "Business hours",
-          "Extended hours",
-          "Around the clock",
-          "Specific billing windows"
-        ]
-      ],
-      [
-        "Development needs",
-        [
-          "Configuration only",
-          "Occasional development",
-          "Recurring development"
-        ]
-      ],
-      [
-        "Business impact",
-        [
-          "Limited to a few users",
-          "Affects an entire team",
-          "Can block sales or billing"
-        ]
-      ],
-      [
-        "Expected duration",
-        ["Under 3 months", "3–6 months", "6–12 months", "More than a year"]
-      ]
-    ],
-    "unknown": "To discuss",
-    "summary": "Your support request",
-    "empty": "Choose a product, a type of work or a requirement to start.",
-    "request": "Request a proposal",
-    "update": "Update my request",
-    "reset": "Reset plan",
-    "notice": "Review and edit the summary before opening a draft. Nothing is sent automatically.",
-    "context": "We selected the relevant systems for this example. You can change them."
-  },
   "start": {
     "tag": "Nearshore delivery",
     "title": "How ongoing support starts",
@@ -305,7 +244,7 @@
       ],
       [
         "How do you set support hours and SLAs?",
-        "We review business hours, peak periods, time zones and escalation paths. The agreement defines severity, response targets and coverage. A requested window in the builder is subject to confirmation."
+        "We review business hours, peak periods, time zones and escalation paths. The agreement defines severity, response targets and coverage."
       ],
       [
         "Can we switch from another provider?",
@@ -324,12 +263,8 @@
   "lead": {
     "tag": "Request a proposal",
     "title": "Talk to a Salesforce support expert",
-    "description": "Share the work you want to delegate and any critical business hours. You can attach a plan above or start with a message.",
+    "description": "Tell us which tasks you want to delegate, which systems you use and when support is most critical.",
     "subject": "FirstChair | Salesforce Managed Services",
-    "config": "Support plan (editable)",
-    "clear": "Remove plan",
-    "replace": "Replace your edited support plan?",
-    "remove": "Remove your edited support plan?",
     "messageHint": "Include your time zone and priorities. Leave out credentials and customer data."
   }
 }

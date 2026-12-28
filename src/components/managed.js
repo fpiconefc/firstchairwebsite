@@ -1,14 +1,7 @@
 import { head, waves } from "./services-page.js";
 import { href } from "../config/routes.js";
 import { icon, arrow } from "./icons.js";
-import {
-  dimensions,
-  requirements,
-  products,
-  tasks,
-  entryPoints,
-  records,
-} from "../client/managed-model.js";
+import { dimensions, records } from "../client/managed-model.js";
 
 const each = (items, fn) => items.map(fn).join("");
 const money = (value, lang) =>
@@ -61,8 +54,7 @@ function assessment(s, lang) {
     <div id="ms-result" hidden tabindex="-1">
     <small>${a.reason}</small><h3></h3><p data-advice></p><p data-tasks></p>
     <div class="sv-actions">
-    <button class="pill" data-apply>${a.apply} ${arrow}</button>
-    <a class="pill" href="#plan" data-plan>${a.plan} ${arrow}</a>
+    <a class="pill" href="#contact" data-option="contact">${a.contact} ${arrow}</a>
     <a class="pill" href="${href("staffAugmentation", lang)}" data-option="staff">Staff Augmentation ${arrow}</a>
     <a class="pill" href="${href("services", lang)}#project-augmentation" data-option="project">Project Augmentation ${arrow}</a>
     <a class="pill" href="${href("services", lang)}#comparison" data-option="compare">${s.scope.compare} ${arrow}</a>
@@ -95,29 +87,6 @@ function workflow(s, lang) {
     <p class="sv-note">${w.caption}</p></section>`;
 }
 
-function builder(s) {
-  const p = s.plan;
-  const checks = (
-    title,
-    group,
-    keys,
-    labels,
-  ) => `<fieldset><legend>${title}</legend><span>${p.multiple}</span>
-    <div class="ms-checks">${each(keys, (key, i) => `<label><input type="checkbox" id="ms-${group}-${key}" name="${group}" value="${key}">${labels[i]}</label>`)}</div></fieldset>`;
-  return `<section id="plan" class="rc-ice"><div class="wrap rc-block">
-    ${each(Object.keys(entryPoints), (key) => `<span class="ms-target" id="support-${key}"></span>`)}
-    ${head(p)}<p class="sv-status" role="status" id="ms-status"></p>
-    <div class="ms-builder" hidden>
-    <form id="ms-plan">
-    ${checks(p.products, "products", products, p.platforms)}
-    ${checks(p.work, "work", tasks, p.tasks)}
-    <div class="ms-fields">${each(p.fields, ([title, values], i) => `<label>${title}<select id="ms-${requirements[i]}" name="${requirements[i]}"><option value="">${p.unknown}</option>${each(values, (v, j) => `<option value="${j}">${v}</option>`)}</select></label>`)}</div>
-    <button class="rc-text" type="button" data-plan-reset>${p.reset}</button></form>
-    <aside class="ms-sheet"><h3>${p.summary}</h3><div aria-live="polite"><p data-empty>${p.empty}</p><dl></dl></div>
-    <button type="button" class="pill" data-request disabled>${p.request}</button><p class="ms-note">${p.notice}</p></aside></div>
-    <noscript><a href="#contact" class="rc-text">${s.lead.title} ${arrow}</a></noscript></div></section>`;
-}
-
 export function managedContent(c, s, lang) {
   const f = s.scope,
     n = s.start;
@@ -128,9 +97,8 @@ export function managedContent(c, s, lang) {
     <p class="sv-note">${f.limit}</p><div class="sv-actions">${f.other}<a class="rc-text" href="${href("staffAugmentation", lang)}">${f.staff} ${arrow}</a><a class="rc-text" href="${href("services", lang)}#comparison">${f.compare} ${arrow}</a></div></section>` +
     assessment(s, lang) +
     workflow(s, lang) +
-    builder(s) +
-    `<section id="start" class="wrap rc-block">${head(n)}
+    `<section id="start" class="rc-ice"><div class="wrap rc-block">${head(n)}
     <ol class="sv-steps">${each(n.items, ([title, text], i) => `<li><b>0${i + 1}</b><h3>${title}</h3><p>${text}</p></li>`)}</ol>
-    <div class="sv-actions"><strong>${n.related}</strong>${each(["revenueCloud", "nue", "salesforceCpq", "cpqMigration", "quoteToCash"], (key) => `<a class="rc-text" data-route="${key}" href="${href(key, lang)}">${c.footer.links[key]} ${arrow}</a>`)}</div></section>`
+    <div class="sv-actions"><strong>${n.related}</strong>${each(["revenueCloud", "nue", "salesforceCpq", "cpqMigration", "quoteToCash"], (key) => `<a class="rc-text" data-route="${key}" href="${href(key, lang)}">${c.footer.links[key]} ${arrow}</a>`)}</div></div></section>`
   );
 }

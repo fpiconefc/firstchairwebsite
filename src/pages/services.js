@@ -132,7 +132,6 @@ export function servicesPage(c, services, lang, { staff, managed } = {}) {
         lead: s.lead,
         managed: {
           assessment: s.assessment,
-          plan: s.plan,
           workflow: { reset: s.workflow.reset, next: s.workflow.next },
         },
       }

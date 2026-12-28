@@ -5,11 +5,7 @@ import {
   assess,
   dimensions,
   records,
-  planLines,
-  products,
   tasks,
-  requirements,
-  entryPoints,
 } from "../src/client/managed-model.js";
 import { routes, SITE_URL } from "../src/config/routes.js";
 const page = (path) => readFileSync("dist" + path + "index.html", "utf8");
@@ -44,23 +40,20 @@ for (const lang of ["en", "es"]) {
   const copy = JSON.parse(
     readFileSync("src/content/managed-" + lang + ".json", "utf8"),
   );
-  const p = copy.plan;
-  test("Plan selections and undecided fields are localized " + lang, () => {
-    assert.equal(p.platforms.length, products.length);
-    assert.equal(p.tasks.length, tasks.length);
-    assert.equal(p.fields.length, requirements.length);
-    assert.equal(copy.assessment.questions.length, dimensions.length);
-    assert.deepEqual(planLines({ products: [], work: [], users: "" }, p), []);
-    const rows = planLines(
-      { products: ["nue", "revenueCloud"], work: ["incidents"], coverage: "0" },
-      p,
-    );
-    assert.equal(rows.length, 8);
-    assert.equal(rows[0][1], "Revenue Cloud, Nue.io");
-    assert.equal(rows[1][1], p.tasks[0]);
-    assert.equal(rows[3][1], p.unknown);
-    assert.equal(rows[4][1], p.fields[2][1][0]);
-  });
+  test(
+    "Localized assessment and contact without the support configurator " + lang,
+    () => {
+      assert.equal(copy.assessment.workLabels.length, tasks.length);
+      assert.equal(copy.assessment.questions.length, dimensions.length);
+      const html = page(routes.managedServices[lang]);
+      assert.doesNotMatch(
+        html,
+        /ms-builder|ms-plan|ms-summary|#plan|id="plan"|data-apply|configurador|support plan/i,
+      );
+      assert.ok(html.includes('href="#contact" data-option="contact"'));
+      assert.ok(html.includes('action="mailto:info@firstchairservices.com"'));
+    },
+  );
   test("Managed Services metadata, anchors and navigation " + lang, () => {
     const route = routes.managedServices[lang],
       html = page(route);
@@ -98,7 +91,7 @@ for (const lang of ["en", "es"]) {
     assert.equal(ids.length, new Set(ids).size);
     for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
       assert.ok(ids.includes(id), id);
-    for (const id of ["assessment", "workflow", "plan", "contact"])
+    for (const id of ["assessment", "workflow", "contact"])
       assert.ok(ids.includes(id));
     for (const path of [
       "/" + lang + "/",
@@ -111,9 +104,13 @@ for (const lang of ["en", "es"]) {
           .split("</main>")[0]
           .includes(`href="${route}"`),
       );
-    for (const key of Object.keys(entryPoints))
-      assert.ok(
-        page(routes[key][lang]).includes(`href="${route}#support-${key}"`),
-      );
+    for (const key of [
+      "revenueCloud",
+      "nue",
+      "salesforceCpq",
+      "cpqMigration",
+      "quoteToCash",
+    ])
+      assert.ok(page(routes[key][lang]).includes(`href="${route}"`));
   });
 }
